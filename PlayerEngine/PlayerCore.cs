@@ -144,6 +144,8 @@ namespace Full_Bot
 
         public List<InventoryItemInfo> GetEquippedItems()
             => _inventory?.GetEquippedItems() ?? new List<InventoryItemInfo>();
+        public List<EquippedItemInfo> GetEquippedItemsDetailed()
+            => _inventory?.GetEquippedItemsDetailed() ?? new List<EquippedItemInfo>();
 
         public List<InventoryItemInfo> GetQuestItems()
             => _inventory?.GetQuestItems() ?? new List<InventoryItemInfo>();
