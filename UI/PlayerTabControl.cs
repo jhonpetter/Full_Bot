@@ -33,8 +33,10 @@ namespace Full_Bot
         {
             Session = session ?? throw new ArgumentNullException(nameof(session));
             Engine = new BotEngine(Session);
+            Engine.LoadCharConfig();
             Engine.EnabledChanged += OnEngineEnabledChanged;
             Engine.ModeChanged += OnEngineModeChanged;
+            Engine.ConfigWindowRequested += OnConfigWindowRequested;
 
             Dock = DockStyle.Fill;
             BuildUi();
@@ -77,6 +79,8 @@ namespace Full_Bot
             _chkBotEnabled.CheckedChanged += (s, e) =>
             {
                 if (_syncingUi) return;
+                // Garante que o botão/modo selecionado atualmente seja processado ao ativar
+                Engine.SetMode(Engine.Mode, saveToCharConfig: true);
                 Engine.SetEnabled(_chkBotEnabled.Checked);
             };
 
@@ -90,7 +94,7 @@ namespace Full_Bot
 
             topBar.Controls.AddRange(new Control[] { _chkBotEnabled, _lblSummary });
 
-            // Linha 1: Seleção de Modo
+            // Linha 1: Botões de Seleção de Modo
             var modeBar = new FlowLayoutPanel
             {
                 Dock = DockStyle.Fill,
@@ -212,6 +216,21 @@ namespace Full_Bot
             return btn;
         }
 
+        private void OnConfigWindowRequested(BotConfigWindow window)
+        {
+            if (IsDisposed) return;
+            if (InvokeRequired)
+            {
+                BeginInvoke(new Action<BotConfigWindow>(OnConfigWindowRequested), window);
+                return;
+            }
+
+            if (window == BotConfigWindow.BatalhaSolo)
+            {
+                Engine.OpenAutoFarmConfigForm(this);
+            }
+        }
+
         private void OnEngineEnabledChanged(bool enabled)
         {
             if (IsDisposed) return;
@@ -257,6 +276,17 @@ namespace Full_Bot
         {
             var p = Session?.Player;
             if (p == null) return;
+
+            if (Engine.CharConfig != null &&
+                !string.IsNullOrWhiteSpace(p.Name) &&
+                !p.Name.StartsWith("PID:") &&
+                p.Name != "Deslogado" &&
+                Engine.CharConfig.PlayerName != p.Name)
+            {
+                Engine.CharConfig.PlayerName = p.Name;
+                Engine.CharConfig.PlayerId = p.Id;
+                Engine.SaveCharConfig();
+            }
 
             _lblSummary.Text = $"{p.Name} (ID: {p.Id})  |  Nv. {p.Level}  |  HP: {p.HP}/{p.HPMax}  |  MP: {p.MP}/{p.MPMax}";
 
@@ -361,6 +391,14 @@ namespace Full_Bot
 
             frm.Controls.Add(grid);
             frm.Show(this);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+                Engine?.Dispose();
+
+            base.Dispose(disposing);
         }
     }
 }

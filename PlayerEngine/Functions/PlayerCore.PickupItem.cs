@@ -9,13 +9,12 @@ namespace Full_Bot
         private const string ScriptsFolder = "Scripts";
         private const string ScriptFileName = "PickupItem.asm";
 
-        // Valores de {IS_MAT}:
-        // 0 = drops
-        // 1 = matts
-        // 3 = moedas
+        // Valores de {IS_MAT} na função nativa de pegar itens:
+        // 0 (00000000) = drops e moedas
+        // 1 (00000001) = matts
         public const uint TypeDrop = 0u;
         public const uint TypeMatt = 1u;
-        public const uint TypeCoins = 3u;
+        public const uint TypeCoins = 0u;
 
         private readonly MemoryProcess _mem;
         private readonly AsmRunner _asm;
@@ -37,28 +36,26 @@ namespace Full_Bot
 
         /// <summary>
         /// Executa PickupItem.asm passando {ITEM_SERVER_ID} e {IS_MAT}.
-        /// Valores de isMat:
-        /// 0 = drops
-        /// 1 = matts (materiais)
-        /// 3 = moedas
+        /// Função nativa: 0 = drops e moedas | 1 = matts.
         /// </summary>
         public void Execute(uint itemServerId, uint isMat)
         {
             if (itemServerId == 0u)
                 return;
 
+            uint normalizedIsMat = isMat == 1u ? 1u : 0u;
+
             var vars = new Dictionary<string, uint>
             {
                 { "ITEM_SERVER_ID", itemServerId },
-                { "IS_MAT", isMat }
+                { "IS_MAT", normalizedIsMat }
             };
 
             _asm.RunScript(_mem, ResolveScriptPath(), vars);
         }
 
         /// <summary>
-        /// Atalho para coletar Matt ({IS_MAT} = 1).
-        /// Valores de {IS_MAT}: 0 = drops | 1 = matts | 3 = moedas.
+        /// Atalho para coletar Matt ({IS_MAT} = 1 / 00000001).
         /// </summary>
         public void PickupMatt(uint itemServerId)
         {
@@ -66,8 +63,7 @@ namespace Full_Bot
         }
 
         /// <summary>
-        /// Atalho para coletar Drop ({IS_MAT} = 0).
-        /// Valores de {IS_MAT}: 0 = drops | 1 = matts | 3 = moedas.
+        /// Atalho para coletar Drop ({IS_MAT} = 0 / 00000000).
         /// </summary>
         public void PickupDrop(uint itemServerId)
         {
@@ -75,8 +71,7 @@ namespace Full_Bot
         }
 
         /// <summary>
-        /// Atalho para coletar Moedas ({IS_MAT} = 3).
-        /// Valores de {IS_MAT}: 0 = drops | 1 = matts | 3 = moedas.
+        /// Atalho para coletar Moedas ({IS_MAT} = 0 / 00000000 na função nativa).
         /// </summary>
         public void PickupCoins(uint itemServerId)
         {
@@ -99,7 +94,7 @@ namespace Full_Bot
         }
 
         /// <summary>
-        /// Coleta item no chão passando ServerId e tipo ({IS_MAT}: 0 = drops, 1 = matts, 3 = moedas).
+        /// Coleta item no chão passando ServerId e tipo nativo ({IS_MAT}: 0 = drops/moedas, 1 = matts).
         /// </summary>
         public void CollectGroundItem(uint itemServerId, uint isMat)
         {
@@ -107,7 +102,7 @@ namespace Full_Bot
         }
 
         /// <summary>
-        /// Coleta Matt ({IS_MAT} = 1). Valores de {IS_MAT}: 0 = drops | 1 = matts | 3 = moedas.
+        /// Coleta Matt ({IS_MAT} = 1 / 00000001).
         /// </summary>
         public void CollectMatt(uint itemServerId)
         {
@@ -115,7 +110,7 @@ namespace Full_Bot
         }
 
         /// <summary>
-        /// Coleta Drop ({IS_MAT} = 0). Valores de {IS_MAT}: 0 = drops | 1 = matts | 3 = moedas.
+        /// Coleta Drop ({IS_MAT} = 0 / 00000000).
         /// </summary>
         public void CollectDrop(uint itemServerId)
         {
@@ -123,7 +118,7 @@ namespace Full_Bot
         }
 
         /// <summary>
-        /// Coleta Moedas ({IS_MAT} = 3). Valores de {IS_MAT}: 0 = drops | 1 = matts | 3 = moedas.
+        /// Coleta Moedas ({IS_MAT} = 0 / 00000000 na função nativa).
         /// </summary>
         public void CollectCoins(uint itemServerId)
         {

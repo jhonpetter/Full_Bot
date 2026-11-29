@@ -133,8 +133,10 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="BotEngine\BotEngine.AutoFarm.cs" />
     <Compile Include="BotEngine\BotEngine.cs" />
     <Compile Include="BotEngine\BotHub.cs" />
+    <Compile Include="Config\CharConfigManager.cs" />
     <Compile Include="Config\CheatTableReader.cs" />
     <Compile Include="Config\CoordsLoader.cs" />
     <Compile Include="Config\ProfileManager.cs" />
@@ -152,6 +154,7 @@
     <Compile Include="PlayerEngine\Functions\PlayerCore.Party.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.PickupItem.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.Quests.cs" />
+    <Compile Include="PlayerEngine\Functions\PlayerCore.Resurrection.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.SelectTarget.cs" />
     <Compile Include="PlayerEngine\PartyCore.cs" />
     <Compile Include="PlayerEngine\PlayerBuffs.cs" />
@@ -170,7 +173,7 @@
     <Compile Include="SystemEngine\MemoryProcess.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="UI\PlayerFunctionsTestForm.cs">
+    <Compile Include="UI\AutoFarmConfigForm.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="UI\PlayerTabControl.cs">
@@ -245,6 +248,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\PickupQuest.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\Resurrection.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\SellItem.asm">

@@ -89,11 +89,6 @@ namespace Full_Bot
             uint altHexVal = ClampAltitudeToUint(altitude);
             uint currentMode = GetMoveMode(player);
 
-            /*if (currentMode != MoveModeFlying)
-            {
-                ToggleFly();
-            }*/
-
             var moveVars = new Dictionary<string, uint>
             {
                 { "INT_X", FloatToInt32Bits(x) },
