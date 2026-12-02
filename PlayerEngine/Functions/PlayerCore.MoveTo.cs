@@ -10,6 +10,7 @@ namespace Full_Bot
         private const string MoveToScript = "MoveTo.asm";
         private const string SetFlyAltScript = "SetFlyAlt.asm";
         private const string ToggleFlyScript = "ToggleFly.asm";
+        private const string AutoPathScript = "AutoPath.asm";
 
         private const uint MoveModeGround = 0u;
         private const uint MoveModeSwimming = 1u;
@@ -99,6 +100,27 @@ namespace Full_Bot
 
             SetFlyAltitude(altitude);
         }
+        public void AutoPath(float x, float y, float z, uint npcId = 0u, uint questId = 0u)
+        {
+            byte[] xBytes = BitConverter.GetBytes(x);
+            byte[] yBytes = BitConverter.GetBytes(y);
+            byte[] zBytes = BitConverter.GetBytes(z);
+
+            var vars = new Dictionary<string, uint>
+            {
+                { "AUTOPATH_X", BitConverter.ToUInt32(xBytes, 0) },
+                { "AUTOPATH_Y", BitConverter.ToUInt32(yBytes, 0) },
+                { "AUTOPATH_Z", BitConverter.ToUInt32(zBytes, 0) },
+                { "AUTOPATH_NPC_ID", npcId },
+                { "AUTOPATH_QUEST_ID", questId }
+            };
+
+            uint funcAddr = _mem.GetFunctionAddressByKey("fn_auto_path");
+            if (funcAddr != 0u)
+                vars["FUNC_AUTOPATH"] = funcAddr;
+
+            _asm.RunScript(_mem, ResolveScriptPath(AutoPathScript), vars);
+        }
     }
 
     public partial class PlayerCore
@@ -128,6 +150,10 @@ namespace Full_Bot
         public void ToggleFlyState()
         {
             Movement.ToggleFly();
+        }
+        public void MoveAutoPath(float x, float y, float z, uint npcId = 0u, uint questId = 0u)
+        {
+            Movement.AutoPath(x, y, z, npcId, questId);
         }
     }
 }

@@ -223,6 +223,9 @@
     <Content Include="Scripts\AutoAttack.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Scripts\AutoPath.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Scripts\BuyItem.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>

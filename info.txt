@@ -17,3 +17,69 @@ falta craftar item
 
 [DISABLE]
 
+/*********************saber se quest tem que escolher item********************************************************
+
+Os 2 campos que definem se é Escolha ou Automático:
+
+Na estrutura AWARD_DATA (*(DWORD*)(pTaskTempl + 0x408)), olhe para os offsets +0x58 e +0x59:
+
+Offset (AWARD_DATA)	Campo (C++)	Tipo	O que significa
++0x58	m_bAwardByProf	BYTE (bool)	0 = Normal / 1 = Automático por classe (não pede escolha)
++0x59	m_ulCandItems	DWORD (int)	Quantidade de opções de recompensa (0, 1, 2...)
+
+
+Regra exata para o seu Bot decidir:
+
+1. m_ulCandItems == 0:
+	• A quest não dá nenhum item (só EXP, Gold, Alma ou Fama).
+2. m_ulCandItems == 1 (ou m_bAwardByProf == 1):
+	• Vem 100% AUTOMÁTICO! O jogo não abre opção de escolha e o bot não precisa enviar índice de escolha ao entregar a quest (pode mandar 0).
+	• (Nota: Mesmo se dentro desse único grupo houver vários itens ou o m_bRandChoose em m_CandItems + 0x00 for 1, quem faz o sorteio é o próprio servidor automaticamente, sem interação do jogador.)
+3. m_ulCandItems > 1 e m_bAwardByProf == 0:
+	• TEM QUE ESCOLHER! (Como na quest 770 - Avise a Comerciante, onde m_ulCandItems era 2 e m_bAwardByProf era 0).
+	• Nesse caso, o bot analisa os itens de cada índice (0 até m_ulCandItems - 1) usando aquela busca de Essence, escolhe o melhor índice (choiceIndex) para a classe dele e envia esse índice no pacote de entrega da quest!
+	
+
+/*********************essece itens********************************************************
+
+1. Armas (DATA_TYPE = 2 — WEAPON_ESSENCE)
+
+O id_major_type (+0x04) define a família da arma, o que permite ao seu bot identificar exatamente o tipo mesmo sem character_combo_id:
+
+id_major_type	Categoria da Arma	Indicação Principal de Classe
+1	Espadas / Lâminas (1 mão e 2 mãos)	Guerreiro (WR), Arcano (SK)
+5	Lanças / Alabardas	Guerreiro (WR)
+9	Machados e Martelos (confirmado no seu dump: 09 00 00 00)	Bárbaro (WB), Guerreiro (WR)
+13	Arcos / Bestas / Atiradeiras (confirmado no seu dump: 0D 00 00 00)	Arqueiro (EA)
+182	Punhos / Garras	Guerreiro (WR), Mercenário (MC)
+291	Varinhas / Cajados / Espadas Místicas / Rodas	Mago (MG), Sacerdote (EP), Feiticeira (WF), Místico (MS)
+292	Orbes / Esferas	Espiritualista (PSY)
+23749	Adagas	Mercenário (MC)
+25333	Sabres	Tormentador (DB)
+44878	Foice	Retalhador (SB)
+59830	Canhão / Escopeta	Atiradora (GUN)
+59831	Escudo / Espada-Escudo	Paladino (PAL)
+
+
+2. Armaduras (DATA_TYPE = 4 — ARMOR_ESSENCE)
+
+Nas armaduras, o id_major_type (+0x04) separa exatamente entre Pesada, Leve, Mágica, Elmo e Manto:
+
+id_major_type	Categoria da Armadura	Tipo de Build / Classe
+15	Armadura Pesada (Peito, Perneira, Bota, Bracelete)	Pesada (Heavy) — WR, WB, SK, PAL
+16	Armadura Leve (Peito, Perneira, Bota, Bracelete)	Leve (Light) — EA, MC, DB, SB, GUN
+17	Roupas Mágicas / Túnicas (Peito, Perneira, Bota, Bracelete)	Mágica (Arcane) — MG, EP, WF, PSY, MS
+18	Elmos / Chapéus (Pesado e Mágico)	Diferenciar por require_strength vs require_energy
+19	Mantos / Capas	Universal (todas as classes)
+
+
+
+3. Ornamentos / Acessórios (DATA_TYPE = 6 — DECORATION_ESSENCE)
+
+Nos ornamentos, o id_major_type (+0x04) separa Colar, Ornamento (Cinto) e Anel, mas não separa Físico de Mágico pelo id_major_type (ambos os anéis têm o mesmo id_major_type!):
+
+id_major_type	Categoria do Acessório	Como diferenciar Físico vs. Mágico
+20	Colares	Verificar se tem Defesa Física (defense) ou Defesa Mágica (magic_defense)
+21	Ornamentos (Cintos)	Verificar se tem Defesa Física (defense) ou Defesa Mágica (magic_defense)
+22	Anéis	Verificar se tem Ataque Físico (damage) ou Ataque Mágico (magic_damage)
+

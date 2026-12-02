@@ -154,6 +154,76 @@
                   </Offsets>
                 </CheatEntry>
                 <CheatEntry>
+                  <ID>13</ID>
+                  <Description>"player_can_use_pergresurrection"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+0</Address>
+                  <Offsets>
+                    <Offset>B9C</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1051</ID>
+                  <Description>"player_points_disponible"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+0</Address>
+                  <Offsets>
+                    <Offset>4DC</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1053</ID>
+                  <Description>"player_points_con"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+0</Address>
+                  <Offsets>
+                    <Offset>508</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1052</ID>
+                  <Description>"player_points_int"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+0</Address>
+                  <Offsets>
+                    <Offset>50C</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1054</ID>
+                  <Description>"player_points_for"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+0</Address>
+                  <Offsets>
+                    <Offset>510</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1050</ID>
+                  <Description>"player_points_des"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+0</Address>
+                  <Offsets>
+                    <Offset>514</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
+                  <ID>1049</ID>
+                  <Description>"player_points_"</Description>
+                  <ShowAsSigned>0</ShowAsSigned>
+                  <VariableType>4 Bytes</VariableType>
+                  <Address>+0</Address>
+                  <Offsets>
+                    <Offset>4C4</Offset>
+                  </Offsets>
+                </CheatEntry>
+                <CheatEntry>
                   <ID>11</ID>
                   <Description>"player_target_id"</Description>
                   <ShowAsSigned>0</ShowAsSigned>
@@ -171,16 +241,6 @@
                   <Address>+0</Address>
                   <Offsets>
                     <Offset>590</Offset>
-                  </Offsets>
-                </CheatEntry>
-                <CheatEntry>
-                  <ID>13</ID>
-                  <Description>"player_can_use_pergresurrection"</Description>
-                  <ShowAsSigned>0</ShowAsSigned>
-                  <VariableType>4 Bytes</VariableType>
-                  <Address>+0</Address>
-                  <Offsets>
-                    <Offset>B9C</Offset>
                   </Offsets>
                 </CheatEntry>
                 <CheatEntry>
@@ -317,6 +377,7 @@
                   <ID>197</ID>
                   <Description>"inv_items_base"</Description>
                   <Options moDefaultCollapsed="1" moManualExpandCollapse="1"/>
+                  <ShowAsHex>1</ShowAsHex>
                   <ShowAsSigned>0</ShowAsSigned>
                   <VariableType>4 Bytes</VariableType>
                   <Address>+0</Address>
@@ -411,6 +472,19 @@
                               <Address>+0</Address>
                               <Offsets>
                                 <Offset>14</Offset>
+                              </Offsets>
+                            </CheatEntry>
+                            <CheatEntry>
+                              <ID>636</ID>
+                              <Description>"inv_item_func"</Description>
+                              <ShowAsHex>1</ShowAsHex>
+                              <ShowAsSigned>0</ShowAsSigned>
+                              <VariableType>4 Bytes</VariableType>
+                              <Address>+0</Address>
+                              <Offsets>
+                                <Offset>E0</Offset>
+                                <Offset>20</Offset>
+                                <Offset>0</Offset>
                               </Offsets>
                             </CheatEntry>
                           </CheatEntries>
@@ -3087,7 +3161,7 @@
                       <VariableType>2 Bytes</VariableType>
                       <Address>+0</Address>
                       <Offsets>
-                        <Offset>0*20+8</Offset>
+                        <Offset>11*20+8</Offset>
                       </Offsets>
                       <CheatEntries>
                         <CheatEntry>
@@ -3189,6 +3263,99 @@
                               <Offsets>
                                 <Offset>353</Offset>
                               </Offsets>
+                            </CheatEntry>
+                            <CheatEntry>
+                              <ID>1055</ID>
+                              <Description>"quest_awards"</Description>
+                              <ShowAsHex>1</ShowAsHex>
+                              <ShowAsSigned>0</ShowAsSigned>
+                              <VariableType>4 Bytes</VariableType>
+                              <Address>+0</Address>
+                              <Offsets>
+                                <Offset>408</Offset>
+                              </Offsets>
+                              <CheatEntries>
+                                <CheatEntry>
+                                  <ID>1056</ID>
+                                  <Description>"quest_awards_profile"</Description>
+                                  <ShowAsSigned>0</ShowAsSigned>
+                                  <VariableType>Byte</VariableType>
+                                  <Address>+0</Address>
+                                  <Offsets>
+                                    <Offset>58</Offset>
+                                  </Offsets>
+                                </CheatEntry>
+                                <CheatEntry>
+                                  <ID>1078</ID>
+                                  <Description>"quest_awards_count"</Description>
+                                  <ShowAsSigned>0</ShowAsSigned>
+                                  <VariableType>4 Bytes</VariableType>
+                                  <Address>+0</Address>
+                                  <Offsets>
+                                    <Offset>59</Offset>
+                                  </Offsets>
+                                </CheatEntry>
+                                <CheatEntry>
+                                  <ID>1057</ID>
+                                  <Description>"quest_awards_itens"</Description>
+                                  <ShowAsHex>1</ShowAsHex>
+                                  <ShowAsSigned>0</ShowAsSigned>
+                                  <VariableType>4 Bytes</VariableType>
+                                  <Address>+0</Address>
+                                  <Offsets>
+                                    <Offset>5D</Offset>
+                                  </Offsets>
+                                  <CheatEntries>
+                                    <CheatEntry>
+                                      <ID>1058</ID>
+                                      <Description>"quest_awards_itens_ptr_array"</Description>
+                                      <ShowAsHex>1</ShowAsHex>
+                                      <ShowAsSigned>0</ShowAsSigned>
+                                      <VariableType>4 Bytes</VariableType>
+                                      <Address>+0</Address>
+                                      <Offsets>
+                                        <Offset>C</Offset>
+                                      </Offsets>
+                                      <CheatEntries>
+                                        <CheatEntry>
+                                          <ID>632</ID>
+                                          <Description>"quest_awards_itens_array_sequence-index-mul-28"</Description>
+                                          <ShowAsHex>1</ShowAsHex>
+                                          <ShowAsSigned>0</ShowAsSigned>
+                                          <VariableType>4 Bytes</VariableType>
+                                          <Address>+0</Address>
+                                          <Offsets>
+                                            <Offset>0*28</Offset>
+                                          </Offsets>
+                                          <CheatEntries>
+                                            <CheatEntry>
+                                              <ID>633</ID>
+                                              <Description>"quest_awards_itens_id"</Description>
+                                              <ShowAsSigned>0</ShowAsSigned>
+                                              <VariableType>4 Bytes</VariableType>
+                                              <Address>+0</Address>
+                                            </CheatEntry>
+                                            <CheatEntry>
+                                              <ID>634</ID>
+                                              <Description>"quest_awards_itens_count_receive"</Description>
+                                              <ShowAsSigned>0</ShowAsSigned>
+                                              <VariableType>4 Bytes</VariableType>
+                                              <Address>+5</Address>
+                                            </CheatEntry>
+                                            <CheatEntry>
+                                              <ID>635</ID>
+                                              <Description>"quest_awards_itens_prob"</Description>
+                                              <ShowAsSigned>0</ShowAsSigned>
+                                              <VariableType>Float</VariableType>
+                                              <Address>+9</Address>
+                                            </CheatEntry>
+                                          </CheatEntries>
+                                        </CheatEntry>
+                                      </CheatEntries>
+                                    </CheatEntry>
+                                  </CheatEntries>
+                                </CheatEntry>
+                              </CheatEntries>
                             </CheatEntry>
                             <CheatEntry>
                               <ID>105</ID>
@@ -4819,6 +4986,2933 @@ szCloseCmd:
 [DISABLE]
 dealloc(newmem)
 </AssemblerScript>
+    </CheatEntry>
+    <CheatEntry>
+      <ID>1059</ID>
+      <Description>"scripts"</Description>
+      <Options moDefaultCollapsed="1" moManualExpandCollapse="1"/>
+      <GroupHeader>1</GroupHeader>
+      <Address>0</Address>
+      <CheatEntries>
+        <CheatEntry>
+          <ID>608</ID>
+          <Description>"teste teste teste"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(freeMoveMem, 128)
+alloc(freeMoveCode, 256)
+
+label(coordsBuf)
+label(npcIdVal)
+label(extraArg)
+label(savedEsp)
+label(runCode)
+label(exitCode)
+
+freeMoveMem:
+coordsBuf:
+  dd (float)681.1820068
+  dd (float)220.93
+  dd (float)-2310.690918
+
+npcIdVal:
+  dd #3945
+
+extraArg:
+  dd 0
+
+savedEsp:
+  dd 0
+
+freeMoveCode:
+runCode:
+  pushad
+  pushfd
+  mov [savedEsp],esp
+
+  mov eax,[ElementClient.exe+A39F5C]
+  test eax,eax
+  jz exitCode
+  mov eax,[eax+1C]
+  test eax,eax
+  jz exitCode
+  cmp dword ptr [eax+6C],0
+  je exitCode
+
+  lea ecx,[coordsBuf]
+  mov edx,[npcIdVal]
+  push [extraArg]
+  call ElementClient.exe+4D5FC0
+
+exitCode:
+  mov esp,[savedEsp]
+  popfd
+  popad
+  ret
+
+createthread(freeMoveCode)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1076</ID>
+          <Description>"teste teste teste"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(freeMoveMem, 128)
+alloc(freeMoveCode, 256)
+
+label(coordsBuf)
+label(npcIdVal)
+label(extraArg)
+label(savedEsp)
+label(runCode)
+label(exitCode)
+
+freeMoveMem:
+coordsBuf:
+  dd (float)681.1820068
+  dd (float)220.93
+  dd (float)-2310.690918
+
+npcIdVal:
+  dd #3945
+
+extraArg:
+  dd 0
+
+savedEsp:
+  dd 0
+
+freeMoveCode:
+runCode:
+  pushad
+  pushfd
+  mov [savedEsp],esp
+
+  mov eax,[ElementClient.exe+A39F5C]
+  test eax,eax
+  jz exitCode
+  mov eax,[eax+1C]
+  test eax,eax
+  jz exitCode
+  cmp dword ptr [eax+6C],0
+  je exitCode
+
+  lea ecx,[coordsBuf]
+  mov edx,[npcIdVal]
+  push [extraArg]
+  call ElementClient.exe+4D5FC0
+
+exitCode:
+  mov esp,[savedEsp]
+  popfd
+  popad
+  ret
+
+createthread(freeMoveCode)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1075</ID>
+          <Description>"teste teste teste"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(freeMoveMem, 128)
+alloc(freeMoveCode, 256)
+
+label(coordsBuf)
+label(npcIdVal)
+label(extraArg)
+label(savedEsp)
+label(runCode)
+label(exitCode)
+
+freeMoveMem:
+coordsBuf:
+  dd (float)681.1820068
+  dd (float)220.93
+  dd (float)-2310.690918
+
+npcIdVal:
+  dd #3945
+
+extraArg:
+  dd 0
+
+savedEsp:
+  dd 0
+
+freeMoveCode:
+runCode:
+  pushad
+  pushfd
+  mov [savedEsp],esp
+
+  mov eax,[ElementClient.exe+A39F5C]
+  test eax,eax
+  jz exitCode
+  mov eax,[eax+1C]
+  test eax,eax
+  jz exitCode
+  cmp dword ptr [eax+6C],0
+  je exitCode
+
+  lea ecx,[coordsBuf]
+  mov edx,[npcIdVal]
+  push [extraArg]
+  call ElementClient.exe+4D5FC0
+
+exitCode:
+  mov esp,[savedEsp]
+  popfd
+  popad
+  ret
+
+createthread(freeMoveCode)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1074</ID>
+          <Description>"------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"</Description>
+          <GroupHeader>1</GroupHeader>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1072</ID>
+          <Description>"Navigator AutoPath local npc quest"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/* para achar use quem acessa esse endereco no vtable do CECGameUIMan,Ex:
+baseaddress + real base + CECUIManager + CECGameUIMan + 0 = vtable
+00E39F5C    +     1C    +     14       +      8       + 0 = vtable
+abra janela de quests mecha o mouse em cima dos links verdes, clique em um,
+vai aparecer dois igual no fim da lista vai ser o segundo, localize a funcao
+que antes registrador recebe id da quest do link verde no meu caso mov edx,[esi+00000254],
+siga a funcao depois do registrador, ja na funcao localize a primeira funcao que antes dela
+e montado a estrutura do player esta funcao e a que valida a quest npc e coordenadas, logo apos
+esta funcao a proxima funcao ou seja a primeira apos ja e o AutoPath.
+original func:
+ElementClient.exe+4D75A0 - 80 7D F3 00           - cmp byte ptr [ebp-0D],00 { 0 }
+ElementClient.exe+4D75A4 - 75 24                 - jne ElementClient.exe+4D75CA
+ElementClient.exe+4D75A6 - A1 5C9FE300           - mov eax,[ElementClient.exe+A39F5C] { (00E412A0) }
+ElementClient.exe+4D75AB - 8B 40 1C              - mov eax,[eax+1C]
+ElementClient.exe+4D75AE - 8B 40 18              - mov eax,[eax+18]
+ElementClient.exe+4D75B1 - 83 B8 94000000 01     - cmp dword ptr [eax+00000094],01 { 1 }
+ElementClient.exe+4D75B8 - 75 10                 - jne ElementClient.exe+4D75CA
+ElementClient.exe+4D75BA - F3 0F7E 45 DC         - movq xmm0,[ebp-24]
+ElementClient.exe+4D75BF - 8B 45 E4              - mov eax,[ebp-1C]
+ElementClient.exe+4D75C2 - 66 0FD6 45 D0         - movq [ebp-30],xmm0
+ElementClient.exe+4D75C7 - 89 45 D8              - mov [ebp-28],eax
+ElementClient.exe+4D75CA - 8B 55 EC              - mov edx,[ebp-14] // Npc/Mob id, no server id, but yes mob/npc data base id
+ElementClient.exe+4D75CD - 8D 4D D0              - lea ecx,[ebp-30] // Coords
+ElementClient.exe+4D75D0 - 57                    - push edi         // Quest id
+ElementClient.exe+4D75D1 - E8 EAE9FFFF           - call ElementClient.exe+4D5FC0
+*/
+[ENABLE]
+alloc(questMoveMem, 128)
+alloc(questMoveCode, 256)
+
+label(coordsBuf)
+label(npcIdVal)
+label(questIdVal)
+label(savedEsp)
+label(runCode)
+label(exitCode)
+
+questMoveMem:
+coordsBuf:
+  dd (float)-1440.889648 // X
+  dd (float)253.0678253 //  Y
+  dd (float)909.6467896 //  Z
+
+npcIdVal:
+  dd #2195 //npc id auto talk, or 0
+
+questIdVal:
+  dd #0 // quest id auto select, npc is hadled? auto talk quest, or 0
+
+savedEsp:
+  dd 0
+
+questMoveCode:
+runCode:
+  pushad
+  pushfd
+  mov [savedEsp],esp
+
+  mov eax,[ElementClient.exe+A39F5C]
+  test eax,eax
+  jz exitCode
+  mov eax,[eax+1C]
+  test eax,eax
+  jz exitCode
+  cmp dword ptr [eax+6C],0
+  je exitCode
+
+  lea ecx,[coordsBuf]
+  mov edx,[npcIdVal]
+  push [questIdVal]
+  call ElementClient.exe+4D5FC0
+
+exitCode:
+  mov esp,[savedEsp]
+  popfd
+  popad
+  ret
+
+createthread(questMoveCode)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>607</ID>
+          <Description>"sendpack distribuir pontos"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/*original funct destribuir pontos
+
+
+ElementClient.exe+1287C0 - 55                    - push ebp
+ElementClient.exe+1287C1 - 8B EC                 - mov ebp,esp
+ElementClient.exe+1287C3 - 83 EC 0C              - sub esp,0C { 12 }
+ElementClient.exe+1287C6 - 53                    - push ebx
+ElementClient.exe+1287C7 - 56                    - push esi
+ElementClient.exe+1287C8 - 8B F1                 - mov esi,ecx
+ElementClient.exe+1287CA - B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (042F6028) }
+ElementClient.exe+1287CF - 57                    - push edi
+ElementClient.exe+1287D0 - 6A 12                 - push 12 { 18 }
+ElementClient.exe+1287D2 - 8B 86 5C020000        - mov eax,[esi+0000025C]
+ElementClient.exe+1287D8 - 8B 9E 60020000        - mov ebx,[esi+00000260]
+ElementClient.exe+1287DE - 89 45 F4              - mov [ebp-0C],eax
+ElementClient.exe+1287E1 - 8B 86 58020000        - mov eax,[esi+00000258]
+ElementClient.exe+1287E7 - 89 45 F8              - mov [ebp-08],eax
+ElementClient.exe+1287EA - 8B 86 54020000        - mov eax,[esi+00000254]
+ElementClient.exe+1287F0 - 89 45 FC              - mov [ebp-04],eax
+ElementClient.exe+1287F3 - E8 B8614600           - call ElementClient.exe+58E9B0
+ElementClient.exe+1287F8 - 8B F8                 - mov edi,eax
+ElementClient.exe+1287FA - 85 FF                 - test edi,edi
+ElementClient.exe+1287FC - 74 3D                 - je ElementClient.exe+12883B
+ElementClient.exe+1287FE - 8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+ElementClient.exe+128804 - B8 16000000           - mov eax,00000016 { 22 }
+ElementClient.exe+128809 - 66 89 07              - mov [edi],ax
+ElementClient.exe+12880C - 8B 45 FC              - mov eax,[ebp-04]
+ElementClient.exe+12880F - 89 47 02              - mov [edi+02],eax
+ElementClient.exe+128812 - 8B 45 F8              - mov eax,[ebp-08]
+ElementClient.exe+128815 - 57                    - push edi
+ElementClient.exe+128816 - 89 47 06              - mov [edi+06],eax
+ElementClient.exe+128819 - 8B 45 F4              - mov eax,[ebp-0C]
+ElementClient.exe+12881C - 68 BB000000           - push 000000BB { 187 }
+ElementClient.exe+128821 - 89 47 0A              - mov [edi+0A],eax
+ElementClient.exe+128824 - 89 5F 0E              - mov [edi+0E],ebx
+ElementClient.exe+128827 - 8B 49 20              - mov ecx,[ecx+20]
+ElementClient.exe+12882A - 68 A9000000           - push 000000A9 { 169 }
+ElementClient.exe+12882F - E8 1C133E00           - call ElementClient.exe+509B50
+ElementClient.exe+128834 - 8B CF                 - mov ecx,edi
+ElementClient.exe+128836 - E8 B5354600           - call ElementClient.exe+58BDF0
+ElementClient.exe+12883B - C7 86 50020000 00000000 - mov [esi+00000250],00000000 { 0 }
+ElementClient.exe+128845 - 0F57 C0               - xorps xmm0,xmm0
+ElementClient.exe+128848 - 0F11 86 54020000      - movups [esi+00000254],xmm0
+ElementClient.exe+12884F - 5F                    - pop edi
+ElementClient.exe+128850 - 0F11 86 64020000      - movups [esi+00000264],xmm0
+ElementClient.exe+128857 - 5E                    - pop esi
+ElementClient.exe+128858 - 5B                    - pop ebx
+ElementClient.exe+128859 - 8B E5                 - mov esp,ebp
+ElementClient.exe+12885B - 5D                    - pop ebp
+ElementClient.exe+12885C - C2 0400               - ret 0004 { 4 }
+
+*/
+
+/* invoke pet
+ElementClient.exe+3F2DF6 - 6A 06                 - push 06 { 6 }
+ElementClient.exe+3F2DF8 - B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (0434E028) }
+ElementClient.exe+3F2DFD - E8 AEBB1900           - call ElementClient.exe+58E9B0
+ElementClient.exe+3F2E02 - 8B F0                 - mov esi,eax
+ElementClient.exe+3F2E04 - 85 F6                 - test esi,esi
+ElementClient.exe+3F2E06 - 74 2B                 - je ElementClient.exe+3F2E33
+ElementClient.exe+3F2E08 - 8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+ElementClient.exe+3F2E0E - B8 64000000           - mov eax,00000064 { 100 }
+ElementClient.exe+3F2E13 - 56                    - push esi
+ElementClient.exe+3F2E14 - 68 AF000000           - push 000000AF { 175 }
+ElementClient.exe+3F2E19 - 66 89 06              - mov [esi],ax
+ElementClient.exe+3F2E1C - 89 5E 02              - mov [esi+02],ebx // pet index
+ElementClient.exe+3F2E1F - 8B 49 20              - mov ecx,[ecx+20]
+ElementClient.exe+3F2E22 - 68 A9000000           - push 000000A9 { 169 }
+ElementClient.exe+3F2E27 - E8 246D1100           - call ElementClient.exe+509B50
+ElementClient.exe+3F2E2C - 8B CE                 - mov ecx,esi
+ElementClient.exe+3F2E2E - E8 BD8F1900           - call ElementClient.exe+58BDF0
+
+*/
+[ENABLE]
+
+alloc(SmartMoveToNPC, 2048)
+label(ExitSmartNPC)
+
+SmartMoveToNPC:
+  push ebp
+  mov ebp, esp
+  sub esp, 16
+  push edi
+  push ebx
+  push esi
+
+  mov ecx,ElementClient.exe+A12D64
+  push 12
+  call ElementClient.exe+58E9B0
+  mov edi,eax
+  test edi,edi
+  je ExitSmartNPC
+  mov ecx,[ElementClient.exe+A39F5C]
+  mov eax,00000016
+  mov [edi],ax
+  mov [edi+02],#00000000 //con
+  push edi
+  mov [edi+06],#00000000 //int
+  push 000000BB
+  mov [edi+0A],#00000001 //for
+  mov [edi+0E],#00000000 //des
+  mov ecx,[ecx+20]
+  push 000000A9
+  call ElementClient.exe+509B50
+  mov ecx,edi
+
+ExitSmartNPC:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret
+
+createthread(SmartMoveToNPC)
+
+[DISABLE]
+
+unregistersymbol(SmartMoveToNPC)
+dealloc(SmartMoveToNPC)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1077</ID>
+          <Description>"-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------"</Description>
+          <GroupHeader>1</GroupHeader>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>455</ID>
+          <Description>"2 moveto navigator"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(SmartMoveToNPC, 2048)
+label(ExitSmartNPC)
+
+SmartMoveToNPC:
+  pushad
+
+  // 1. Obtém a base oficial do Player
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitSmartNPC
+  mov eax, [eax+1C]
+  test eax, eax
+  je ExitSmartNPC
+  mov ecx, [eax+2C]            // EBX = PlayerBase
+  test ecx, ecx
+  je ExitSmartNPC
+
+  // 2. Aloca o bloco de 128 bytes (0x80) no Heap da engine
+  //mov ecx, ElementClient.exe+A11E44
+  /*push 00000080
+  call ElementClient.exe+58BAA0
+  mov esi, eax                 // ESI = Struct de Navegação Completo
+  test esi, esi
+  je ExitSmartNPC*/
+
+  // 3. Preenche o cabeçalho com o código de comando inteligente (0x014A)
+  mov dword ptr [esi], 0000014A {330}
+
+  // 4. Define o tipo de alvo (03 = NPC / Objeto interativo)
+  mov dword ptr [esi+0C], 00000000
+
+  // 5. Injeta as coordenadas de destino (Substitua pelos valores desejados)
+  mov dword ptr [esi+10], 2269.121094   // Coordenada X
+  mov dword ptr [esi+14], 336.9165955   // Coordenada Y (Altura/Z no PW dependendo do eixo)
+  mov dword ptr [esi+18], #60    // altitude
+  //mov dword ptr [esi+54], 00000011
+
+  //mov dword ptr [esi+1C], 00000001         // Flag de ativação de pathfinding
+  //mov dword ptr [esi+20], 00000010         // Máscara de malha de terreno
+  // 6. Prepara os registradores e despacha para a função +3CE470
+  /*mov eax, 0000006D
+  mov ecx, ebx*/
+  mov ebx,00000001
+
+  push esi
+  call ElementClient.exe+3C9610
+
+ExitSmartNPC:
+  popad
+  ret
+
+createthread(SmartMoveToNPC)
+
+[DISABLE]
+
+unregistersymbol(SmartMoveToNPC)
+dealloc(SmartMoveToNPC)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>507</ID>
+          <Description>"Acept party"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{
+ [ElementClient.exe+A3F0E0] //popup hit dialog
+ para achalo basta por breakpoint no sendpack
+ ache o local inicial do procedimento antes do call sendpack
+ oque voce deve procurar esta ai (ebp-148)    - 6AFDAE57 &lt;- valor da variavel
+ com o valor da variavel na mao nao tem erro busquea e va entrando e saindo do
+ grupo o valor vai aumentado ate sobrar 1 ou 2, busque reverso nao ponha breakpoint
+ busque somente pelo endereco 2 a 3 pesquisa ja chega na base. parse funcao:
+
+ ELEMENTCLIENT.exe+384AE6- 75 3C                 - jne ELEMENTCLIENT.exe+384B24
+ELEMENTCLIENT.exe+384AE8- 6A 0A                 - push 0A
+ELEMENTCLIENT.exe+384AEA- E8 C19E2000           - call ELEMENTCLIENT.exe+58E9B0
+ELEMENTCLIENT.exe+384AEF- 8B C8                 - mov ecx,eax
+ELEMENTCLIENT.exe+384AF1- 89 8D A8FEFFFF        - mov [ebp-00000158],ecx
+ELEMENTCLIENT.exe+384AF7- 85 C9                 - test ecx,ecx
+ELEMENTCLIENT.exe+384AF9- 0F84 16320000         - je ELEMENTCLIENT.exe+387D15
+ELEMENTCLIENT.exe+384AFF- 8B 95 A4FEFFFF        - mov edx,[ebp-0000015C]
+ELEMENTCLIENT.exe+384B05- B8 1C000000           - mov eax,0000001C
+ELEMENTCLIENT.exe+384B0A- 66 89 01              - mov [ecx],ax
+ELEMENTCLIENT.exe+384B0D- 8B 85 B8FEFFFF        - mov eax,[ebp-00000148]
+ELEMENTCLIENT.exe+384B13- 51                    - push ecx
+ELEMENTCLIENT.exe+384B14- 89 51 02              - mov [ecx+02],edx
+ELEMENTCLIENT.exe+384B17- 89 41 06              - mov [ecx+06],eax
+ELEMENTCLIENT.exe+384B1A- 68 B3000000           - push 000000B3
+ELEMENTCLIENT.exe+384B1F- E9 B5000000           - jmp ELEMENTCLIENT.exe+384BD9
+****************************************************************************
+ 0019ED6C(ebp-15C)    - ********             - (dword)********(********) //id do lider do grupo que esta convidando
+ 0019ED80(ebp-148)    - 6AFDAE57             - (dword)6AFDAE57(1795010135) //timer da janela
+ 0019ED70(ebp-158)    - FFFFFFFF             - (dword)FFFFFFFF(4294967295) // reserva/alloc
+}
+[ENABLE]
+
+alloc(RunOnce, 256)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp, esp
+  push ebx
+  push esi
+
+  // 1. Lê o timestamp do convite direto da base do diálogo ([ElementClient.exe+A3F0E0] + 0x14)
+  mov eax, [ElementClient.exe+A3F0E0] //popup hit dialog +14 time, +10 id player
+  test eax, eax
+  je ExitFunc
+  mov ebx, [eax+14]          // EBX = Timestamp exato do convite
+
+  // 2. Aloca o buffer de 10 bytes (0x0A)
+  mov ecx, ElementClient.exe+A12D64
+  push 0A
+  call ElementClient.exe+58E9B0
+  mov esi, eax
+  test esi, esi
+  je ExitFunc
+
+  // 3. Preenche o pacote 0x001C (Opcode + ID do Líder + Timestamp do diálogo)
+  mov word ptr [esi], 001C
+  mov dword ptr [esi+02], #688416
+  mov [esi+06], ebx
+
+  // 4. Valida o gerenciador de rede e envia o pacote
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je FreeBuffer
+  mov ecx, [eax+20]
+  test ecx, ecx
+  je FreeBuffer
+
+  push esi
+  push 000000B3
+  push 000000A9
+  call ElementClient.exe+509B50
+
+FreeBuffer:
+  // 5. Libera o buffer alocado
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebx
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+createthread(RunOnce)
+
+[DISABLE]
+dealloc(RunOnce)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>346</ID>
+          <Description>"Atak Target mob 0 function"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(ExecutarFuncao, 1024)
+alloc(seu_valor_esi, 4)
+
+registersymbol(ExecutarFuncao)
+registersymbol(seu_valor_esi)
+
+seu_valor_esi:
+  dd #2185234970
+
+ExecutarFuncao:
+  // 1. Salva o estado da thread para segurança
+  pushad
+
+  // 2. Resolve o EDI/ECX a partir da base estrutural estável do jogo
+  mov ecx, [ELEMENTCLIENT.exe+A39F5C]
+  test ecx, ecx
+  jz _sair
+  mov ecx, [ecx+1C]
+  test ecx, ecx
+  jz _sair
+  mov ecx, [ecx+2C]
+  test ecx, ecx
+  jz _sair
+  mov edi, ecx // EDI e ECX agora apontam para o controller correto
+
+  // 3. Prepara os argumentos reais que a função exige.
+  // Como estamos fora do fluxo original, não podemos usar "esi" ou "[ebp-28]".
+  // Normalmente, no PW, esses argumentos também vêm de offsets da base.
+  // Para fins de teste seguro, vamos simular os pushes com estruturas limpas:
+  push 0          // Equivalente ao antigo 'push esi' (se for um ID ou ponteiro nulo)
+  push 0          // Equivalente ao antigo 'push [ebp-28]' (valor temporário seguro)
+
+  // 4. Move o seu valor gigante para EBX e coloca na pilha
+  mov ebx,[edi+0000059C] //[seu_valor_esi]
+  push ebx
+
+  // 5. Executa a chamada da função nativa do jogo
+  call ELEMENTCLIENT.exe+3EEB20
+
+_sair:
+  // 6. Restaura estritamente a pilha e finaliza a thread
+  popad
+  ret
+
+// Cria a thread imediatamente ao ativar o script
+createthread(ExecutarFuncao)
+
+[DISABLE]
+dealloc(ExecutarFuncao)
+dealloc(seu_valor_esi)
+unregistersymbol(ExecutarFuncao)
+unregistersymbol(seu_valor_esi)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1060</ID>
+          <Description>"botoes"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>//ElementClient.exe+6E2D8E - 68 60C5D400           - push ElementClient.exe+94C560 { ("IDCANCEL") }
+//ElementClient.exe+6E2DBD - 68 F4C4D400           - push ElementClient.exe+94C4F4 { ("IDYES") }
+//ElementClient.exe+6E2DE7 - 68 FCC4D400           - push ElementClient.exe+94C4FC { ("IDNO") }
+
+[ENABLE]
+// Aloca memória para a estrutura unificada e a rotina de chamada
+alloc(AllButtonsAndCallMem, 4096)
+label(TriggerButton)
+label(ExitRoutine)
+
+// Registra todos os símbolos globais para uso na tabela do Cheat Engine
+registersymbol(AllButtonsAndCallMem)
+registersymbol(TriggerButton)
+registersymbol(Btn_Save_Ptr)
+registersymbol(Btn_Delet_Ptr)
+registersymbol(Btn_Loading_Ptr)
+registersymbol(Btn_Close_Ptr)
+registersymbol(FaceCmd_Ptr)
+registersymbol(Btn_Daily_Ptr)
+registersymbol(Btn_Instance_Ptr)
+registersymbol(Btn_Holiday_Ptr)
+registersymbol(Btn_Sign_Ptr)
+registersymbol(Btn_Record_Ptr)
+registersymbol(Btn_QuickTeam_Ptr)
+registersymbol(Btn_Cancel_Ptr)
+registersymbol(Btn_GotoNPC_Ptr)
+registersymbol(Btn_Level_Ptr)
+registersymbol(Chk_Level_Ptr)
+registersymbol(Lst_Nearbypp_Ptr)
+
+AllButtonsAndCallMem:
+  // --- SEÇÃO 1: Ponteiros estáticos (dd para 32-bits) ---
+  Btn_Save_Ptr:
+    dd ELEMENTCLIENT.exe+0xA018B8
+  Btn_Delet_Ptr:
+    dd ELEMENTCLIENT.exe+0xA018C8
+  Btn_Loading_Ptr:
+    dd ELEMENTCLIENT.exe+0xA018E0
+  Btn_Close_Ptr:
+    dd ELEMENTCLIENT.exe+0xA018F8
+  FaceCmd_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01A78
+  Btn_Daily_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01AD8
+  Btn_Instance_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01AF0
+  Btn_Holiday_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01B08
+  Btn_Sign_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01B20
+  Btn_Record_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01B38
+  Btn_QuickTeam_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01B50
+  Btn_Cancel_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01B68
+  Btn_GotoNPC_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01B80
+  Btn_Level_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01B98
+  Chk_Level_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01BB0
+  Lst_Nearbypp_Ptr:
+    dd ELEMENTCLIENT.exe+0xA01DC0
+
+  // --- SEÇÃO 2: Rotina de Execução ---
+  TriggerButton:
+    pushad                        // Salva os registradores na pilha
+
+    mov edx, [Btn_Close_Ptr]      // Lê o endereço estático guardado
+    mov ecx, [edx]                // Lê o ponteiro real da instância do objeto
+    test ecx, ecx                 // Valida se o ponteiro não é nulo
+    je ExitRoutine                // Salta corretamente se for zero
+
+    mov eax, [ecx]                // Lê a vtable do objeto
+
+    push 0                        // Parâmetro wParam / flags
+    push 0202                     // 0x202 = WM_LBUTTONUP
+
+    call dword ptr [eax+3C]       // Executa a função virtual de clique
+
+  ExitRoutine:
+    popad                         // Restaura os registradores
+    ret                           // Retorna
+
+[DISABLE]
+// Limpeza da memória alocada e remoção de todos os símbolos
+dealloc(AllButtonsAndCallMem)
+
+unregistersymbol(AllButtonsAndCallMem)
+unregistersymbol(TriggerButton)
+unregistersymbol(Btn_Save_Ptr)
+unregistersymbol(Btn_Delet_Ptr)
+unregistersymbol(Btn_Loading_Ptr)
+unregistersymbol(Btn_Close_Ptr)
+unregistersymbol(FaceCmd_Ptr)
+unregistersymbol(Btn_Daily_Ptr)
+unregistersymbol(Btn_Instance_Ptr)
+unregistersymbol(Btn_Holiday_Ptr)
+unregistersymbol(Btn_Sign_Ptr)
+unregistersymbol(Btn_Record_Ptr)
+unregistersymbol(Btn_QuickTeam_Ptr)
+unregistersymbol(Btn_Cancel_Ptr)
+unregistersymbol(Btn_GotoNPC_Ptr)
+unregistersymbol(Btn_Level_Ptr)
+unregistersymbol(Chk_Level_Ptr)
+unregistersymbol(Lst_Nearbypp_Ptr)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1061</ID>
+          <Description>"Close npc dialog"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(newmem, 256)
+label(exit)
+label(szCloseCmd)
+
+createthread(newmem)
+
+newmem:
+  // 1. Navega pela cadeia de ponteiros até CECGameUIMan: [[[00E39F5C]+1C]+14]+8
+  mov eax, [00E39F5C]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+1C]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+14]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+08]
+  test eax, eax
+  je exit
+
+  // 2. Obtém o ponteiro da janela ativa atual em +0x450
+  mov ecx, [eax+450]
+  test ecx, ecx
+  je exit
+
+  // 3. Verifica se a janela está visível (+0x90 == 1)
+  cmp byte ptr [ecx+90], 1
+  jne exit
+
+  // 4. Chama a função virtual [VTable + 0x34] passando "Btn_Close"
+  mov eax, [ecx]
+  push szCloseCmd
+  call dword ptr [eax+34]
+
+exit:
+  ret
+
+szCloseCmd:
+  db 'Btn_Close', 0
+
+[DISABLE]
+dealloc(newmem)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>276</ID>
+          <Description>"Goto mob 0"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+-- DIGITE AQUI O NOME EXATO DA DESCRIÇÃO NA SUA TABELA:
+local mobx = "mob target X"
+local moby = "mob target Y"
+local mobz = "mob target Z"
+
+local recx = AddressList.getMemoryRecordByDescription(mobx)
+local recy = AddressList.getMemoryRecordByDescription(moby)
+local recz = AddressList.getMemoryRecordByDescription(mobz)
+if recx then
+  -- Cria um símbolo com o endereço real calculado pelo Cheat Engine
+  registerSymbol("gotoX", recx.CurrentAddress, true)
+  registerSymbol("gotoY", recy.CurrentAddress, true)
+  registerSymbol("gotoZ", recz.CurrentAddress, true)
+else
+  showMessage("Erro: Não encontrei a descrição: " .. recx)
+end
+{$asm}
+
+// -------------------------------------------------------------
+// SEU CÓDIGO ASSEMBLY DAQUI PARA BAIXO
+// Agora a palavra "PonteiroTabela" vale exatamente o seu ponteiro da tabela
+// -------------------------------------------------------------
+
+alloc(TargetMoveScript, 2048)
+label(ExitTargetMove)
+
+// Variáveis de Destino (Expostas para fácil alteração)
+label(TargetX)
+label(TargetY)
+label(TargetZ)
+
+TargetMoveScript:
+  push ebp
+  mov ebp, esp
+  sub esp, 32
+  push edi
+  push ebx
+  push esi
+
+  // 1. Obtém o PlayerBase oficial
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitTargetMove
+  mov edx, [eax+1C]
+  test edx, edx
+  je ExitTargetMove
+  mov edi, [edx+2C]            // EDI = PlayerBase
+  test edi, edi
+  je ExitTargetMove
+
+  // 2. Aloca a struct de argumentos no Heap (128 bytes)
+  mov ecx, ElementClient.exe+A11E44
+  push 00000080
+  call ElementClient.exe+58BAA0
+  mov esi, eax                 // ESI = Struct de argumentos para [ebp+08]
+  test esi, esi
+  je ExitTargetMove
+
+  // 3. Define o subtipo de comando em +0C como 0 (movimento no terreno)
+  mov dword ptr [esi+0C], 00000000
+
+  // ==========================================================
+  // 4. INJEÇÃO DAS VARIÁVEIS CONVERTIDAS PARA INTEIRO (FISTP)
+  // ==========================================================
+
+  // Converte TargetX (float) para inteiro em [esi+10]
+  fld dword ptr [gotoX]      // Carrega o X da variável
+  fistp dword ptr [ebp-04]     // Converte para inteiro de 32 bits
+  mov eax, [ebp-04]
+  mov [esi+10], eax            // Grava o X em +10
+
+  // Converte TargetZ (float) para inteiro em [esi+14]
+  fld dword ptr [gotoZ]      // Carrega o Z da variável
+  fistp dword ptr [ebp-04]     // Converte para inteiro de 32 bits
+  mov eax, [ebp-04]
+  mov [esi+14], eax            // Grava o Z em +14
+
+  // Zera flags secundárias de elevação
+  mov dword ptr [esi+18], 60 // 00000000 para nao criar rota
+  mov ecx, edi
+  push esi
+  call ElementClient.exe+3CE470
+
+ExitTargetMove:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+// ==========================================================
+// BLOCO DE VARIÁVEIS DECLARADAS (MODIFIQUE AQUI OU VIA MEMÓRIA)
+// ==========================================================
+TargetX:
+  dd (float)-290.418335           // Substitua pelas coordenadas X desejadas
+
+TargetY:
+  dd (float)240.8629913              // Coordenada Y (se aplicável para cálculo)
+
+TargetZ:
+  dd (float)419.6364136            // Substitua pelas coordenadas Z desejadas
+
+registersymbol(TargetX)
+registersymbol(TargetY)
+registersymbol(TargetZ)
+
+createthread(TargetMoveScript)
+
+[DISABLE]
+{$lua}
+unregisterSymbol("gotoX")
+unregisterSymbol("gotoY")
+unregisterSymbol("gotoZ")
+{$asm}
+unregistersymbol(TargetX)
+unregistersymbol(TargetY)
+unregistersymbol(TargetZ)
+unregistersymbol(TargetMoveScript)
+dealloc(TargetMoveScript)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1062</ID>
+          <Description>"Invocar pet janela"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(newmem, 256)
+label(exit)
+label(szCloseCmd)
+
+createthread(newmem)
+
+newmem:
+  // 1. Navega pela cadeia de ponteiros até CECGameUIMan: [[[00E39F5C]+1C]+14]+8
+  mov eax, [00E39F5C]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+1C]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+14]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+08]
+  test eax, eax
+  je exit
+
+  // 2. Obtém o ponteiro da janela ativa atual em +0x450
+  mov ecx, [eax+6B0] //6B0 janela de reviver, 450 janela ativa atual, reviver nao aparece ai
+  test ecx, ecx
+  je exit
+
+  // 3. Verifica se a janela está visível (+0x90 == 1)
+  cmp byte ptr [ecx+90], 1
+  jne exit
+
+  // 4. Chama a função virtual [VTable + 0x34] passando
+  mov eax, [ecx]
+  push szCloseCmd
+  call dword ptr [eax+34]
+
+exit:
+  ret
+szCloseCmd:
+  db 'recall1', 0
+/*
+"summon1"
+"recall1"
+*/
+[DISABLE]
+dealloc(newmem)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1063</ID>
+          <Description>"moveTo function"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>{
+  ==============================================================
+  PW: Invocador de Movimento Parâmetrizado (+3CE470)
+  ==============================================================
+}
+
+[ENABLE]
+
+alloc(TargetMoveScript, 2048)
+label(ExitTargetMove)
+
+// Variáveis de Destino (Expostas para fácil alteração)
+label(TargetX)
+label(TargetY)
+label(TargetZ)
+
+TargetMoveScript:
+  push ebp
+  mov ebp, esp
+  sub esp, 32
+  push edi
+  push ebx
+  push esi
+
+  // 1. Obtém o PlayerBase oficial
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitTargetMove
+  mov edx, [eax+1C]
+  test edx, edx
+  je ExitTargetMove
+  mov edi, [edx+2C]            // EDI = PlayerBase
+  test edi, edi
+  je ExitTargetMove
+
+  // 2. Aloca a struct de argumentos no Heap (128 bytes)
+  mov ecx, ElementClient.exe+A11E44
+  push 00000080
+  call ElementClient.exe+58BAA0
+  mov esi, eax                 // ESI = Struct de argumentos para [ebp+08]
+  test esi, esi
+  je ExitTargetMove
+
+  // 3. Define o subtipo de comando em +0C como 0 (movimento no terreno)
+  mov dword ptr [esi+0C], 00000000
+
+  // ==========================================================
+  // 4. INJEÇÃO DAS VARIÁVEIS CONVERTIDAS PARA INTEIRO (FISTP)
+  // ==========================================================
+
+  // Converte TargetX (float) para inteiro em [esi+10]
+  fld dword ptr [TargetX]      // Carrega o X da variável
+  fistp dword ptr [ebp-04]     // Converte para inteiro de 32 bits
+  mov eax, [ebp-04]
+  mov [esi+10], eax            // Grava o X em +10
+
+  // Converte TargetZ (float) para inteiro em [esi+14]
+  fld dword ptr [TargetZ]      // Carrega o Z da variável
+  fistp dword ptr [ebp-04]     // Converte para inteiro de 32 bits
+  mov eax, [ebp-04]
+  mov [esi+14], eax            // Grava o Z em +14
+
+  // Zera flags secundárias de elevação
+  mov dword ptr [esi+18], 60 // 0 chao , outro numero voar
+
+  // ==========================================================
+  // 5. EXECUÇÃO DO DESPACHANTE OFICIAL
+  // ==========================================================
+
+  // Destrava o estado ocioso do player zerando o offset de pausa (+A8C)
+  //mov dword ptr [edi+00000A8C], 00000000
+
+  // Prepara a chamada: ECX = PlayerBase, Push ESI = Ponteiro da struct
+  mov ecx, edi
+  push esi
+  call ElementClient.exe+3CE470
+
+ExitTargetMove:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+// ==========================================================
+// BLOCO DE VARIÁVEIS DECLARADAS (MODIFIQUE AQUI OU VIA MEMÓRIA)
+// ==========================================================
+TargetX:
+  dd 2312           // Substitua pelas coordenadas X desejadas
+
+TargetY:
+  dd 00000000              // Coordenada Y alt
+
+TargetZ:
+  dd -614            // Substitua pelas coordenadas Z desejadas
+
+registersymbol(TargetX)
+registersymbol(TargetY)
+registersymbol(TargetZ)
+
+createthread(TargetMoveScript)
+
+[DISABLE]
+
+unregistersymbol(TargetX)
+unregistersymbol(TargetY)
+unregistersymbol(TargetZ)
+unregistersymbol(TargetMoveScript)
+dealloc(TargetMoveScript)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>371</ID>
+          <Description>"moveto navigator"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(SmartMoveToNPC, 2048)
+label(ExitSmartNPC)
+
+SmartMoveToNPC:
+  push ebp
+  mov ebp, esp
+  sub esp, 16
+  push edi
+  push ebx
+  push esi
+
+  // 1. Obtém a base oficial do Player
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitSmartNPC
+  mov edx, [eax+1C]
+  test edx, edx
+  je ExitSmartNPC
+  mov ebx, [edx+2C]            // EBX = PlayerBase
+  test ebx, ebx
+  je ExitSmartNPC
+
+  // 2. Aloca o bloco de 128 bytes (0x80) no Heap da engine
+  mov ecx, ElementClient.exe+A11E44
+  push 00000080
+  call ElementClient.exe+58BAA0
+  mov esi, eax                 // ESI = Struct de Navegação Completo
+  test esi, esi
+  je ExitSmartNPC
+
+  // 3. Preenche o cabeçalho com o código de comando inteligente (0x014A)
+  mov dword ptr [esi], 0000014A
+
+  // 4. Define o tipo de alvo (03 = NPC / Objeto interativo)
+  mov dword ptr [esi+0C], 00000000
+
+  // 5. Injeta as coordenadas de destino (Substitua pelos valores desejados)
+  mov dword ptr [esi+10], 2269.121094   // Coordenada X
+  mov dword ptr [esi+14], 336.9165955   // Coordenada Y (Altura/Z no PW dependendo do eixo)
+  mov dword ptr [esi+18], 300.00000    // Coordenada Z
+  //mov dword ptr [esi+54], 00000011
+
+  //mov dword ptr [esi+1C], 00000001         // Flag de ativação de pathfinding
+  //mov dword ptr [esi+20], 00000010         // Máscara de malha de terreno
+  // 6. Prepara os registradores e despacha para a função +3CE470
+  mov eax, 0000006D
+  mov ecx, ebx
+  mov edi, ebx
+
+  push esi
+  call ElementClient.exe+3CE470
+
+ExitSmartNPC:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret
+
+createthread(SmartMoveToNPC)
+
+[DISABLE]
+
+unregistersymbol(SmartMoveToNPC)
+dealloc(SmartMoveToNPC)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>409</ID>
+          <Description>"moveto navigator fly alt"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(SmartMoveToNPC, 2048)
+label(ExitSmartNPC)
+
+SmartMoveToNPC:
+  push ebp
+  mov ebp, esp
+  sub esp, 16
+  push edi
+  push ebx
+  push esi
+
+  // 1. Obtém a base oficial do Player
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitSmartNPC
+  mov edx, [eax+1C]
+  test edx, edx
+  je ExitSmartNPC
+  mov ebx, [edx+2C]            // EBX = PlayerBase
+  test ebx, ebx
+  je ExitSmartNPC
+
+  // 2. Aloca o bloco de 128 bytes (0x80) no Heap da engine
+  mov ecx, ElementClient.exe+A11E44
+  push 00000080
+  call ElementClient.exe+58BAA0
+  mov esi, eax                 // ESI = Struct de Navegação Completo
+  test esi, esi
+  je ExitSmartNPC
+
+  // acao feita
+  mov dword ptr [esi], 0000014A
+
+  mov dword ptr [esi+0C], 00000001 //typeoff 0-chao 1-toggle 3-struct
+
+  // altera altitude
+  mov dword ptr [esi+10], #50   // Em hex, Fly alt change max 69
+  mov eax, 0000006D
+  mov ecx, ebx
+  mov edi, ebx
+
+  push esi
+  call ElementClient.exe+3CE470
+
+ExitSmartNPC:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret
+
+createthread(SmartMoveToNPC)
+
+[DISABLE]
+
+unregistersymbol(SmartMoveToNPC)
+dealloc(SmartMoveToNPC)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>370</ID>
+          <Description>"pikup item function"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/*
+  push 01 // 01 Matts, 00 drops
+  push ebx // item server id
+  mov ecx,edi // playerstruct
+  call ELEMENTCLIENT.exe+3EEC70
+*/
+[ENABLE]
+alloc(ExecutarFuncao, 1024)
+alloc(seu_valor_esi, 4)
+
+registersymbol(ExecutarFuncao)
+registersymbol(seu_valor_esi)
+
+seu_valor_esi:
+  dd #3222430843
+
+ExecutarFuncao:
+  // 1. Salva o estado da thread para segurança
+  pushad
+
+  mov ebx,[seu_valor_esi]
+
+  mov ecx, [ELEMENTCLIENT.exe+A39F5C]
+  test ecx, ecx
+  jz _sair
+  mov ecx, [ecx+1C]
+  test ecx, ecx
+  jz _sair
+  mov ecx, [ecx+2C]
+  test ecx, ecx
+  jz _sair
+  mov edi, ecx
+  jz _sair
+
+  push 01 // 01 Matts, 00 drops
+  push ebx
+  call ELEMENTCLIENT.exe+3EEC70
+
+_sair:
+  // 6. Restaura estritamente a pilha e finaliza a thread
+  popad
+  ret
+
+// Cria a thread imediatamente ao ativar o script
+createthread(ExecutarFuncao)
+
+[DISABLE]
+dealloc(ExecutarFuncao)
+dealloc(seu_valor_esi)
+unregistersymbol(ExecutarFuncao)
+unregistersymbol(seu_valor_esi)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1064</ID>
+          <Description>"Revive por janela"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(newmem, 256)
+label(exit)
+label(szCloseCmd)
+
+createthread(newmem)
+
+newmem:
+  // 1. Navega pela cadeia de ponteiros até CECGameUIMan: [[[00E39F5C]+1C]+14]+8
+  mov eax, [00E39F5C]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+1C]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+14]
+  test eax, eax
+  je exit
+
+  mov eax, [eax+08]
+  test eax, eax
+  je exit
+
+  // 2. Obtém o ponteiro da janela ativa atual em +0x450
+  mov ecx, [eax+450] //724 janela de reviver, 450 janela ativa atual, reviver nao aparece ai
+  test ecx, ecx
+  je exit
+
+  // 3. Verifica se a janela está visível (+0x90 == 1)
+  cmp byte ptr [ecx+90], 1
+  jne exit
+
+  // 4. Chama a função virtual [VTable + 0x34]
+  mov eax, [ecx]
+  push szCloseCmd
+  call dword ptr [eax+34]
+
+exit:
+  ret
+szCloseCmd:
+  db 'confirm', 0
+/*
+Nome do Botão	O que ele faz na tela de morte	        Correspondência no seu código
+"confirm"	    Teleporta para a vila/cidade.	        Opção 4
+"back"	        Por item / pergaminho.	                Opção 5
+"accept"	    Aceitar ressurreição por um Sacerdote.  Opção 6
+*/
+[DISABLE]
+dealloc(newmem)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>418</ID>
+          <Description>"Send party"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(RunOnce, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp, esp
+  push edi
+  push ebx
+  push esi
+
+  // Define diretamente o ID do NPC desejado
+  mov ebx, #688416
+
+  push 06
+  mov ecx,ElementClient.exe+A12D64
+  call ElementClient.exe+58E9B0
+  mov esi,eax
+  test esi,esi
+  je ExitFunc
+  mov ecx,[ElementClient.exe+A39F5C]
+  mov eax,0000001B
+  push esi
+  mov [esi],ax
+  //mov eax,[esp+10]
+  push 000000AF
+  mov [esi+02],ebx // id player
+  mov ecx,[ecx+20]
+  push 000000A9
+  call ElementClient.exe+509B50
+
+  // 10. Limpa/descarrega o buffer criado após o envio
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+  jmp ExitFunc
+
+FreeBuffer:
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+// Executa a rotina uma única vez via thread independente
+createthread(RunOnce)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1065</ID>
+          <Description>"toggle fly function"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(ToggleFlyScript, 2048)
+label(ExitToggleFly)
+
+ToggleFlyScript:
+  push ebp
+  mov ebp, esp
+  sub esp, 16
+  push edi
+  push ebx
+  push esi
+
+  // 1. Obtém a base oficial do Player
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitToggleFly
+  mov edx, [eax+1C]
+  test edx, edx
+  je ExitToggleFly
+  mov ebx, [edx+2C]            // EBX = PlayerBase real
+  test ebx, ebx
+  je ExitToggleFly
+  // 2. Destrava o estado ocioso do player (evita conflito de animação)
+  //mov dword ptr [ebx+00000A8C], 00000000
+
+  // 3. Prepara os parâmetros para a função de Toggle (+3C0460)
+  // ECX = PlayerBase
+  // Push 0 = Argumento consumido pelo ret 4 da função
+  mov ecx, ebx
+  push 00000000
+
+  call ElementClient.exe+3C0460
+
+ExitToggleFly:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+createthread(ToggleFlyScript)
+
+[DISABLE]
+
+unregistersymbol(ToggleFlyScript)
+dealloc(ToggleFlyScript)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>415</ID>
+          <Description>"sendpack buy item"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/* codigo original
+compra itens ids: 5292,774,771, quantidades, 1 3 2 1
+37 1 0 40 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 5292 0 72 0 1 0
+37 1 0 40 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 5292 0 72 0 3 0
+37 1 0 40 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 774  0  1 0 2 0
+37 1 0 40 0 0 0 0 0 0 0 0 0 0 0 0 0 1 0 771  0  2 0 1 0
+
+
+ 8D 34 5B              - lea esi,[ebx+ebx*2] //total de itens diferentes + total de itens diferentes * 2
+ B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (042D3028) }
+ C1 E6 02              - shl esi,02 { 2 } //multiplicacao esi * 4
+ 8D 46 26              - lea eax,[esi+26] // soma valores esi + 26
+ 50                    - push eax // tamano do bloco
+ 89 45 DC              - mov [ebp-24],eax
+ E8 A3331A00           - call ElementClient.exe+58E9B0
+ 8B F8                 - mov edi,eax
+ 85 FF                 - test edi,edi
+ 74 7A                 - je ElementClient.exe+3EB68D
+ 8D 57 02              - lea edx,[edi+02]
+ B8 25000000           - mov eax,00000025 { 37 }
+ 8D 4E 1C              - lea ecx,[esi+1C]
+ C7 02 01000000        - mov [edx],00000001 { 1 }
+ 56                    - push esi
+ 8B 75 C0              - mov esi,[ebp-40]
+ 89 4A 04              - mov [edx+04],ecx
+ C7 42 08 00000000     - mov [edx+08],00000000 { 0 }
+ C7 42 0C 00000000     - mov [edx+0C],00000000 { 0 }
+ C7 42 10 00000000     - mov [edx+10],00000000 { 0 }
+ C7 42 14 00000000     - mov [edx+14],00000000 { 0 }
+ C7 42 18 00000000     - mov [edx+18],00000000 { 0 }
+ C7 42 1C 00000000     - mov [edx+1C],00000000 { 0 }
+ 89 5A 20              - mov [edx+20],ebx //total de itens
+ 83 C2 24              - add edx,24 { 36 }
+ 56                    - push esi
+ 52                    - push edx
+ 66 89 07              - mov [edi],ax
+ E8 DB4D3E00           - call ElementClient.exe+7D0440
+ A1 5C9FE300           - mov eax,[ElementClient.exe+A39F5C] { (00E412A0) }
+ 83 C4 0C              - add esp,0C { 12 }
+ 8B 48 20              - mov ecx,[eax+20]
+ 8B 45 DC              - mov eax,[ebp-24]
+ 57                    - push edi
+ 05 A9000000           - add eax,000000A9 { 169 }
+ 50                    - push eax
+ 68 A9000000           - push 000000A9 { 169 }
+ E8 CCE41100           - call ElementClient.exe+509B50
+ 8B CF                 - mov ecx,edi
+ E8 65071A00           - call ElementClient.exe+58BDF0
+*/
+
+[ENABLE]
+
+alloc(RunOnce, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp, esp
+  sub esp, 40                  // Reserva espaço local na pilha para [ebp-24]
+  push ebx
+  push esi
+  push edi
+
+  mov ebx, 00000001            // Total de tipos de itens = 1
+  lea esi, [ebx+ebx*2]         // 1 + 2 = 3
+  mov ecx, ElementClient.exe+A12D64
+  shl esi, 02                  // 3 * 4 = 12 (0xC) bytes de dados dos itens
+  lea eax, [esi+26]            // 12 + 38 (0x26) = 50 (0x32) bytes totais
+  push eax                     // Tamanho do bloco para alocação
+  mov [ebp-24], eax
+  call ElementClient.exe+58E9B0 // Aloca o buffer do pacote
+  mov edi, eax                 // Guarda o ponteiro base intacto em EDI
+  test edi, edi
+  je ExitFunc
+
+  // Cabeçalho do pacote (Base EDI)
+  mov word ptr [edi], #37      // 0x25 (37) nos primeiros 2 bytes
+  lea edx, [edi+02]            // EDX aponta para EDI + 2
+  lea ecx, [esi+1C]            // Tamanho interno (0xC + 0x1C = 0x28 / 40)
+
+  mov dword ptr [edx], 00000001      // [edi+02] = 1
+  mov dword ptr [edx+04], ecx        // [edi+06] = 40 (0x28)
+  mov dword ptr [edx+08], 00000000   // [edi+0A] = 0
+  mov dword ptr [edx+0C], 00000000   // [edi+0E] = 0
+  mov dword ptr [edx+10], 00000000   // [edi+12] = 0
+  mov dword ptr [edx+14], 00000000   // [edi+16] = 0
+  mov dword ptr [edx+18], 00000000   // [edi+1A] = 0
+  mov dword ptr [edx+1C], 00000000   // [edi+1E] = 0
+  mov dword ptr [edx+20], 00000001   // [edi+22] = Total de itens (1)
+
+  // Dados do Item (começam em edx+24, que é edi+26 / 38 bytes)
+  add edx, 24                        // EDX agora aponta para EDI + 0x26
+  mov dword ptr [edx], #772         // ID do Item (5292)
+  mov dword ptr [edx+04], #3        // Slot do item na loja NPC (72, conforme seu log)
+  mov dword ptr [edx+08], #1         // Quantidade a comprar (1)
+
+  // Envio do pacote
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je FreeBuffer
+
+  mov ecx, [eax+20]
+  mov eax, [ebp-24]
+  push edi                           // Passa o ponteiro base EDI intacto
+  add eax, 000000A9                  // Tamanho + 169
+  push eax
+  push 000000A9                      // Header/Opcode 0xA9 (169)
+  call ElementClient.exe+509B50      // Envia o pacote para o servidor
+
+FreeBuffer:
+  mov ecx, edi                       // Passa o ponteiro base EDI intacto para liberar
+  call ElementClient.exe+58BDF0      // Libera a memória alocada
+
+ExitFunc:
+  pop edi
+  pop esi
+  pop ebx
+  mov esp, ebp
+  pop ebp
+  ret                                // createthread não usa parâmetros (ret simples)
+
+createthread(RunOnce)
+
+[DISABLE]
+dealloc(RunOnce)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>381</ID>
+          <Description>"sendpack dialog npc"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(RunOnce, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp, esp
+  push edi
+  push ebx
+  push esi
+
+  // Define diretamente o ID do NPC desejado
+  mov esi, #2148560834
+
+  // 1. Carrega o ponteiro base global
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitFunc
+
+  // 2. Extrai EBX (Gerenciador/Estado global em [eax+20])
+  mov ebx, [eax+20]
+  test ebx, ebx
+  je ExitFunc
+
+  // 3. Extrai a estrutura correta do Player via cadeia [eax+1C] -&gt; [eax+2C]
+  mov ecx, [eax+1C]
+  test ecx, ecx
+  je ExitFunc
+  mov eax, [ecx+2C]
+  test eax, eax
+  je ExitFunc
+
+  // 4. Seta o ID do mob no offset de target real do player (0x59C)
+  mov [eax+0000059C], esi
+
+  // 5. Prepara o contexto de alocação de rede (A12D64)
+  mov ecx, ElementClient.exe+A12D64
+  push 06                            // Tamanho do pacote (6 bytes)
+  call ElementClient.exe+58E9B0      // Aloca o buffer do pacote
+  mov edi, eax                       // EDI = Ponteiro do buffer alocado
+  test edi, edi
+  je ExitFunc
+
+  // 6. Configura os ponteiros e parâmetros idênticos ao fluxo original do jogo
+  mov ecx, [ElementClient.exe+A39F5C]
+  test ecx, ecx
+  je FreeBuffer
+  mov eax, 00000023   //00000002 - target, 00000023 - dialog               // Opcode de seleção (2)
+
+  push edi                           // 1º Push: Ponteiro do buffer alocado
+  push 000000AF                      // 2º Push: Parâmetro constante AFh
+
+  // 7. Escreve o payload no buffer
+  mov [edi], ax                      // Escreve o opcode (2 bytes)
+  mov [edi+02], esi                  // Escreve o ID do mob (4 bytes)
+
+  // 8. Prepara o contexto final de envio em ECX e empurra o último parâmetro
+  mov ecx, [ecx+20]                  // Contexto de envio
+  push 000000A9                      // 3º Push: Parâmetro constante A9h
+
+  // 9. Dispara a função de envio de rede (SendPacket)
+  call ElementClient.exe+509B50
+
+  // 10. Limpa/descarrega o buffer criado após o envio
+  mov ecx, edi
+  call ElementClient.exe+58BDF0
+
+  // 11. Atualiza o estado de controle global em EBX (offset 0xFC)
+  mov [ebx+000000FC], esi
+  jmp ExitFunc
+
+FreeBuffer:
+  mov ecx, edi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+// Executa a rotina uma única vez via thread independente
+createthread(RunOnce)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>413</ID>
+          <Description>"sendpack finish quest"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/*
+55                    - push ebp
+8B EC                 - mov ebp,esp
+56                    - push esi
+6A 12                 - push 12 { 18 }
+B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (042D3028) }
+E8 A0474800           - call ElementClient.exe+58E9B0
+8B F0                 - mov esi,eax
+85 F6                 - test esi,esi
+74 42                 - je ElementClient.exe+10A258
+8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+B8 25000000           - mov eax,00000025 { 37 }
+66 89 06              - mov [esi],ax
+8B 45 08              - mov eax,[ebp+08]
+56                    - push esi
+89 46 0A              - mov [esi+0A],eax
+8B 45 0C              - mov eax,[ebp+0C]
+68 BB000000           - push 000000BB { 187 }
+C7 46 02 06000000     - mov [esi+02],00000006 { 6 }
+C7 46 06 08000000     - mov [esi+06],00000008 { 8 }
+89 46 0E              - mov [esi+0E],eax
+8B 49 20              - mov ecx,[ecx+20]
+68 A9000000           - push 000000A9 { 169 }
+E8 FFF83F00           - call ElementClient.exe+509B50
+8B CE                 - mov ecx,esi
+E8 981B4800           - call ElementClient.exe+58BDF0
+5E                    - pop esi
+5D                    - pop ebp
+C2 0800               - ret 0008 { 8 }
+*/
+
+[ENABLE]
+
+alloc(RunOnce, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp,esp
+  push esi
+  push 12 { 18 }
+  mov ecx,ElementClient.exe+A12D64 { (042C2028) }
+  call ElementClient.exe+58E9B0
+  mov esi,eax
+  test esi,esi
+  je ExitFunc
+
+  mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+  test ecx, ecx
+  je FreeBuffer     //se tiver erro no buffer tenta novamente
+  mov eax,00000025 { 37 }
+  mov [esi],ax
+  push esi
+
+  mov [esi+0A],#7400 //quest id
+
+  push 000000BB { 187 }
+  mov [esi+02],00000006 { 6 }
+  mov [esi+06],00000008 { 8 }
+
+  mov [esi+0E],00000000 //00000000 quest finish
+
+  mov ecx,[ecx+20]
+  push 000000A9 { 169 }
+  call ElementClient.exe+509B50
+
+  // 10. Limpa/descarrega o buffer criado após o envio
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+  // 11. Atualiza o estado de controle global em EBX (offset 0xFC)
+  //mov [ebx+000000FC], esi
+  jmp ExitFunc
+
+FreeBuffer:
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebp
+  ret 0008
+
+// Executa a rotina uma única vez via thread independente
+createthread(RunOnce)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>641</ID>
+          <Description>"sendpack finish quest receive item"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/*original funct finish quest receive item
+ElementClient.exe+10A200 - 55                    - push ebp
+ElementClient.exe+10A201 - 8B EC                 - mov ebp,esp
+ElementClient.exe+10A203 - 56                    - push esi
+ElementClient.exe+10A204 - 6A 12                 - push 12 { 18 }
+ElementClient.exe+10A206 - B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (04307028) }
+ElementClient.exe+10A20B - E8 A0474800           - call ElementClient.exe+58E9B0
+ElementClient.exe+10A210 - 8B F0                 - mov esi,eax
+ElementClient.exe+10A212 - 85 F6                 - test esi,esi
+ElementClient.exe+10A214 - 74 42                 - je ElementClient.exe+10A258
+ElementClient.exe+10A216 - 8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+ElementClient.exe+10A21C - B8 25000000           - mov eax,00000025 { 37 }
+ElementClient.exe+10A221 - 66 89 06              - mov [esi],ax
+ElementClient.exe+10A224 - 8B 45 08              - mov eax,[ebp+08]
+ElementClient.exe+10A227 - 56                    - push esi
+ElementClient.exe+10A228 - 89 46 0A              - mov [esi+0A],eax //EAX=00000302 quest id em hex
+ElementClient.exe+10A22B - 8B 45 0C              - mov eax,[ebp+0C]
+ElementClient.exe+10A22E - 68 BB000000           - push 000000BB { 187 }
+ElementClient.exe+10A233 - C7 46 02 06000000     - mov [esi+02],00000006 { 6 }
+ElementClient.exe+10A23A - C7 46 06 08000000     - mov [esi+06],00000008 { 8 }
+ElementClient.exe+10A241 - 89 46 0E              - mov [esi+0E],eax //EAX confirmado posicao do item!
+ElementClient.exe+10A244 - 8B 49 20              - mov ecx,[ecx+20]
+ElementClient.exe+10A247 - 68 A9000000           - push 000000A9 { 169 }
+ElementClient.exe+10A24C - E8 FFF83F00           - call ElementClient.exe+509B50
+ElementClient.exe+10A251 - 8B CE                 - mov ecx,esi
+ElementClient.exe+10A253 - E8 981B4800           - call ElementClient.exe+58BDF0
+ElementClient.exe+10A258 - 5E                    - pop esi
+ElementClient.exe+10A259 - 5D                    - pop ebp
+ElementClient.exe+10A25A - C2 0800               - ret 0008 { 8 }
+
+*/
+[ENABLE]
+
+alloc(SmartMoveToNPC, 2048)
+label(ExitSmartNPC)
+
+SmartMoveToNPC:
+  push ebp
+  mov ebp, esp
+  sub esp, 16
+  push edi
+  push ebx
+  push esi
+
+  push 12
+  mov ecx,ElementClient.exe+A12D64
+  call ElementClient.exe+58E9B0
+  mov esi,eax
+  test esi,esi
+  je ExitSmartNPC
+  mov ecx,[ElementClient.exe+A39F5C]
+  mov eax,00000025
+  mov [esi],ax
+  push esi
+  mov [esi+0A],#770 //quest id
+  push 000000BB
+  mov [esi+02],00000006
+  mov [esi+06],00000008
+  mov [esi+0E],#0 // item index
+  mov ecx,[ecx+20]
+  push 000000A9
+  call ElementClient.exe+509B50
+  mov ecx,esi
+  call ElementClient.exe+58BDF0
+
+ExitSmartNPC:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret
+
+createthread(SmartMoveToNPC)
+
+[DISABLE]
+
+unregistersymbol(SmartMoveToNPC)
+dealloc(SmartMoveToNPC)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1066</ID>
+          <Description>"sendpack forge item"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/* original
+esi:
+bytes hex: 25 00 0C 00 00 00 0C 00 00 00 00 00 00 00 A6 02 00 00 01 00 00 00 D2 FF 3F 01 28 D0 2E 04 00 00 00 00 29 BF 88 16 D9 3D A0 1A 6F BF DE 24 66 BF
+2 bytes decimal:   37 12 0 12 0 0 0 678 0 1 0 65490 319 53288 1070 0 0 48937 5768 15833 6816 49007 9438 48998 59245 16187 4719 15107
+
+ElementClient.exe+244C50 - 55                    - push ebp
+ElementClient.exe+244C51 - 8B EC                 - mov ebp,esp
+ElementClient.exe+244C53 - 56                    - push esi
+ElementClient.exe+244C54 - 6A 16                 - push 16 { 22 }
+ElementClient.exe+244C56 - B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (042ED028) }
+ElementClient.exe+244C5B - E8 509D3400           - call ElementClient.exe+58E9B0
+ElementClient.exe+244C60 - 8B F0                 - mov esi,eax
+ElementClient.exe+244C62 - 85 F6                 - test esi,esi
+ElementClient.exe+244C64 - 74 48                 - je ElementClient.exe+244CAE
+ElementClient.exe+244C66 - 8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+ElementClient.exe+244C6C - B8 25000000           - mov eax,00000025 { 37 }
+ElementClient.exe+244C71 - 66 89 06              - mov [esi],ax
+ElementClient.exe+244C74 - 8B 45 08              - mov eax,[ebp+08]
+ElementClient.exe+244C77 - 89 46 0A              - mov [esi+0A],eax
+ElementClient.exe+244C7A - 8B 45 0C              - mov eax,[ebp+0C] //item id
+ElementClient.exe+244C7D - 56                    - push esi
+ElementClient.exe+244C7E - 89 46 0E              - mov [esi+0E],eax
+ElementClient.exe+244C81 - 8B 45 10              - mov eax,[ebp+10] // quantidade a se forjar
+ElementClient.exe+244C84 - 68 BF000000           - push 000000BF { 191 }
+ElementClient.exe+244C89 - C7 46 02 0C000000     - mov [esi+02],0000000C { 12 }
+ElementClient.exe+244C90 - C7 46 06 0C000000     - mov [esi+06],0000000C { 12 }
+ElementClient.exe+244C97 - 89 46 12              - mov [esi+12],eax
+ElementClient.exe+244C9A - 8B 49 20              - mov ecx,[ecx+20]
+ElementClient.exe+244C9D - 68 A9000000           - push 000000A9 { 169 }
+ElementClient.exe+244CA2 - E8 A94E2C00           - call ElementClient.exe+509B50
+ElementClient.exe+244CA7 - 8B CE                 - mov ecx,esi
+ElementClient.exe+244CA9 - E8 42713400           - call ElementClient.exe+58BDF0
+ElementClient.exe+244CAE - 5E                    - pop esi
+ElementClient.exe+244CAF - 5D                    - pop ebp
+ElementClient.exe+244CB0 - C2 0C00               - ret 000C { 12 }
+*/
+[ENABLE]
+alloc(craft_exec, 64)
+alloc(craft_params, 16)
+label(item_id)
+label(item_amount)
+registersymbol(craft_params)
+registersymbol(item_id)
+registersymbol(item_amount)
+
+craft_params:
+item_id:
+dd #699
+item_amount:
+dd #1
+
+craft_exec:
+pushad
+mov eax, 00000001 //quantidade
+push eax
+mov eax, #699 //item id
+push eax
+push 0
+call ElementClient.exe+244C50
+popad
+ret
+
+createthread(craft_exec)
+
+[DISABLE]
+unregistersymbol(craft_params)
+unregistersymbol(item_id)
+unregistersymbol(item_amount)
+dealloc(craft_exec)
+dealloc(craft_params)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1067</ID>
+          <Description>"sendpack guardar pet "</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/* desmontar pet
+ElementClient.exe+3F2E7A - 6A 02                 - push 02 { 2 }
+ElementClient.exe+3F2E7C - B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (0434E028) }
+ElementClient.exe+3F2E81 - E8 2ABB1900           - call ElementClient.exe+58E9B0
+ElementClient.exe+3F2E86 - 8B F0                 - mov esi,eax
+ElementClient.exe+3F2E88 - 85 F6                 - test esi,esi
+ElementClient.exe+3F2E8A - 74 28                 - je ElementClient.exe+3F2EB4
+ElementClient.exe+3F2E8C - 8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+ElementClient.exe+3F2E92 - B8 65000000           - mov eax,00000065 { 101 }
+ElementClient.exe+3F2E97 - 56                    - push esi
+ElementClient.exe+3F2E98 - 68 AB000000           - push 000000AB { 171 }
+ElementClient.exe+3F2E9D - 66 89 06              - mov [esi],ax
+ElementClient.exe+3F2EA0 - 8B 49 20              - mov ecx,[ecx+20]
+ElementClient.exe+3F2EA3 - 68 A9000000           - push 000000A9 { 169 }
+ElementClient.exe+3F2EA8 - E8 A36C1100           - call ElementClient.exe+509B50
+ElementClient.exe+3F2EAD - 8B CE                 - mov ecx,esi
+ElementClient.exe+3F2EAF - E8 3C8F1900           - call ElementClient.exe+58BDF0
+
+
+*/
+[ENABLE]
+
+alloc(SmartMoveToNPC, 2048)
+label(ExitSmartNPC)
+
+SmartMoveToNPC:
+  push ebp
+  mov ebp, esp
+  sub esp, 16
+  push edi
+  push ebx
+  push esi
+
+  push 02 { 2 }
+  mov ecx,ElementClient.exe+A12D64 { (0434E028) }
+  call ElementClient.exe+58E9B0
+  mov esi,eax
+  test esi,esi
+  je ElementClient.exe+3F2EB4
+  mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+  mov eax,00000065 { 101 }
+  push esi
+  push 000000AB { 171 }
+  mov [esi],ax
+  mov ecx,[ecx+20]
+  push 000000A9 { 169 }
+  call ElementClient.exe+509B50
+  mov ecx,esi
+  call ElementClient.exe+58BDF0
+
+ExitSmartNPC:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret
+
+createthread(SmartMoveToNPC)
+
+[DISABLE]
+
+unregistersymbol(SmartMoveToNPC)
+dealloc(SmartMoveToNPC)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1068</ID>
+          <Description>"sendpack Invocar pet "</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/* invoke pet
+ElementClient.exe+3F2DF6 - 6A 06                 - push 06 { 6 }
+ElementClient.exe+3F2DF8 - B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (0434E028) }
+ElementClient.exe+3F2DFD - E8 AEBB1900           - call ElementClient.exe+58E9B0
+ElementClient.exe+3F2E02 - 8B F0                 - mov esi,eax
+ElementClient.exe+3F2E04 - 85 F6                 - test esi,esi
+ElementClient.exe+3F2E06 - 74 2B                 - je ElementClient.exe+3F2E33
+ElementClient.exe+3F2E08 - 8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+ElementClient.exe+3F2E0E - B8 64000000           - mov eax,00000064 { 100 }
+ElementClient.exe+3F2E13 - 56                    - push esi
+ElementClient.exe+3F2E14 - 68 AF000000           - push 000000AF { 175 }
+ElementClient.exe+3F2E19 - 66 89 06              - mov [esi],ax
+ElementClient.exe+3F2E1C - 89 5E 02              - mov [esi+02],ebx // pet index
+ElementClient.exe+3F2E1F - 8B 49 20              - mov ecx,[ecx+20]
+ElementClient.exe+3F2E22 - 68 A9000000           - push 000000A9 { 169 }
+ElementClient.exe+3F2E27 - E8 246D1100           - call ElementClient.exe+509B50
+ElementClient.exe+3F2E2C - 8B CE                 - mov ecx,esi
+ElementClient.exe+3F2E2E - E8 BD8F1900           - call ElementClient.exe+58BDF0
+
+*/
+[ENABLE]
+
+alloc(SmartMoveToNPC, 2048)
+label(ExitSmartNPC)
+
+SmartMoveToNPC:
+  push ebp
+  mov ebp, esp
+  sub esp, 16
+  push edi
+  push ebx
+  push esi
+
+  push 06 { 6 }
+  mov ecx,ElementClient.exe+A12D64 { (0434E028) }
+  call ElementClient.exe+58E9B0
+  mov esi,eax
+  test esi,esi
+  je ElementClient.exe+3F2E33
+  mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+  mov eax,00000064 { 100 }
+  push esi
+  push 000000AF { 175 }
+  mov [esi],ax
+  mov [esi+02], #00000000 // pet index
+  mov ecx,[ecx+20]
+  push 000000A9 { 169 }
+  call ElementClient.exe+509B50
+  mov ecx,esi
+  call ElementClient.exe+58BDF0
+
+ExitSmartNPC:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret
+
+createthread(SmartMoveToNPC)
+
+[DISABLE]
+
+unregistersymbol(SmartMoveToNPC)
+dealloc(SmartMoveToNPC)
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>374</ID>
+          <Description>"sendpack pickup new quest"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/*
+55                    - push ebp
+8B EC                 - mov ebp,esp
+56                    - push esi
+6A 16                 - push 16 { 22 }
+B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (042D3028) }
+E8 A0913700           - call ElementClient.exe+58E9B0
+8B F0                 - mov esi,eax
+85 F6                 - test esi,esi
+74 48                 - je ElementClient.exe+21585E
+8B 0D 5C9FE300        - mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+B8 25000000           - mov eax,00000025 { 37 }
+66 89 06              - mov [esi],ax
+8B 45 08              - mov eax,[ebp+08]
+89 46 0A              - mov [esi+0A],eax
+8B 45 0C              - mov eax,[ebp+0C]
+56                    - push esi
+89 46 0E              - mov [esi+0E],eax
+8B 45 10              - mov eax,[ebp+10]
+68 BF000000           - push 000000BF { 191 }
+C7 46 02 07000000     - mov [esi+02],00000007 { 7 }
+C7 46 06 0C000000     - mov [esi+06],0000000C { 12 }
+89 46 12              - mov [esi+12],eax
+8B 49 20              - mov ecx,[ecx+20]
+68 A9000000           - push 000000A9 { 169 }
+E8 F9422F00           - call ElementClient.exe+509B50
+8B CE                 - mov ecx,esi
+E8 92653700           - call ElementClient.exe+58BDF0
+5E                    - pop esi
+5D                    - pop ebp
+C2 0C00               - ret 000C { 12 }
+*/
+
+[ENABLE]
+
+alloc(RunOnce, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp,esp
+  push esi
+  push 16 { 22 }
+  mov ecx,ElementClient.exe+A12D64 { (042C2028) }
+  call ElementClient.exe+58E9B0
+  mov esi,eax
+  test esi,esi
+  je ExitFunc
+
+  mov ecx,[ElementClient.exe+A39F5C] { (00E412A0) }
+  test ecx, ecx
+  je FreeBuffer     //se tiver erro no buffer tenta novamente
+  mov eax,00000025 { 37 }
+  mov [esi],ax
+
+  mov [esi+0A],#31407 //quest id, 31407-diaria-40/59
+
+  push esi
+  push 000000BF { 191 }
+  mov [esi+02],00000007 { 7 }
+  mov [esi+06],0000000C { 12 }
+  mov [esi+0E],00000000 //00000000 new quest
+  mov [esi+12],00000000 //00000000 new quest
+
+  mov ecx,[ecx+20]
+  push 000000A9 { 169 }
+  call ElementClient.exe+509B50
+
+  // 10. Limpa/descarrega o buffer criado após o envio
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+  // 11. Atualiza o estado de controle global em EBX (offset 0xFC)
+  //mov [ebx+000000FC], esi
+  jmp ExitFunc
+
+FreeBuffer:
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebp
+  ret 000C
+
+// Executa a rotina uma única vez via thread independente
+createthread(RunOnce)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>416</ID>
+          <Description>"sendpack shell item"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>/*
+venda:
+penultimo posicao e o valor, 772 796 e  sao os id
+esi :
+1 item:
+37 2 0 20 0 1 0 772 0 14 0 1 0 160 0
+2 itens:
+37 2 0 20 0 1 0 772 0 31 0 2 0 160 0
+2 itens:
+37 2 0 20 0 1 0 796 0 28 0 2 0 340 0
+2 itens diferentes:
+37 2 0 36 0 2 0 776 0 13 0 1 0 840 0 772 0 31 0 1 0 160 0
+1 item valor alto:
+37 2 0 20 0 1 0 139 0 13 0 1 0 4800 0
+
+ 8B C6                 - mov eax,esi
+ B9 642DE100           - mov ecx,ElementClient.exe+A12D64 { (0432F028) }
+ C1 E0 04              - shl eax,04 { 4 }
+ 89 45 E8              - mov [ebp-18],eax
+ 83 C0 0E              - add eax,0E { 14 }
+ 50                    - push eax
+ 89 45 E4              - mov [ebp-1C],eax
+ E8 E4301A00           - call ElementClient.exe+58E9B0
+ 89 45 F0              - mov [ebp-10],eax
+ 85 C0                 - test eax,eax
+ 74 56                 - je ElementClient.exe+3EB929
+ 8D 50 02              - lea edx,[eax+02]
+ B9 25000000           - mov ecx,00000025 { 37 }
+ C7 02 02000000        - mov [edx],00000002 { 2 }
+ 66 89 08              - mov [eax],cx
+ 8B 45 E8              - mov eax,[ebp-18]
+ 50                    - push eax
+ 89 72 08              - mov [edx+08],esi
+ 57                    - push edi
+ 8D 48 04              - lea ecx,[eax+04]
+ 89 4A 04              - mov [edx+04],ecx
+ 83 C2 0C              - add edx,0C { 12 }
+ 52                    - push edx
+ E8 454B3E00           - call ElementClient.exe+7D0440
+ A1 5C9FE300           - mov eax,[ElementClient.exe+A39F5C] { (00E412A0) }
+ 83 C4 0C              - add esp,0C { 12 }
+ 8B 75 F0              - mov esi,[ebp-10]
+ 8B 48 20              - mov ecx,[eax+20]
+ 8B 45 E4              - mov eax,[ebp-1C]
+ 56                    - push esi
+ 05 A9000000           - add eax,000000A9 { 169 }
+ 50                    - push eax
+ 68 A9000000           - push 000000A9 { 169 }
+ E8 33E21100           - call ElementClient.exe+509B50
+ 8B CE                 - mov ecx,esi
+ E8 CC041A00           - call ElementClient.exe+58BDF0
+*/
+
+[ENABLE]
+
+alloc(SellOneItem, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+SellOneItem:
+  push ebp
+  mov ebp, esp
+  sub esp, 40                        // Reserva espaço para variáveis locais ([ebp-10], [ebp-18], [ebp-1C])
+  push ebx
+  push esi
+  push edi
+
+  mov esi, 00000001                  // Total de tipos de itens = 1
+  mov eax, esi
+  mov ecx, ElementClient.exe+A12D64
+  shl eax, 04                        // 1 * 16 = 16 (0x10) bytes de dados do item
+  mov [ebp-18], eax                  // Salva 0x10
+  add eax, 0E                        // 16 + 14 (0x0E) = 30 (0x1E) bytes totais do buffer
+  push eax                           // Tamanho do bloco a alocar
+  mov [ebp-1C], eax                  // Salva 0x1E
+  call ElementClient.exe+58E9B0      // Aloca a memória do pacote
+  mov [ebp-10], eax                  // Salva o ponteiro base
+  mov edi, eax                       // Usa EDI para preencher o buffer
+  test edi, edi
+  je ExitFunc
+
+  // Cabeçalho do pacote de Venda
+  mov ecx, 00000025                  // 37 (0x25)
+  mov word ptr [edi], cx             // [edi+0x00] = 37
+  lea edx, [edi+02]                  // EDX aponta para EDI + 2
+
+  mov dword ptr [edx], 00000002      // [edi+0x02] = 2 (Modo Venda)
+  mov eax, [ebp-18]                  // 16 (0x10)
+  lea ecx, [eax+04]                  // 16 + 4 = 20 (0x14)
+  mov dword ptr [edx+04], ecx        // [edi+0x06] = 20
+  mov dword ptr [edx+08], esi        // [edi+0x0A] = 1 (Total de tipos de itens)
+
+  // Dados do Item (começam em edx+0C, que é edi+0x0E)
+  add edx, 0C                        // EDX agora aponta para EDI + 0x0E
+  mov dword ptr [edx], #772          // ID do Item (Ex: 772)
+  mov dword ptr [edx+04], #15        // Slot do item na sua mochila/inventário (Ex: 14)
+  mov dword ptr [edx+08], #1         // Quantidade a vender (Ex: 1)
+  mov dword ptr [edx+0C], #160       // Preço unitário de venda do item (Ex: 160)
+
+  // Envio do pacote
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je FreeBuffer
+
+  mov esi, [ebp-10]                  // Recupera o ponteiro base original
+  mov ecx, [eax+20]
+  mov eax, [ebp-1C]                  // Recupera o tamanho total (30 / 0x1E)
+  push esi                           // Passa o ponteiro base do buffer
+  add eax, 000000A9                  // 30 + 169
+  push eax
+  push 000000A9                      // Opcode 0xA9 (169)
+  call ElementClient.exe+509B50      // Envia o pacote para o servidor
+
+FreeBuffer:
+  mov ecx, [ebp-10]                  // Ponteiro base original para liberar
+  call ElementClient.exe+58BDF0      // Libera a memória alocada
+
+ExitFunc:
+  pop edi
+  pop esi
+  pop ebx
+  mov esp, ebp
+  pop ebp
+  ret
+
+createthread(SellOneItem)
+
+[DISABLE]
+dealloc(SellOneItem)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1069</ID>
+          <Description>"sendpack skill"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(SafeSkillInject, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+SafeSkillInject:
+  push ebp
+  mov ebp, esp
+  sub esp, 08                        // Reserva espaço na pilha para variáveis locais (ID da Skill e Alvo)
+  push edi
+  push ebx
+  push esi
+
+  // ==========================================
+  // CONFIGURAÇÃO DOS PARÂMETROS DE TESTE
+  // ==========================================
+  mov eax, #177                        // 77 197 198ID da Habilidade desejada
+  mov [ebp-04], eax                  // Salva no espaço local [ebp-04]
+
+  // Validação do Ponteiro Base Global
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitFunc
+
+  mov ecx, [eax+1C]
+  test ecx, ecx
+  je ExitFunc
+
+  mov ebx, [ecx+2C]                  // EBX = Estrutura base do Player local
+  test ebx, ebx
+  je ExitFunc
+
+  // Captura o ID do alvo atual armazenado no offset 0x59C do player
+  mov edi, [ebx+0000059C]
+  mov [ebp-08], edi                  // Salva o ID do alvo em [ebp-08]
+  // Aloca 12 bytes para o pacote de skill utilizando o gerenciador nativo
+  mov ecx, ElementClient.exe+A12D64
+  push 0C                            // Tamanho do buffer (12 bytes)
+  call ElementClient.exe+58E9B0      // Aloca e retorna o ponteiro em EAX
+  mov esi, eax                       // ESI = Ponteiro do buffer alocado
+  test esi, esi
+  je ExitFunc
+
+  // Preenchimento do Payload estruturado
+  mov word ptr [esi], 0029           // Opcode base para ações de Habilidade (0x29)
+  mov eax, [ebp-04]                  // Recupera o ID da Skill da pilha
+  mov [esi+02], eax                  // Escreve o ID da Skill (4 bytes)
+  mov byte ptr [esi+06], 01      //01    // Flag de disparo ativo
+  mov byte ptr [esi+07], 01          // Flag de execução
+  mov eax, [ebp-08]                  // Recupera o ID do Alvo
+  mov [esi+08], eax                  // Escreve o Target ID no offset +08
+  // Configuração do contexto de socket e parâmetros de envio
+  mov ecx, [ElementClient.exe+A39F5C]
+  test ecx, ecx
+  je FreeBuffer
+  mov ecx, [ecx+20]                  // Contexto de rede ativo em ECX
+
+  // Ordem correta de empacotamento dos argumentos para a função SendPacket
+  push esi                           // 1º: Ponteiro do buffer de dados
+  push 000000B5                      // 2º: Parâmetro constante B5h (específico de skill)
+  push 000000A9                      // 3º: Parâmetro constante A9h
+
+  // Executa o envio de rede
+  call ElementClient.exe+509B50
+
+  // Liberação do buffer alocado
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+  jmp ExitFunc
+
+FreeBuffer:
+  mov ecx, esi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4                              // Retorno limpo preservando a integridade da pilha
+
+createthread(SafeSkillInject)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1070</ID>
+          <Description>"sendpacket target"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+
+alloc(RunOnce, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp, esp
+  push edi
+  push ebx
+  push esi
+
+  // Define diretamente o ID do NPC desejado
+  mov esi, #2148558947
+
+  // 1. Carrega o ponteiro base global
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitFunc
+
+  // 2. Extrai EBX (Gerenciador/Estado global em [eax+20])
+  mov ebx, [eax+20]
+  test ebx, ebx
+  je ExitFunc
+
+  // 3. Extrai a estrutura correta do Player via cadeia [eax+1C] -&gt; [eax+2C]
+  mov ecx, [eax+1C]
+  test ecx, ecx
+  je ExitFunc
+  mov eax, [ecx+2C]
+  test eax, eax
+  je ExitFunc
+
+  // 4. Seta o ID do mob no offset de target real do player (0x59C)
+  mov [eax+0000059C], esi
+
+  // 5. Prepara o contexto de alocação de rede (A12D64)
+  mov ecx, ElementClient.exe+A12D64
+  push 06                            // Tamanho do pacote (6 bytes)
+  call ElementClient.exe+58E9B0      // Aloca o buffer do pacote
+  mov edi, eax                       // EDI = Ponteiro do buffer alocado
+  test edi, edi
+  je ExitFunc
+
+  // 6. Configura os ponteiros e parâmetros idênticos ao fluxo original do jogo
+  mov ecx, [ElementClient.exe+A39F5C]
+  test ecx, ecx
+  je FreeBuffer
+  mov eax, 00000023   //00000002 - target, 00000023 - dialog               // Opcode de seleção (2)
+
+  push edi                           // 1º Push: Ponteiro do buffer alocado
+  push 000000AF                      // 2º Push: Parâmetro constante AFh
+
+  // 7. Escreve o payload no buffer
+  mov [edi], ax                      // Escreve o opcode (2 bytes)
+  mov [edi+02], esi                  // Escreve o ID do mob (4 bytes)
+
+  // 8. Prepara o contexto final de envio em ECX e empurra o último parâmetro
+  mov ecx, [ecx+20]                  // Contexto de envio
+  push 000000A9                      // 3º Push: Parâmetro constante A9h
+
+  // 9. Dispara a função de envio de rede (SendPacket)
+  call ElementClient.exe+509B50
+
+  // 10. Limpa/descarrega o buffer criado após o envio
+  mov ecx, edi
+  call ElementClient.exe+58BDF0
+
+  // 11. Atualiza o estado de controle global em EBX (offset 0xFC)
+  mov [ebx+000000FC], esi
+  jmp ExitFunc
+
+FreeBuffer:
+  mov ecx, edi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+// Executa a rotina uma única vez via thread independente
+createthread(RunOnce)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>307</ID>
+          <Description>"Target mob 0"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+{$lua}
+-- DIGITE AQUI O NOME EXATO DA DESCRIÇÃO NA SUA TABELA:
+local mobid = "mob server id"
+local recid = AddressList.getMemoryRecordByDescription(mobid)
+if recid then
+  -- Cria um símbolo com o endereço real calculado pelo Cheat Engine
+  registerSymbol("setTarget", recid.CurrentAddress, true)
+else
+  showMessage("Erro: Não encontrei a descrição: " .. recid)
+end
+{$asm}
+alloc(RunOnce, 2048)
+label(FreeBuffer)
+label(ExitFunc)
+
+RunOnce:
+  push ebp
+  mov ebp, esp
+  push edi
+  push ebx
+  push esi
+
+  // Define diretamente o ID do NPC desejado
+  mov esi, [setTarget]
+
+  // 1. Carrega o ponteiro base global
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je ExitFunc
+
+  // 2. Extrai EBX (Gerenciador/Estado global em [eax+20])
+  mov ebx, [eax+20]
+  test ebx, ebx
+  je ExitFunc
+
+  // 3. Extrai a estrutura correta do Player via cadeia [eax+1C] -&gt; [eax+2C]
+  mov ecx, [eax+1C]
+  test ecx, ecx
+  je ExitFunc
+  mov eax, [ecx+2C]
+  test eax, eax
+  je ExitFunc
+
+  // 4. Seta o ID do mob no offset de target real do player (0x59C)
+  mov [eax+0000059C], esi
+
+  // 5. Prepara o contexto de alocação de rede (A12D64)
+  mov ecx, ElementClient.exe+A12D64
+  push 06                            // Tamanho do pacote (6 bytes)
+  call ElementClient.exe+58E9B0      // Aloca o buffer do pacote
+  mov edi, eax                       // EDI = Ponteiro do buffer alocado
+  test edi, edi
+  je ExitFunc
+
+  // 6. Configura os ponteiros e parâmetros idênticos ao fluxo original do jogo
+  mov ecx, [ElementClient.exe+A39F5C]
+  test ecx, ecx
+  je FreeBuffer
+  mov eax, 00000002                  // Opcode de seleção (2)
+
+  push edi                           // 1º Push: Ponteiro do buffer alocado
+  push 000000AF                      // 2º Push: Parâmetro constante AFh
+
+  // 7. Escreve o payload no buffer
+  mov [edi], ax                      // Escreve o opcode (2 bytes)
+  mov [edi+02], esi                  // Escreve o ID do mob (4 bytes)
+
+  // 8. Prepara o contexto final de envio em ECX e empurra o último parâmetro
+  mov ecx, [ecx+20]                  // Contexto de envio
+  push 000000A9                      // 3º Push: Parâmetro constante A9h
+
+  // 9. Dispara a função de envio de rede (SendPacket)
+  call ElementClient.exe+509B50
+
+  // 10. Limpa/descarrega o buffer criado após o envio
+  mov ecx, edi
+  call ElementClient.exe+58BDF0
+
+  // 11. Atualiza o estado de controle global em EBX (offset 0xFC)
+  mov [ebx+000000FC], esi
+  jmp ExitFunc
+
+FreeBuffer:
+  mov ecx, edi
+  call ElementClient.exe+58BDF0
+
+ExitFunc:
+  pop esi
+  pop ebx
+  pop edi
+  mov esp, ebp
+  pop ebp
+  ret 4
+
+// Executa a rotina uma única vez via thread independente
+createthread(RunOnce)
+
+[DISABLE]
+{$lua}
+unregisterSymbol("setTarget")
+{$asm}
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>338</ID>
+          <Description>"Target mob 0 function"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+// Aloca memória para o nosso código e para as nossas variáveis de controle
+alloc(ExecutarFuncao, 1024)
+alloc(seu_valor_esi, 4)
+
+registersymbol(ExecutarFuncao)
+registersymbol(seu_valor_esi)
+
+// Inicializa a variável com um valor padrão (ex: 123). Altere este valor no Cheat Engine.
+seu_valor_esi:
+  dd #2148542845
+
+ExecutarFuncao:
+  // 1. Salva os registradores originais para evitar crash
+  pushad
+  mov esi,[seu_valor_esi]
+  push esi
+  mov eax,[ELEMENTCLIENT.exe+A39F5C]
+  mov ecx,[eax+1C]
+  mov ecx,[ecx+2C]
+  mov [ecx+00000E6C],esi
+
+  call ELEMENTCLIENT.exe+3F45B0
+
+_sair:
+  // Restaura os registradores e encerra a thread local
+  popad
+  ret
+createthread(ExecutarFuncao)
+[DISABLE]
+dealloc(ExecutarFuncao)
+dealloc(seu_valor_esi)
+unregistersymbol(ExecutarFuncao)
+unregistersymbol(seu_valor_esi)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>414</ID>
+          <Description>"pega crash"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(vehMem, 128)
+alloc(vehCode, 256)
+
+label(hVeh)
+label(lastCrashEip)
+label(vehHandler)
+label(initVeh)
+
+vehMem:
+hVeh:
+  dd 0
+lastCrashEip:
+  dd 0
+
+vehCode:
+vehHandler:
+  mov eax,[esp+04]        // PEXCEPTION_POINTERS
+  test eax,eax
+  jz passToGame
+
+  mov ecx,[eax]           // ExceptionRecord
+  test ecx,ecx
+  jz passToGame
+
+  cmp dword ptr [ecx],0C0000005  // EXCEPTION_ACCESS_VIOLATION
+  jne passToGame
+
+  mov edx,[ecx+0C]        // ExceptionAddress (EIP)
+  mov [lastCrashEip],edx
+
+passToGame:
+  xor eax,eax             // EXCEPTION_CONTINUE_SEARCH
+  ret
+
+initVeh:
+  pushad
+  pushfd
+
+  push vehHandler
+  push 1
+  call kernel32.AddVectoredExceptionHandler
+  mov [hVeh],eax
+
+  popfd
+  popad
+  ret
+
+//createthread(initVeh)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1071</ID>
+          <Description>"funcionou testes auto path"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(autoMoveMem, 128)
+alloc(autoMoveCode, 256)
+
+label(coordsBuf)
+label(npcIdVal)
+label(extraArg)
+label(savedEsp)
+label(runCode)
+label(exitCode)
+
+autoMoveMem:
+coordsBuf:
+  dd (float)501.52
+  dd (float)220.93
+  dd (float)160.29
+
+npcIdVal:
+  dd #6899
+
+extraArg:
+  dd 0
+
+savedEsp:
+  dd 0
+
+autoMoveCode:
+runCode:
+  pushad
+  pushfd
+  mov [savedEsp],esp
+
+  mov eax,[ElementClient.exe+A39F5C]
+  test eax,eax
+  jz exitCode
+  mov eax,[eax+1C]
+  test eax,eax
+  jz exitCode
+  cmp dword ptr [eax+6C],0
+  je exitCode
+
+  lea ecx,[coordsBuf]
+  mov edx,[npcIdVal]
+  push [extraArg]
+  call ElementClient.exe+4D5FC0
+
+exitCode:
+  mov esp,[savedEsp]
+  popfd
+  popad
+  ret
+
+createthread(autoMoveCode)
+
+[DISABLE]
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>609</ID>
+          <Description>"-----------------------------------------------------------------------------------------------------------"</Description>
+          <GroupHeader>1</GroupHeader>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>1073</ID>
+          <Description>"busca essence"</Description>
+          <VariableType>Auto Assembler Script</VariableType>
+          <AssemblerScript>[ENABLE]
+alloc(ThreadBuscaEssence, 256, ElementClient.exe)
+alloc(VarsEssence, 64, ElementClient.exe)
+
+label(Busca_ItemID)
+label(Resultado_Essence)
+label(Resultado_DataType)
+label(Iter_Buffer)
+label(Nao_Encontrou)
+label(Fim_Thread)
+
+VarsEssence:
+Busca_ItemID:
+  dd #12835            // &lt;-- Coloque aqui o ID do item (ex: 12593)
+Resultado_Essence:
+  dd 0                 // &lt;-- Receberá o endereço REAL da Essence!
+Resultado_DataType:
+  dd 0                 // &lt;-- Receberá o DATA_TYPE
+Iter_Buffer:
+  dd 0, 0, 0
+
+ThreadBuscaEssence:
+  pushad
+
+  // 1. Pega g_pGame ([ElementClient.exe+A39F5C])
+  mov eax, [ElementClient.exe+A39F5C]
+  test eax, eax
+  je Fim_Thread
+
+  // 2. Pega pElementDataMan ([g_pGame + 0x224]) e guarda em EBX
+  mov ebx, [eax+00000224]
+  test ebx, ebx
+  je Fim_Thread
+
+  // 3. Passa pEssenceMap (EBX + 0xD60) em ECX
+  lea edi, [ebx+00000D60]
+  mov ecx, edi
+
+  // 4. Chama HashMap::find (ElementClient.exe+90F80) -&gt; retorna EAX = &amp;Iter_Buffer
+  push Busca_ItemID
+  push Iter_Buffer
+  call ElementClient.exe+90F80
+
+  // 5. Pega o nó encontrado (pNode):
+  mov ecx, [eax+08]                   // ECX = pNode
+  test ecx, ecx
+  je Nao_Encontrou
+  cmp ecx, edi
+  je Nao_Encontrou
+
+  // 6. Dentro do nó (ECX): [ecx+00]=next, [ecx+04]=key, [ecx+08]=DATA_TYPE, [ecx+0C]=index
+  mov edx, [ecx+08]                   // &lt;-- EDX = DATA_TYPE!
+  test edx, edx
+  je Nao_Encontrou
+  cmp edx, 00000080
+  jae Nao_Encontrou
+  mov [Resultado_DataType], edx
+
+  mov esi, [ecx+0C]                   // &lt;-- ESI = index dentro da tabela!
+
+  // 7. Calcula o endereço real da Essence:
+  mov eax, [ebx+00000E60]             // Array de tamanhos das structs
+  test eax, eax
+  je Nao_Encontrou
+  mov ecx, [eax+edx*4]                // ECX = tamanho da struct
+  imul ecx, esi                       // ECX = index * tamanho
+
+  mov eax, [ebx+00000E50]             // Array de ponteiros base das tabelas
+  test eax, eax
+  je Nao_Encontrou
+  mov eax, [eax+edx*4]                // EAX = início da tabela
+  test eax, eax
+  je Nao_Encontrou
+  add eax, ecx                        // EAX = ponteiro exato da Essence!
+
+  cmp edx, 3B
+  jne Salva_Resultado
+  mov eax, [eax]
+
+Salva_Resultado:
+  mov [Resultado_Essence], eax
+  jmp Fim_Thread
+
+Nao_Encontrou:
+  mov dword ptr [Resultado_Essence], 0
+  mov dword ptr [Resultado_DataType], -1
+
+Fim_Thread:
+  popad
+  ret
+
+createthread(ThreadBuscaEssence)
+
+registersymbol(Busca_ItemID)
+registersymbol(Resultado_Essence)
+registersymbol(Resultado_DataType)
+
+[DISABLE]
+unregistersymbol(Busca_ItemID)
+unregistersymbol(Resultado_Essence)
+unregistersymbol(Resultado_DataType)
+
+dealloc(ThreadBuscaEssence)
+dealloc(VarsEssence)
+
+</AssemblerScript>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>637</ID>
+          <Description>"Busca_ItemID"</Description>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>2 Bytes</VariableType>
+          <Address>Busca_ItemID</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>639</ID>
+          <Description>"Resultado_Essence"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>Resultado_Essence</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>638</ID>
+          <Description>"Resultado_DataType"</Description>
+          <ShowAsHex>1</ShowAsHex>
+          <ShowAsSigned>0</ShowAsSigned>
+          <VariableType>4 Bytes</VariableType>
+          <Address>Resultado_DataType</Address>
+        </CheatEntry>
+        <CheatEntry>
+          <ID>640</ID>
+          <Description>"-----------------------------------------------------------------------------------------------------------"</Description>
+          <GroupHeader>1</GroupHeader>
+        </CheatEntry>
+      </CheatEntries>
     </CheatEntry>
   </CheatEntries>
   <CheatCodes>
