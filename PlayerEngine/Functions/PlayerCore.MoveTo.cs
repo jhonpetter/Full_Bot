@@ -121,6 +121,24 @@ namespace Full_Bot
 
             _asm.RunScript(_mem, ResolveScriptPath(AutoPathScript), vars);
         }
+        public void MoveTo(float rawX, float rawY, float rawZ, uint flyMode = 0u)
+        {
+            var vars = new Dictionary<string, uint>
+            {
+                { "INT_X", unchecked((uint)Convert.ToInt32(rawX)) },
+                { "INT_Y", unchecked((uint)Convert.ToInt32(rawY)) },
+                { "INT_Z", unchecked((uint)Convert.ToInt32(rawZ)) },
+                { "FLY_MODE", flyMode }
+            };
+
+            _asm.RunScript(_mem, ResolveScriptPath(MoveToScript), vars);
+        }
+
+        public void MoveToFly(float rawX, float rawZ, int altitude)
+        {
+            MoveTo(rawX, 0f, rawZ, flyMode: 60u);
+            SetFlyAltitude(altitude);
+        }
     }
 
     public partial class PlayerCore
@@ -154,6 +172,10 @@ namespace Full_Bot
         public void MoveAutoPath(float x, float y, float z, uint npcId = 0u, uint questId = 0u)
         {
             Movement.AutoPath(x, y, z, npcId, questId);
+        }
+        public void MoveToFly(float rawX, float rawZ, int altitude)
+        {
+            Movement.MoveToFly(rawX, rawZ, altitude);
         }
     }
 }

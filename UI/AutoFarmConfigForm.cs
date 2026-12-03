@@ -663,7 +663,7 @@ namespace Full_Bot
 
             try
             {
-                p.CastSkill(skillId);
+                p.UseSkillOrBuff(skillId);
 
                 int animDelayMs = (int)Math.Round(animSec * 1000.0);
                 if (animDelayMs > 0)

@@ -220,7 +220,7 @@ namespace Full_Bot
                         _temporarilyBlockedMobs[suspectMobServerId] = now.AddSeconds(BlockedTargetCooldownSeconds);
                         _stuckCyclesForCurrentMob = 0;
                         if (player.TargetId == suspectMobServerId)
-                            player.SelectTarget(0u);
+                            player.SelectTargetById(0u);
                     }
 
                     ResetMoveTracking();
@@ -234,7 +234,7 @@ namespace Full_Bot
                 if (player.MoveMode == MoveModeFlying)
                     player.MoveNavigate(circleX, circleZ, CharConfig != null ? CharConfig.FlyAltitude : 15);
                 else
-                    player.MoveTo(circleX, player.Y, circleZ, flyMode: 0u);
+                    player.Movement.MoveTo(circleX, player.Y, circleZ, flyMode: 0u);
 
                 return true;
             }
@@ -280,7 +280,7 @@ namespace Full_Bot
             if (player.MoveMode == MoveModeFlying)
                 player.MoveNavigate(firstX, firstZ, CharConfig != null ? CharConfig.FlyAltitude : 15);
             else
-                player.MoveTo(firstX, player.Y, firstZ, flyMode: 0u);
+                player.Movement.MoveTo(firstX, player.Y, firstZ, flyMode: 0u);
 
             return true;
         }
@@ -507,7 +507,7 @@ namespace Full_Bot
             _hasLastMoveTarget = true;
             _lastNavCommandAt = now;
 
-            player.MoveTo(x, player.Y, z, flyMode: 0u);
+            player.Movement.MoveTo(x, player.Y, z, flyMode: 0u);
         }
 
         private void ResetMoveTracking()
@@ -554,14 +554,14 @@ namespace Full_Bot
 
                 if (player.Id != 0u && player.TargetId != player.Id)
                 {
-                    player.SelectTarget(player.Id);
+                    player.SelectTargetById(player.Id);
                     _selfTargetedForBuff = true;
                     return true;
                 }
 
                 if ((DateTime.UtcNow - _lastSkillCastAt).TotalMilliseconds >= 350)
                 {
-                    player.CastSkill(skillId);
+                    player.UseSkillOrBuff(skillId);
                     _lastSkillCastAt = DateTime.UtcNow;
                     _buffMacroCursor = (idx + 1) % total;
 
@@ -584,7 +584,7 @@ namespace Full_Bot
             _selfTargetedForBuff = false;
             if (player != null && player.Id != 0u && player.TargetId == player.Id)
             {
-                player.SelectTarget(0u);
+                player.SelectTargetById(0u);
             }
         }
 
@@ -597,10 +597,14 @@ namespace Full_Bot
 
             if (player.TargetId != mob.ServerId)
             {
-                player.SelectTarget(mob.ServerId);
+                player.SelectTargetById(mob.ServerId);
             }
 
+            float distToMob = Distance2D(player.X, player.Z, mob.X, mob.Z);
+
             uint chosenSkillId = 0u;
+            int chosenIndex = -1;
+
             var battleMacro = !string.IsNullOrWhiteSpace(cfg.BattleMacroName)
                 ? cfg.SkillMacros.FirstOrDefault(m => string.Equals(m.Name, cfg.BattleMacroName, StringComparison.OrdinalIgnoreCase))
                 : null;
@@ -612,11 +616,25 @@ namespace Full_Bot
                 {
                     int candidateIdx = (_battleMacroCursor + i) % count;
                     uint sId = battleMacro.SkillIds[candidateIdx];
-                    if (player.CanUseSkill(sId))
+                    if (sId == 0u || !player.CanUseSkill(sId))
+                        continue;
+
+                    float skillRange = player.GetSkillRange(sId);
+                    float neededRange = skillRange > 0.1f
+                        ? Math.Max(DefaultMeleeRangeMeters, skillRange - 0.5f)
+                        : DefaultMeleeRangeMeters;
+
+                    if (distToMob <= neededRange)
                     {
                         chosenSkillId = sId;
-                        _battleMacroCursor = (candidateIdx + 1) % count;
+                        chosenIndex = candidateIdx;
                         break;
+                    }
+
+                    if (chosenSkillId == 0u)
+                    {
+                        chosenSkillId = sId;
+                        chosenIndex = candidateIdx;
                     }
                 }
             }
@@ -631,13 +649,17 @@ namespace Full_Bot
 
             if (chosenSkillId != 0u && (DateTime.UtcNow - _lastSkillCastAt).TotalMilliseconds >= 300)
             {
-                player.CastSkill(chosenSkillId);
-                _lastSkillCastAt = DateTime.UtcNow;
+                if (player.UseSkillOrBuff(chosenSkillId, targetDistance: distToMob))
+                {
+                    _lastSkillCastAt = DateTime.UtcNow;
+                    if (battleMacro != null && battleMacro.SkillIds.Count > 0 && chosenIndex >= 0)
+                        _battleMacroCursor = (chosenIndex + 1) % battleMacro.SkillIds.Count;
+                }
             }
 
             if (cfg.AutoAttackEnabled && (DateTime.UtcNow - _lastAutoAttackAt).TotalMilliseconds >= 600)
             {
-                player.AutoAttack();
+                player.AttackCurrentTarget();
                 _lastAutoAttackAt = DateTime.UtcNow;
             }
         }
@@ -646,13 +668,10 @@ namespace Full_Bot
         {
             float distToTarget = Distance2D(player.X, player.Z, targetX, targetZ);
 
-            float requiredRange = DefaultMeleeRangeMeters;
-            if (skillId != 0u)
-            {
-                float skillRange = player.GetSkillRange(skillId);
-                if (skillRange > 0.1f)
-                    requiredRange = Math.Max(1.0f, skillRange - 0.5f);
-            }
+            float skillRange = skillId != 0u ? player.GetSkillRange(skillId) : 0f;
+            float requiredRange = skillRange > 0.1f
+                ? Math.Max(DefaultMeleeRangeMeters, skillRange - 0.5f)
+                : DefaultMeleeRangeMeters;
 
             if (distToTarget > requiredRange)
             {

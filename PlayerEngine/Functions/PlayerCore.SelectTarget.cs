@@ -43,14 +43,31 @@ namespace Full_Bot
             throw new FormatException($"ID hexadecimal inválido para SelectTarget: '{hexId}'.");
         }
 
+        public static string FormatHex32(uint value)
+        {
+            return "0x" + value.ToString("X8", CultureInfo.InvariantCulture);
+        }
+
         public void Execute(uint targetId)
         {
             if (targetId == 0u)
                 return;
 
+            var confirmNode = _mem.GetNode("player_confirm_target_id");
+            uint confirmOff = (confirmNode != null && confirmNode.GetLocalOffsetsUInt().Length > 0)
+                ? confirmNode.GetLocalOffsetsUInt()[0]
+                : 0u;
+
+            uint hexAsUint = uint.Parse(
+                targetId.ToString("X8", CultureInfo.InvariantCulture),
+                NumberStyles.HexNumber,
+                CultureInfo.InvariantCulture);
+
             var vars = new Dictionary<string, uint>
             {
-                { "TARGET_ID", targetId }
+                { "TARGET_ID", hexAsUint },
+                { "OPCODE_TARGET", 0x02u },
+                { "OFF_PLAYER_CONFIRMTARGETID", confirmOff }
             };
 
             _asm.RunScript(_mem, ResolveScriptPath(), vars);

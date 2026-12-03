@@ -189,75 +189,20 @@ namespace Full_Bot
         public uint TargetId
         {
             get => _mem.ReadUIntFromNodeAtBase(Base, "player_target_id");
-            set => SelectTarget(value);
+            set => SelectTargetById(value);
         }
-
-        public static string FormatHex32(uint value)
-        {
-            return "0x" + value.ToString("X8", CultureInfo.InvariantCulture);
-        }
-
-        public void SelectTarget(uint serverId)
-        {
-            if (serverId == 0) return;
-
-            var confirmNode = _mem.GetNode("player_confirm_target_id");
-            uint confirmOff = (confirmNode != null && confirmNode.GetLocalOffsetsUInt().Length > 0)
-                ? confirmNode.GetLocalOffsetsUInt()[0]
-                : 0u;
-
-            uint hexAsUint = uint.Parse(serverId.ToString("X8", CultureInfo.InvariantCulture), NumberStyles.HexNumber, CultureInfo.InvariantCulture);
-
-            var vars = new Dictionary<string, uint>
-            {
-                { "TARGET_ID", hexAsUint },
-                { "OPCODE_TARGET", 0x02u },
-                { "OFF_PLAYER_CONFIRMTARGETID", confirmOff }
-            };
-            _asm.RunScript(_mem, @"Scripts\SelectTarget.asm", vars);
-        }
-
         public float TargetX
         {
             get => X;
-            set => MoveTo(value, Y, Z);
+            set => Movement.MoveTo(value, Y, Z);
         }
 
         public float TargetZ
         {
             get => Z;
-            set => MoveTo(X, Y, value);
+            set => Movement.MoveTo(X, Y, value);
         }
-
-        // --- AÇÕES VIA ASM ---
-        public void MoveTo(float rawX, float rawY, float rawZ, uint flyMode = 0)
-        {
-            var vars = new Dictionary<string, uint>
-            {
-                { "INT_X", unchecked((uint)Convert.ToInt32(rawX)) },
-                { "INT_Y", unchecked((uint)Convert.ToInt32(rawY)) },
-                { "INT_Z", unchecked((uint)Convert.ToInt32(rawZ)) },
-                { "FLY_MODE", flyMode }
-            };
-            _asm.RunScript(_mem, @"Scripts\MoveTo.asm", vars);
-        }
-
-        public void SetFlyAlt(int altitude)
-        {
-            if (altitude < 0) altitude = 0;
-            if (altitude > 69) altitude = 69;
-
-            var vars = new Dictionary<string, uint> { { "FLY_ALT", (uint)altitude } };
-            _asm.RunScript(_mem, @"Scripts\SetFlyAlt.asm", vars);
-        }
-
-        public void MoveToFly(float rawX, float rawZ, int altitude)
-        {
-            MoveTo(rawX, 0f, rawZ, flyMode: 60);
-            SetFlyAlt(altitude);
-        }
-
-        public void CastSkill(uint skillId)
+       /* public void CastSkill(uint skillId)
         {
             var vars = new Dictionary<string, uint> { { "SKILL_ID", skillId } };
             _asm.RunScript(_mem, @"Scripts\CastSkill.asm", vars);
@@ -276,6 +221,6 @@ namespace Full_Bot
                 { "IS_MAT", isMaterial ? 1u : 0u }
             };
             _asm.RunScript(_mem, @"Scripts\PickupItem.asm", vars);
-        }
+        }*/
     }
 }

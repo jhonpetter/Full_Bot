@@ -62,7 +62,6 @@ namespace Full_Bot
             if (player == null || skill == null)
                 return true;
 
-            // Se a skill é exclusivamente em si mesmo, não exige distância de alvo externo
             if (skill.RequiresSelfOnly)
                 return true;
 
@@ -72,25 +71,38 @@ namespace Full_Bot
 
             float dist = targetDistance ?? GetCurrentTargetDistance(player);
             if (dist < 0f)
-                return false;
+                return true;
 
-            return dist <= range;
+            float effectiveRange = Math.Max(range, 4.5f);
+            return dist <= effectiveRange;
         }
 
         private float GetCurrentTargetDistance(PlayerCore player)
         {
-            // Tenta obter distância do alvo atual via nós/propriedades disponíveis no PlayerCore / MemoryProcess
-            uint pBase = player.Base;
-            if (!MemoryProcess.IsValidPointer(pBase))
-                return -1f;
-
-            uint targetId = _mem.ReadUIntFromNodeAtBase(pBase, "target_id");
+            uint targetId = player.TargetId;
             if (targetId == 0u)
                 return -1f;
 
-            float dist = _mem.ReadFloatFromNodeAtBase(pBase, "target_distance");
-            if (dist > 0f && !float.IsNaN(dist) && !float.IsInfinity(dist))
-                return dist;
+            if (targetId == player.Id)
+                return 0f;
+
+            var mobOrNpc = player.GetNearbyMobs().FirstOrDefault(e => e != null && e.ServerId == targetId)
+                ?? player.GetNearbyNpcs().FirstOrDefault(e => e != null && e.ServerId == targetId);
+
+            if (mobOrNpc != null)
+            {
+                float dx = mobOrNpc.X - player.X;
+                float dz = mobOrNpc.Z - player.Z;
+                return (float)Math.Sqrt((dx * dx) + (dz * dz));
+            }
+
+            var otherPlayer = player.GetNearbyPlayers().FirstOrDefault(p => p != null && p.ServerId == targetId);
+            if (otherPlayer != null)
+            {
+                float dx = otherPlayer.X - player.X;
+                float dz = otherPlayer.Z - player.Z;
+                return (float)Math.Sqrt((dx * dx) + (dz * dz));
+            }
 
             return -1f;
         }
@@ -128,11 +140,15 @@ namespace Full_Bot
                         return false;
                     }
 
-                    // Validação de alvo para buffs de grupo e checagem de distância para qualquer skill/buff não-SelfOnly
+                    // Validação de alvo para buffs/suporte de grupo e checagem de distância para qualquer skill/buff não-SelfOnly
                     if (!skill.RequiresSelfOnly)
                     {
-                        if (skill.TargetScope == SkillTargetScope.PartyMember && !player.IsInParty())
+                        if (skill.Category != SkillCategory.Attack &&
+                            skill.TargetScope == SkillTargetScope.PartyMember &&
+                            !player.IsInParty())
+                        {
                             return false;
+                        }
 
                         if (!IsTargetWithinSkillRange(player, skill, targetDistance))
                             return false;
@@ -141,12 +157,12 @@ namespace Full_Bot
             }
 
             var vars = new Dictionary<string, uint>
-            {
-                { "SKILL_ID", skillId }
-            };
+                {
+                    { "SKILL_ID", skillId }
+                };
 
-            _asm.RunScript(_mem, ResolveScriptPath(), vars);
-            return true;
+                _asm.RunScript(_mem, ResolveScriptPath(), vars);
+                return true;
         }
     }
 

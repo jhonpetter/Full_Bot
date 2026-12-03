@@ -150,6 +150,12 @@ namespace Full_Bot
             else if (q.Status == 3)
                 node.ForeColor = Color.DarkGreen;
 
+            node.Nodes.Add(new TreeNode($"Método: {q.Method} | Tipo Finish: {q.FinishType}")
+            {
+                ForeColor = Color.SlateGray,
+                Tag = $"META_{q.QuestId}_{q.SlotIndex}"
+            });
+
             foreach (var t in q.Targets ?? new List<QuestTargetRequirement>())
             {
                 if (t.MobId > 0)
@@ -165,6 +171,17 @@ namespace Full_Bot
                         ForeColor = Color.DarkBlue,
                         Tag = $"T_{q.QuestId}_I_{t.ItemId}"
                     });
+            }
+
+            foreach (var req in q.RequiredItems ?? new List<QuestRequiredItemInfo>())
+            {
+                string doneTag = req.IsCompleted ? " [OK]" : "";
+                node.Nodes.Add(new TreeNode(
+                    $"Item Requerido ID {req.ItemId} (Inv={req.InventoryFlag}) -> {req.CollectedCount} / {req.RequiredCount}{doneTag}")
+                {
+                    ForeColor = req.IsCompleted ? Color.DarkGreen : Color.Teal,
+                    Tag = $"REQ_{q.QuestId}_{req.Index}_{req.ItemId}"
+                });
             }
 
             if (q.HasAwardItems)

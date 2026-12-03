@@ -85,6 +85,7 @@ namespace Full_Bot
 
             return Path.Combine(ScriptsFolder, fileName);
         }
+
         public ActiveQuestInfo FindActiveQuest(PlayerCore player, uint questId)
         {
             if (player == null || questId == 0u)

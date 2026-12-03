@@ -14,6 +14,17 @@ namespace Full_Bot
         public uint ItemsCollected { get; set; }
     }
 
+    public class QuestRequiredItemInfo
+    {
+        public int Index { get; set; }
+        public uint ItemId { get; set; }
+        public byte InventoryFlag { get; set; }
+        public byte RequiredCount { get; set; }
+        public uint CollectedCount { get; set; }
+
+        public bool IsCompleted => RequiredCount == 0 || CollectedCount >= RequiredCount;
+    }
+
     public class QuestRewardItemInfo
     {
         public int Index { get; set; }
@@ -32,6 +43,10 @@ namespace Full_Bot
         public uint FromNpcId { get; set; }
         public uint ToNpcId { get; set; }
 
+        public byte Method { get; set; }
+        public byte FinishType { get; set; }
+        public List<QuestRequiredItemInfo> RequiredItems { get; set; } = new List<QuestRequiredItemInfo>();
+
         public byte AwardProfile { get; set; }
         public uint AwardCount { get; set; }
         public List<QuestRewardItemInfo> AwardItems { get; set; } = new List<QuestRewardItemInfo>();
@@ -41,6 +56,7 @@ namespace Full_Bot
 
         public bool IsRoot => ParentSlotIndex == 255;
         public bool IsReadyToTurnIn => Status == 3;
+        public bool HasRequiredItems => RequiredItems != null && RequiredItems.Count > 0;
         public bool HasAwardItems => AwardCount > 0u || (AwardItems != null && AwardItems.Count > 0);
         public bool RequiresRewardSelection => AwardProfile == 0 && AwardCount > 1u;
     }
@@ -49,6 +65,7 @@ namespace Full_Bot
     {
         private const byte MaxActiveQuestsSafety = 40;
         private const uint MaxTargetsSafety = 8;
+        private const uint MaxRequiredItemsSafety = 32;
         private const uint MaxAwardItemsSafety = 32;
 
         private readonly MemoryProcess _mem;
@@ -74,6 +91,87 @@ namespace Full_Bot
             return node.HasOwnAddressDisplacement ? node.OwnAddressDisplacement : 0u;
         }
 
+        private void ReadQuestRequiredItems(
+            uint templatePtr,
+            ActiveQuestInfo quest,
+            List<InventoryItemInfo> questBagItems,
+            List<InventoryItemInfo> normalBagItems)
+        {
+            if (templatePtr == 0u || quest == null) return;
+
+            uint reqCountOff = GetNodeOffset("quest_itens_diff_count");
+            uint reqArrayOff = GetNodeOffset("quest_itens_array");
+            if (reqCountOff == 0u || reqArrayOff == 0u) return;
+
+            uint rawReqCount = _mem.ReadUInt(unchecked(templatePtr + reqCountOff));
+            uint reqCount = (rawReqCount <= MaxRequiredItemsSafety) ? rawReqCount : (rawReqCount & 0xFFu);
+            if (reqCount == 0u) return;
+
+            uint reqArrayPtr = _mem.ReadUInt(unchecked(templatePtr + reqArrayOff));
+            if (!MemoryProcess.IsValidPointer(reqArrayPtr)) return;
+
+            var reqSlotNode = _mem.GetNode("quest_itens_ptr-index-mul-11");
+            if (reqSlotNode == null) return;
+
+            uint itemIdOff = GetNodeOffset("quest_itens_id");
+            uint invFlagOff = GetNodeOffset("quest_itens_inv");
+            uint itemCountOff = GetNodeOffset("quest_itens_count");
+
+            for (uint idx = 0u; idx < reqCount; idx++)
+            {
+                uint elemAddr = unchecked(reqArrayPtr + reqSlotNode.EvaluateFormula(idx));
+                if (!MemoryProcess.IsValidPointer(elemAddr)) continue;
+
+                uint itemId = _mem.ReadUInt(unchecked(elemAddr + itemIdOff));
+                byte invFlag = _mem.ReadByte(unchecked(elemAddr + invFlagOff));
+                byte reqItemCount = _mem.ReadByte(unchecked(elemAddr + itemCountOff));
+
+                if (itemId == 0u && reqItemCount == 0)
+                    continue;
+
+                uint collected = CountRequiredItem(itemId, invFlag, questBagItems, normalBagItems);
+
+                quest.RequiredItems.Add(new QuestRequiredItemInfo
+                {
+                    Index = (int)idx,
+                    ItemId = itemId,
+                    InventoryFlag = invFlag,
+                    RequiredCount = reqItemCount,
+                    CollectedCount = collected
+                });
+            }
+        }
+
+        private static uint CountRequiredItem(
+            uint itemId,
+            byte invFlag,
+            List<InventoryItemInfo> questBagItems,
+            List<InventoryItemInfo> normalBagItems)
+        {
+            if (itemId == 0u) return 0u;
+
+            long total = 0;
+
+            if (invFlag == 0)
+            {
+                if (normalBagItems != null)
+                    total += normalBagItems.Where(it => it.ItemId == itemId).Sum(it => (long)it.Amount);
+
+                if (total == 0 && questBagItems != null)
+                    total += questBagItems.Where(it => it.ItemId == itemId).Sum(it => (long)it.Amount);
+            }
+            else
+            {
+                if (questBagItems != null)
+                    total += questBagItems.Where(it => it.ItemId == itemId).Sum(it => (long)it.Amount);
+
+                if (total == 0 && normalBagItems != null)
+                    total += normalBagItems.Where(it => it.ItemId == itemId).Sum(it => (long)it.Amount);
+            }
+
+            return total > 0 ? (uint)total : 0u;
+        }
+
         private void ReadQuestAwards(uint templatePtr, ActiveQuestInfo quest)
         {
             if (templatePtr == 0u || quest == null) return;
@@ -87,55 +185,50 @@ namespace Full_Bot
             uint profileOff = GetNodeOffset("quest_awards_profile");
             uint countOff = GetNodeOffset("quest_awards_count");
             uint itemsContainerOff = GetNodeOffset("quest_awards_itens");
-            uint itemsArrayPtrOff = GetNodeOffset("quest_awards_itens_ptr_array");
 
             quest.AwardProfile = _mem.ReadByte(unchecked(awardsPtr + profileOff));
 
             uint rawCount = _mem.ReadUInt(unchecked(awardsPtr + countOff));
             quest.AwardCount = (rawCount <= MaxAwardItemsSafety) ? rawCount : (rawCount & 0xFFu);
 
-            if (itemsContainerOff != 0u)
+            if (itemsContainerOff == 0u) return;
+
+            uint itemsContainerPtr = _mem.ReadUInt(unchecked(awardsPtr + itemsContainerOff));
+            if (!MemoryProcess.IsValidPointer(itemsContainerPtr)) return;
+
+            var itemPtrSlotNode = _mem.GetNode("quest_awards_itens_ptr_array-index-mul-11-add-C")
+                ?? _mem.GetNode("quest_awards_itens_array_sequence-index-mul-28");
+            if (itemPtrSlotNode == null) return;
+
+            uint itemIdOff = GetNodeOffset("quest_awards_itens_id");
+            uint countRecvOff = GetNodeOffset("quest_awards_itens_count_receive");
+            uint probOff = GetNodeOffset("quest_awards_itens_prob");
+
+            uint loopLimit = (quest.AwardCount > 0u && quest.AwardCount <= MaxAwardItemsSafety)
+                ? quest.AwardCount
+                : MaxAwardItemsSafety;
+            for (uint idx = 0u; idx < loopLimit; idx++)
             {
-                uint itemsContainerPtr = _mem.ReadUInt(unchecked(awardsPtr + itemsContainerOff));
-                if (MemoryProcess.IsValidPointer(itemsContainerPtr))
+                uint ptrSlotAddr = unchecked(itemsContainerPtr + itemPtrSlotNode.EvaluateFormula(idx));
+                if (!MemoryProcess.IsValidPointer(ptrSlotAddr)) continue;
+
+                uint elemAddr = _mem.ReadUInt(ptrSlotAddr);
+                if (!MemoryProcess.IsValidPointer(elemAddr)) continue;
+
+                uint itemId = _mem.ReadUInt(unchecked(elemAddr + itemIdOff));
+                uint countRecv = _mem.ReadUInt(unchecked(elemAddr + countRecvOff));
+                float prob = _mem.ReadFloat(unchecked(elemAddr + probOff));
+
+                if (itemId == 0u && countRecv == 0u)
+                    continue;
+
+                quest.AwardItems.Add(new QuestRewardItemInfo
                 {
-                    uint itemsArrayPtr = itemsArrayPtrOff != 0u
-                        ? _mem.ReadUInt(unchecked(itemsContainerPtr + itemsArrayPtrOff))
-                        : itemsContainerPtr;
-
-                    var itemSlotNode = _mem.GetNode("quest_awards_itens_array_sequence-index-mul-28");
-                    if (MemoryProcess.IsValidPointer(itemsArrayPtr) && itemSlotNode != null)
-                    {
-                        uint itemIdOff = GetNodeOffset("quest_awards_itens_id");
-                        uint countRecvOff = GetNodeOffset("quest_awards_itens_count_receive");
-                        uint probOff = GetNodeOffset("quest_awards_itens_prob");
-
-                        uint loopLimit = (quest.AwardCount > 0u && quest.AwardCount <= MaxAwardItemsSafety)
-                            ? quest.AwardCount
-                            : MaxAwardItemsSafety;
-
-                        for (uint idx = 0u; idx < loopLimit; idx++)
-                        {
-                            uint elemAddr = unchecked(itemsArrayPtr + itemSlotNode.EvaluateFormula(idx));
-                            if (!MemoryProcess.IsValidPointer(elemAddr)) continue;
-
-                            uint itemId = _mem.ReadUInt(unchecked(elemAddr + itemIdOff));
-                            uint countRecv = _mem.ReadUInt(unchecked(elemAddr + countRecvOff));
-                            float prob = _mem.ReadFloat(unchecked(elemAddr + probOff));
-
-                            if (itemId == 0u && countRecv == 0u)
-                                continue;
-
-                            quest.AwardItems.Add(new QuestRewardItemInfo
-                            {
-                                Index = (int)idx,
-                                ItemId = itemId,
-                                CountReceive = countRecv,
-                                Probability = prob
-                            });
-                        }
-                    }
-                }
+                    Index = (int)idx,
+                    ItemId = itemId,
+                    CountReceive = countRecv,
+                    Probability = prob
+                });
             }
 
             if (quest.AwardCount == 0u && quest.AwardItems.Count > 0)
@@ -175,6 +268,8 @@ namespace Full_Bot
             uint nameOff = GetNodeOffset("quest_template_name");
             uint fromNpcOff = GetNodeOffset("quest_from_npc");
             uint toNpcOff = GetNodeOffset("quest_to_npc");
+            uint methodOff = GetNodeOffset("quest_method");
+            uint finishTypeOff = GetNodeOffset("quest_finishtype");
             uint targetCountOff = GetNodeOffset("quest_target_diff_count");
             uint targetArrayOff = GetNodeOffset("quest_target_array");
 
@@ -183,7 +278,8 @@ namespace Full_Bot
             uint itemIdOff = GetNodeOffset("quest_target_item_id");
             uint itemsReqOff = GetNodeOffset("quest_target_pickup_count");
 
-            var questBagItems = _inventory.GetQuestItems();
+            var questBagItems = _inventory?.GetQuestItems() ?? new List<InventoryItemInfo>();
+            var normalBagItems = _inventory?.GetBagItems() ?? new List<InventoryItemInfo>();
 
             for (uint i = 0; i < activeCount; i++)
             {
@@ -214,7 +310,10 @@ namespace Full_Bot
 
                     quest.FromNpcId = _mem.ReadUInt(templatePtr + fromNpcOff);
                     quest.ToNpcId = _mem.ReadUInt(templatePtr + toNpcOff);
+                    quest.Method = methodOff != 0u ? _mem.ReadByte(unchecked(templatePtr + methodOff)) : (byte)0;
+                    quest.FinishType = finishTypeOff != 0u ? _mem.ReadByte(unchecked(templatePtr + finishTypeOff)) : (byte)0;
 
+                    ReadQuestRequiredItems(templatePtr, quest, questBagItems, normalBagItems);
                     ReadQuestAwards(templatePtr, quest);
 
                     uint targetCount = _mem.ReadUInt(templatePtr + targetCountOff);
@@ -286,7 +385,7 @@ namespace Full_Bot
                 return true;
 
             bool hasValidStatus = (q.Status == 2 || q.Status == 3);
-            bool hasRealObjective = (q.Targets.Count > 0 || q.ToNpcId > 0 || q.FromNpcId > 0);
+            bool hasRealObjective = (q.Targets.Count > 0 || q.HasRequiredItems || q.ToNpcId > 0 || q.FromNpcId > 0);
 
             return hasValidStatus && hasRealObjective;
         }
