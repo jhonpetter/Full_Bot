@@ -1,21 +1,13 @@
-﻿itens (1 - drops; 2 - matts, 3 - moedas)
+﻿chat gemini:
+compilou com sucesso, agora precisamos criar uma funcao auxiliar para playercore que compara os itens para ver qual e melhor, lembra que fizemos no inventario de itens equipados, pois e agora precisamos criar a funcao para comparar, nao precisa ser nada definido do player em si, porem a funca tem que receber dois ptr function (item1_essence_prt, item1_essence_prt, typeoff ), eu ja atualizei o player inventory para suportar  em todos os itens info Essence, porem nao vamos usar nessa funcao pois esse essence que vai no ptr depois, na funcao precisamos separar exatamente qual item e qual para na hora da comparacao bater certinho, pois cada tipo de item tem seus dados em um lugar diferente, e os dados do item equipado no player tem incrementos e do essence e o typo puro igual comprado entao seria bom um .cs so para as struct pois vai ser varios tipos de itens que vai poluir a visualizacao da funcao em si,na questao da quest award ela so retorna o id do item e ja tenho uma funcao para obter o essence daquele item e ai que ta vou ter que pegar todos os offsets daqueles essence novamente pois cada tipo tem sua posicao diferete kkk
+
+itens (1 - drops; 2 - matts, 3 - moedas)
 mob status  (1 - Passivo; 2 - Ataque físico; 3 - Ataque mágico; 4 - Morto; 5 - Em movimento)
 function target (2 - target select, 23 - talk target dialogo)
 npc inventario max 32, bags 8
 falta aprender skill
 falta craftar item
 
-//Fechar janela de dialogo com npc
-[ENABLE]
-// 1. Zera DialogShow: [[[[00E39F5C] + 1C] + 14] + 8] + 69C] + 90 = 0 esta em "GameUi_DialogShow"
-[[[[[00E39F5C]+1C]+14]+8]+69C]+90:
-  db 00
-
-// 2. Zera PlayerInDialog: [[[00E39F5C] + 1C] + 2C] + E82 = 0 esta em "player_dialog_open"
-[[[00E39F5C]+1C]+2C]+E82:
-  db 00
-
-[DISABLE]
 
 /*********************saber se quest tem que escolher item********************************************************
 
@@ -40,7 +32,7 @@ Regra exata para o seu Bot decidir:
 	• Nesse caso, o bot analisa os itens de cada índice (0 até m_ulCandItems - 1) usando aquela busca de Essence, escolhe o melhor índice (choiceIndex) para a classe dele e envia esse índice no pacote de entrega da quest!
 	
 
-/*********************essece itens********************************************************
+/*********************essence itens********************************************************
 
 1. Armas (DATA_TYPE = 2 — WEAPON_ESSENCE)
 
@@ -49,7 +41,7 @@ O id_major_type (+0x04) define a família da arma, o que permite ao seu bot iden
 id_major_type	Categoria da Arma	Indicação Principal de Classe
 1	Espadas / Lâminas (1 mão e 2 mãos)	Guerreiro (WR), Arcano (SK)
 5	Lanças / Alabardas	Guerreiro (WR)
-9	Machados e Martelos (confirmado no seu dump: 09 00 00 00)	Bárbaro (WB), Guerreiro (WR)
+9	Machados e Martelos Bárbaro (WB), Guerreiro (WR)
 13	Arcos / Bestas / Atiradeiras (confirmado no seu dump: 0D 00 00 00)	Arqueiro (EA)
 182	Punhos / Garras	Guerreiro (WR), Mercenário (MC)
 291	Varinhas / Cajados / Espadas Místicas / Rodas	Mago (MG), Sacerdote (EP), Feiticeira (WF), Místico (MS)

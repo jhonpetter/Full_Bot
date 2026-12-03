@@ -66,6 +66,7 @@ namespace Full_Bot
         public uint DefGround { get; set; }
         public uint HpBonus { get; set; }
         public uint MpBonus { get; set; }
+        public uint Essence { get; set; }
 
         // Campos específicos de amuleto / hierograma
         public uint CurrentValue { get; set; }
@@ -113,6 +114,7 @@ namespace Full_Bot
             public string HpKey;
             public string MpKey;
             public string CurrentKey;
+            public string Essence;
         }
 
         public List<InventoryItemInfo> GetBagItems()
@@ -177,7 +179,8 @@ namespace Full_Bot
                 AtkPhysMinKey = "equip_item_weapon_atkFmin",
                 AtkPhysMaxKey = "equip_item_weapon_atakFmax",
                 AtkMagMinKey = "equip_item_weapon_atakMmin",
-                AtkMagMaxKey = "equip_item_weapon_atakMmax"
+                AtkMagMaxKey = "equip_item_weapon_atakMmax",
+                Essence = "equip_item_weapon_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -190,7 +193,8 @@ namespace Full_Bot
                 CraftedByKey = "equip_item_cap_crafted_by",
                 StrKey = "equip_item_cap_str",
                 HpKey = "equip_item_cap_hp",
-                MpKey = "equip_item_cap_mp"
+                MpKey = "equip_item_cap_mp",
+                Essence = "equip_item_cap_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -211,7 +215,8 @@ namespace Full_Bot
                 AtkPhysMinKey = "equip_item_colar_atkFmin",
                 AtkPhysMaxKey = "equip_item_colar_atakFmax",
                 AtkMagMinKey = "equip_item_colar_atakMmin",
-                AtkMagMaxKey = "equip_item_colar_atakMmax"
+                AtkMagMaxKey = "equip_item_colar_atakMmax",
+                Essence = "equip_item_colar_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -222,7 +227,8 @@ namespace Full_Bot
                 MaxKey = "equip_item_manto_max",
                 LevelKey = "equip_item_manto_lvl",
                 CraftedByKey = "equip_item_manto_crafted_by",
-                EvasionKey = "equip_item_manto_esq"
+                EvasionKey = "equip_item_manto_esq",
+                Essence = "equip_item_manto_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -241,7 +247,8 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_armor_defWood",
                 DefWaterKey = "equip_item_armor_defWather",
                 DefFireKey = "equip_item_armor_defFire",
-                DefGroundKey = "equip_item_armor_defGround"
+                DefGroundKey = "equip_item_armor_defGround",
+                Essence = "equip_item_armor_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -262,7 +269,8 @@ namespace Full_Bot
                 AtkPhysMinKey = "equip_item_cinto_atkFmin",
                 AtkPhysMaxKey = "equip_item_cinto_atakFmax",
                 AtkMagMinKey = "equip_item_cinto_atakMmin",
-                AtkMagMaxKey = "equip_item_cinto_atakMmax"
+                AtkMagMaxKey = "equip_item_cinto_atakMmax",
+                Essence = "equip_item_cinto_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -281,7 +289,8 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_perneira_defWood",
                 DefWaterKey = "equip_item_perneira_defWather",
                 DefFireKey = "equip_item_perneira_defFire",
-                DefGroundKey = "equip_item_perneira_defGround"
+                DefGroundKey = "equip_item_perneira_defGround",
+                Essence = "equip_item_perneira_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -300,7 +309,8 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_botas_defWood",
                 DefWaterKey = "equip_item_botas_defWather",
                 DefFireKey = "equip_item_botas_defFire",
-                DefGroundKey = "equip_item_botas_defGround"
+                DefGroundKey = "equip_item_botas_defGround",
+                Essence = "equip_item_botas_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -319,7 +329,8 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_mangas_defWood",
                 DefWaterKey = "equip_item_mangas_defWather",
                 DefFireKey = "equip_item_mangas_defFire",
-                DefGroundKey = "equip_item_mangas_defGround"
+                DefGroundKey = "equip_item_mangas_defGround",
+                Essence = "equip_item_mangas_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -331,7 +342,8 @@ namespace Full_Bot
                 LevelKey = "equip_item_ring1_lvl",
                 CraftedByKey = "equip_item_ring1_crafted_by",
                 AtkPhysMinKey = "equip_item_ring1_atakF",
-                AtkMagMinKey = "equip_item_ring1_atakM"
+                AtkMagMinKey = "equip_item_ring1_atakM",
+                Essence = "equip_item_ring1_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -343,7 +355,8 @@ namespace Full_Bot
                 LevelKey = "equip_item_ring2_lvl",
                 CraftedByKey = "equip_item_ring2_crafted_by",
                 AtkPhysMinKey = "equip_item_ring2_atakF",
-                AtkMagMinKey = "equip_item_ring2_atakM"
+                AtkMagMinKey = "equip_item_ring2_atakM",
+                Essence = "equip_item_ring2_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -353,7 +366,8 @@ namespace Full_Bot
                 NameKey = "equip_item_munition_name",
                 MaxKey = "equip_item_munition_max",
                 CraftedByKey = "equip_item_munition_crafted_by",
-                AtkPhysMinKey = "equip_item_munition_atakF"
+                AtkPhysMinKey = "equip_item_munition_atakF",
+                Essence = "equip_item_munition_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -363,7 +377,8 @@ namespace Full_Bot
                 NameKey = "equip_item_flyer_name",
                 MaxKey = "equip_item_flyer_max",
                 LevelKey = "equip_item_flyer_lvl",
-                CraftedByKey = "equip_item_flyer_crafted_by"
+                CraftedByKey = "equip_item_flyer_crafted_by",
+                Essence = "equip_item_flyer_essence_ptr"
             },
             new EquippedSlotSpec
             {
@@ -446,7 +461,8 @@ namespace Full_Bot
                 DefGround = ReadNodeUIntAtItem(itemPtr, spec.DefGroundKey),
                 HpBonus = ReadNodeUIntAtItem(itemPtr, spec.HpKey),
                 MpBonus = ReadNodeUIntAtItem(itemPtr, spec.MpKey),
-                CurrentValue = ReadNodeUIntAtItem(itemPtr, spec.CurrentKey)
+                CurrentValue = ReadNodeUIntAtItem(itemPtr, spec.CurrentKey),
+                Essence = ReadNodeUIntAtItem(itemPtr, spec.Essence)
             };
         }
 

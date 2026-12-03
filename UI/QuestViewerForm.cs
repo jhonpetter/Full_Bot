@@ -136,13 +136,18 @@ namespace Full_Bot
         {
             string title = string.IsNullOrWhiteSpace(q.Name) ? $"Quest #{q.QuestId}" : q.Name;
             string statusTag = q.Status == 3 ? " [PRONTA P/ ENTREGAR]" : (q.Status == 2 ? " [Em Andamento]" : "");
+            string rewardTag = q.RequiresRewardSelection
+                ? $" [ESCOLHER ITEM ({q.AwardCount})]"
+                : (q.HasAwardItems ? $" [ITEM P/ RESGATAR ({q.AwardItems.Count})]" : "");
 
-            var node = new TreeNode($"[{q.QuestId}] {title}{statusTag}")
+            var node = new TreeNode($"[{q.QuestId}] {title}{statusTag}{rewardTag}")
             {
                 Tag = $"Q_{q.QuestId}_{q.SlotIndex}"
             };
 
-            if (q.Status == 3)
+            if (q.RequiresRewardSelection)
+                node.ForeColor = Color.DarkOrange;
+            else if (q.Status == 3)
                 node.ForeColor = Color.DarkGreen;
 
             foreach (var t in q.Targets ?? new List<QuestTargetRequirement>())
@@ -160,6 +165,30 @@ namespace Full_Bot
                         ForeColor = Color.DarkBlue,
                         Tag = $"T_{q.QuestId}_I_{t.ItemId}"
                     });
+            }
+
+            if (q.HasAwardItems)
+            {
+                var awardsRoot = new TreeNode(
+                    q.RequiresRewardSelection
+                        ? $"Recompensa (Escolher 1 de {q.AwardCount} | Profile={q.AwardProfile}):"
+                        : $"Recompensa Item (Profile={q.AwardProfile}, Qtd={q.AwardCount}):")
+                {
+                    ForeColor = q.RequiresRewardSelection ? Color.DarkOrange : Color.Purple,
+                    Tag = $"AWD_{q.QuestId}_{q.SlotIndex}"
+                };
+
+                foreach (var aw in q.AwardItems ?? new List<QuestRewardItemInfo>())
+                {
+                    awardsRoot.Nodes.Add(new TreeNode(
+                        $"[{aw.Index}] Item ID {aw.ItemId} | Recebe: {aw.CountReceive} | Prob: {aw.Probability:0.##}")
+                    {
+                        ForeColor = Color.Purple,
+                        Tag = $"AWDI_{q.QuestId}_{aw.Index}_{aw.ItemId}"
+                    });
+                }
+
+                node.Nodes.Add(awardsRoot);
             }
 
             if (q.ToNpcId > 0)

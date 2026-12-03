@@ -92,6 +92,7 @@ namespace Full_Bot
         public string CurrentRegionName => _mem.ReadUnicodeStringByNode("current_location", 64);
 
         public uint Id => _mem.ReadUIntFromNodeAtBase(Base, "player_id");
+        public uint CharClass => _mem.ReadUIntFromNodeAtBase(Base, "player_class");
         public uint Level => _mem.ReadUIntFromNodeAtBase(Base, "player_level");
         public uint HP => _mem.ReadUIntFromNodeAtBase(Base, "player_hp");
         public uint HPMax => _mem.ReadUIntFromNodeAtBase(Base, "player_hp_max");
@@ -105,6 +106,13 @@ namespace Full_Bot
         public float SpeedWalk => _mem.ReadFloatFromNodeAtBase(Base, "player_speed_walk");
         public float SpeedSwim => _mem.ReadFloatFromNodeAtBase(Base, "player_speed_swim");
         public float SpeedFly => _mem.ReadFloatFromNodeAtBase(Base, "player_speed_fly");
+        public uint AvailablePoints => _mem.ReadUIntFromNodeAtBase(Base, "player_points_disponible");
+        public uint NpcDialogIsOpen => _mem.ReadUIntFromNodeAtBase(Base, "player_dialog_open");
+        public uint PointsCon => _mem.ReadUIntFromNodeAtBase(Base, "player_points_con");
+        public uint PointsInt => _mem.ReadUIntFromNodeAtBase(Base, "player_points_int");
+        public uint PointsFor => _mem.ReadUIntFromNodeAtBase(Base, "player_points_for");
+        public uint PointsDes => _mem.ReadUIntFromNodeAtBase(Base, "player_points_des");
+        public uint ResurrectionScrollState => _mem.ReadUIntFromNodeAtBase(Base, "player_can_use_pergresurrection");
 
         // --- COORDENADAS NATIVAS BRUTAS ---
         public float X => _mem.ReadFloatFromNodeAtBase(Base, "player_pos_x");

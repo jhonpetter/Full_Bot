@@ -148,6 +148,7 @@
     <Compile Include="PlayerEngine\Functions\PlayerCore.CastSkill.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.CloseNpcDialog.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.Craft.cs" />
+    <Compile Include="PlayerEngine\Functions\PlayerCore.Mount.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.MoveTo.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.NpcTrade.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.OpenNpcDialog.cs" />
@@ -156,6 +157,7 @@
     <Compile Include="PlayerEngine\Functions\PlayerCore.Quests.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.Resurrection.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.SelectTarget.cs" />
+    <Compile Include="PlayerEngine\Functions\PlayerCore.StatusPoints.cs" />
     <Compile Include="PlayerEngine\PartyCore.cs" />
     <Compile Include="PlayerEngine\PlayerBuffs.cs" />
     <Compile Include="PlayerEngine\PlayerCore.cs" />
@@ -238,7 +240,13 @@
     <Content Include="Scripts\CraftItem.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Scripts\DistributeStatusPoints.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Scripts\FinishQuest.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\FinishQuestWithItem.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\InviteParty.asm">
@@ -266,6 +274,10 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\SelectTarget.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\StoreMount.asm" />
+    <Content Include="Scripts\SummonMount.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\ToggleFly.asm">

@@ -66,6 +66,7 @@ namespace Full_Bot
     {
         private const string ScriptsFolder = "Scripts";
         private const string ScriptFileName = "FinishQuest.asm";
+        private const string ItemRewardScriptFileName = "FinishQuestWithItem.asm";
 
         private readonly MemoryProcess _mem;
         private readonly AsmRunner _asm;
@@ -76,15 +77,14 @@ namespace Full_Bot
             _asm = asm ?? throw new ArgumentNullException(nameof(asm));
         }
 
-        private static string ResolveScriptPath()
+        private static string ResolveScriptPath(string fileName)
         {
-            string baseDirPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ScriptsFolder, ScriptFileName);
+            string baseDirPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ScriptsFolder, fileName);
             if (File.Exists(baseDirPath))
                 return baseDirPath;
 
-            return Path.Combine(ScriptsFolder, ScriptFileName);
+            return Path.Combine(ScriptsFolder, fileName);
         }
-
         public ActiveQuestInfo FindActiveQuest(PlayerCore player, uint questId)
         {
             if (player == null || questId == 0u)
@@ -135,15 +135,33 @@ namespace Full_Bot
                 { "QUEST_ID", questId }
             };
 
-            _asm.RunScript(_mem, ResolveScriptPath(), vars);
+            _asm.RunScript(_mem, ResolveScriptPath(ScriptFileName), vars);
         }
 
-        public bool TryFinishOrContinueQuest(PlayerCore player, uint questId)
+        public void ExecuteWithItem(uint questId, uint rewardItemIndex)
+        {
+            if (questId == 0u)
+                return;
+
+            var vars = new Dictionary<string, uint>
+            {
+                { "QUEST_ID", questId },
+                { "REWARD_ITEM_INDEX", rewardItemIndex }
+            };
+
+            _asm.RunScript(_mem, ResolveScriptPath(ItemRewardScriptFileName), vars);
+        }
+
+        public bool TryFinishOrContinueQuest(PlayerCore player, uint questId, int? rewardItemIndex = null)
         {
             if (questId == 0u)
                 return false;
 
-            Execute(questId);
+            if (rewardItemIndex.HasValue)
+                ExecuteWithItem(questId, (uint)Math.Max(0, rewardItemIndex.Value));
+            else
+                Execute(questId);
+
             return true;
         }
     }
@@ -178,9 +196,9 @@ namespace Full_Bot
             return PickupQuestModule.TryPickupNewQuest(this, questId);
         }
 
-        public bool FinishQuestAtNpc(uint questId)
+        public bool FinishQuestAtNpc(uint questId, int? rewardItemIndex = null)
         {
-            return FinishQuestModule.TryFinishOrContinueQuest(this, questId);
+            return FinishQuestModule.TryFinishOrContinueQuest(this, questId, rewardItemIndex);
         }
     }
 }

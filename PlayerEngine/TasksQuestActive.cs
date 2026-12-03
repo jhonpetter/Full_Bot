@@ -14,6 +14,14 @@ namespace Full_Bot
         public uint ItemsCollected { get; set; }
     }
 
+    public class QuestRewardItemInfo
+    {
+        public int Index { get; set; }
+        public uint ItemId { get; set; }
+        public uint CountReceive { get; set; }
+        public float Probability { get; set; }
+    }
+
     public class ActiveQuestInfo
     {
         public int SlotIndex { get; set; }
@@ -24,17 +32,24 @@ namespace Full_Bot
         public uint FromNpcId { get; set; }
         public uint ToNpcId { get; set; }
 
+        public byte AwardProfile { get; set; }
+        public uint AwardCount { get; set; }
+        public List<QuestRewardItemInfo> AwardItems { get; set; } = new List<QuestRewardItemInfo>();
+
         public List<QuestTargetRequirement> Targets { get; set; } = new List<QuestTargetRequirement>();
         public List<ActiveQuestInfo> Children { get; set; } = new List<ActiveQuestInfo>();
 
         public bool IsRoot => ParentSlotIndex == 255;
         public bool IsReadyToTurnIn => Status == 3;
+        public bool HasAwardItems => AwardCount > 0u || (AwardItems != null && AwardItems.Count > 0);
+        public bool RequiresRewardSelection => AwardProfile == 0 && AwardCount > 1u;
     }
 
     public class TasksQuestActive
     {
         private const byte MaxActiveQuestsSafety = 40;
         private const uint MaxTargetsSafety = 8;
+        private const uint MaxAwardItemsSafety = 32;
 
         private readonly MemoryProcess _mem;
         private readonly PlayerCore _player;
@@ -59,6 +74,74 @@ namespace Full_Bot
             return node.HasOwnAddressDisplacement ? node.OwnAddressDisplacement : 0u;
         }
 
+        private void ReadQuestAwards(uint templatePtr, ActiveQuestInfo quest)
+        {
+            if (templatePtr == 0u || quest == null) return;
+
+            uint awardsBaseOff = GetNodeOffset("quest_awards");
+            if (awardsBaseOff == 0u) return;
+
+            uint awardsPtr = _mem.ReadUInt(unchecked(templatePtr + awardsBaseOff));
+            if (!MemoryProcess.IsValidPointer(awardsPtr)) return;
+
+            uint profileOff = GetNodeOffset("quest_awards_profile");
+            uint countOff = GetNodeOffset("quest_awards_count");
+            uint itemsContainerOff = GetNodeOffset("quest_awards_itens");
+            uint itemsArrayPtrOff = GetNodeOffset("quest_awards_itens_ptr_array");
+
+            quest.AwardProfile = _mem.ReadByte(unchecked(awardsPtr + profileOff));
+
+            uint rawCount = _mem.ReadUInt(unchecked(awardsPtr + countOff));
+            quest.AwardCount = (rawCount <= MaxAwardItemsSafety) ? rawCount : (rawCount & 0xFFu);
+
+            if (itemsContainerOff != 0u)
+            {
+                uint itemsContainerPtr = _mem.ReadUInt(unchecked(awardsPtr + itemsContainerOff));
+                if (MemoryProcess.IsValidPointer(itemsContainerPtr))
+                {
+                    uint itemsArrayPtr = itemsArrayPtrOff != 0u
+                        ? _mem.ReadUInt(unchecked(itemsContainerPtr + itemsArrayPtrOff))
+                        : itemsContainerPtr;
+
+                    var itemSlotNode = _mem.GetNode("quest_awards_itens_array_sequence-index-mul-28");
+                    if (MemoryProcess.IsValidPointer(itemsArrayPtr) && itemSlotNode != null)
+                    {
+                        uint itemIdOff = GetNodeOffset("quest_awards_itens_id");
+                        uint countRecvOff = GetNodeOffset("quest_awards_itens_count_receive");
+                        uint probOff = GetNodeOffset("quest_awards_itens_prob");
+
+                        uint loopLimit = (quest.AwardCount > 0u && quest.AwardCount <= MaxAwardItemsSafety)
+                            ? quest.AwardCount
+                            : MaxAwardItemsSafety;
+
+                        for (uint idx = 0u; idx < loopLimit; idx++)
+                        {
+                            uint elemAddr = unchecked(itemsArrayPtr + itemSlotNode.EvaluateFormula(idx));
+                            if (!MemoryProcess.IsValidPointer(elemAddr)) continue;
+
+                            uint itemId = _mem.ReadUInt(unchecked(elemAddr + itemIdOff));
+                            uint countRecv = _mem.ReadUInt(unchecked(elemAddr + countRecvOff));
+                            float prob = _mem.ReadFloat(unchecked(elemAddr + probOff));
+
+                            if (itemId == 0u && countRecv == 0u)
+                                continue;
+
+                            quest.AwardItems.Add(new QuestRewardItemInfo
+                            {
+                                Index = (int)idx,
+                                ItemId = itemId,
+                                CountReceive = countRecv,
+                                Probability = prob
+                            });
+                        }
+                    }
+                }
+            }
+
+            if (quest.AwardCount == 0u && quest.AwardItems.Count > 0)
+                quest.AwardCount = (uint)quest.AwardItems.Count;
+        }
+
         public List<ActiveQuestInfo> GetActiveQuests()
         {
             var allEntries = new List<ActiveQuestInfo>();
@@ -68,7 +151,6 @@ namespace Full_Bot
             var questRootOffs = _mem.GetNode("quest_list_base")?.GetLocalOffsetsUInt();
             if (questRootOffs == null || questRootOffs.Length == 0) return allEntries;
 
-            // Ex: pBase -> +14D8 -> +8 => ponteiro base da lista de quests ativas (ex: 3219F8B8)
             uint questRoot = _mem.ReadUInt(pBase + questRootOffs[0]);
             for (int r = 1; r < questRootOffs.Length && questRoot != 0u; r++)
                 questRoot = _mem.ReadUInt(questRoot + questRootOffs[r]);
@@ -105,7 +187,6 @@ namespace Full_Bot
 
             for (uint i = 0; i < activeCount; i++)
             {
-                // Deslocamento direto na memória atual a partir de questRoot (ex: +0*20+8)
                 uint entryAddr = questRoot + taskSlotNode.EvaluateFormula(i);
 
                 ushort questId = _mem.ReadUShort(entryAddr + questIdOff);
@@ -114,7 +195,6 @@ namespace Full_Bot
                 byte parentIndex = _mem.ReadByte(entryAddr + parentOff);
                 byte status = _mem.ReadByte(entryAddr + statusOff);
 
-                // Ponteiro do template em entryAddr + templatePtrOff (+D)
                 uint templatePtr = _mem.ReadUInt(entryAddr + templatePtrOff);
 
                 var quest = new ActiveQuestInfo
@@ -134,6 +214,8 @@ namespace Full_Bot
 
                     quest.FromNpcId = _mem.ReadUInt(templatePtr + fromNpcOff);
                     quest.ToNpcId = _mem.ReadUInt(templatePtr + toNpcOff);
+
+                    ReadQuestAwards(templatePtr, quest);
 
                     uint targetCount = _mem.ReadUInt(templatePtr + targetCountOff);
                     uint targetArrayPtr = _mem.ReadUInt(templatePtr + targetArrayOff);
@@ -158,7 +240,6 @@ namespace Full_Bot
                                     .Sum(it => (long)it.Amount);
                             }
 
-                            // Deslocamento da contagem de mobs mortos no entryAddr atual (ex: +0*2+13)
                             uint killedOffset = killedCountNode != null ? killedCountNode.EvaluateFormula(t) : 0u;
                             uint mobsKilled = killedCountNode != null ? _mem.ReadUShort(entryAddr + killedOffset) : 0u;
 
