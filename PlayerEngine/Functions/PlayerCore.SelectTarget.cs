@@ -94,14 +94,6 @@ namespace Full_Bot
             }
         }
 
-        public void SelectTargetById(uint targetId)
-        {
-            SelectTargetModule.Execute(targetId);
-        }
-
-        public void SelectTargetByHex(string targetIdHex)
-        {
-            SelectTargetModule.ExecuteHex(targetIdHex);
-        }
+        
     }
 }

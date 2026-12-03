@@ -67,9 +67,6 @@ namespace Full_Bot
             }
         }
 
-        public bool DistributeStatusPoints(uint con = 0u, uint intPoints = 0u, uint str = 0u, uint dex = 0u)
-        {
-            return StatusPointsModule.Distribute(this, con, intPoints, str, dex);
-        }
+        
     }
 }

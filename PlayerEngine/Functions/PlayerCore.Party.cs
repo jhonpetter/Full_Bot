@@ -243,24 +243,6 @@ namespace Full_Bot
             }
         }
 
-        public void InvitePlayerToParty(uint targetPlayerId)
-        {
-            InvitePartyModule.Execute(targetPlayerId);
-        }
-
-        public PendingDialogInvite GetPendingDialogInvite()
-        {
-            return AcceptPartyModule.ReadPendingInvite();
-        }
-
-        public void AcceptPartyInvite(uint leaderId, uint timeHit)
-        {
-            AcceptPartyModule.Execute(leaderId, timeHit);
-        }
-
-        public bool TryAcceptPendingPartyInvite(ICollection<uint> allowedLeaderIds = null)
-        {
-            return AcceptPartyModule.TryAcceptGroupInvite(allowedLeaderIds);
-        }
+        
     }
 }

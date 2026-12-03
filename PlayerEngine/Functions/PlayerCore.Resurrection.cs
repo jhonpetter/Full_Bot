@@ -317,19 +317,6 @@ namespace Full_Bot
             }
         }
 
-        public bool IsResurrectionDialogOpen()
-        {
-            return ResurrectionModule.IsResurrectionWindowOpen();
-        }
-
-        public ResurrectionButtonInfo GetPreferredResurrectionOption()
-        {
-            return ResurrectionModule.GetPreferredResurrectionButton();
-        }
-
-        public bool ReviveCharacter(ResurrectionOption? forcedOption = null)
-        {
-            return ResurrectionModule.Execute(forcedOption);
-        }
+        
     }
 }

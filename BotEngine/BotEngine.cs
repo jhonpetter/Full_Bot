@@ -208,7 +208,9 @@ namespace Full_Bot
 
         private void OnTimerTick(object state)
         {
+            uint testeste = Player.GetItemEssenceAddress(12552);
             Pulse();
+
         }
 
         /// <summary>

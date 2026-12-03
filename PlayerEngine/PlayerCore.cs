@@ -202,25 +202,236 @@ namespace Full_Bot
             get => Z;
             set => Movement.MoveTo(X, Y, value);
         }
-       /* public void CastSkill(uint skillId)
+		
+		public bool DistributeStatusPoints(uint con = 0u, uint intPoints = 0u, uint str = 0u, uint dex = 0u)
         {
-            var vars = new Dictionary<string, uint> { { "SKILL_ID", skillId } };
-            _asm.RunScript(_mem, @"Scripts\CastSkill.asm", vars);
+            return StatusPointsModule.Distribute(this, con, intPoints, str, dex);
+        }
+		
+		public void AttackCurrentTarget()
+        {
+            AutoAttackModule.Execute();
         }
 
-        public void AutoAttack()
+        public void AttackById(uint targetId)
         {
-            _asm.RunScript(_mem, @"Scripts\AutoAttack.asm");
+            AutoAttackModule.AttackTargetId(this, targetId);
         }
 
-        public void PickupItem(uint itemServerId, bool isMaterial = false)
+        public void MoveToAndAttackById(uint targetId, float x, float z)
         {
-            var vars = new Dictionary<string, uint>
-            {
-                { "ITEM_SERVER_ID", itemServerId },
-                { "IS_MAT", isMaterial ? 1u : 0u }
-            };
-            _asm.RunScript(_mem, @"Scripts\PickupItem.asm", vars);
-        }*/
+            AutoAttackModule.MoveAndAttack(this, targetId, x, z);
+        }
+		
+		public void OpenDialogWithNpcId(uint npcId)
+        {
+            OpenNpcDialogModule.Execute(npcId);
+        }
+
+        public void OpenDialogWithNpcHex(string npcIdHex)
+        {
+            OpenNpcDialogModule.ExecuteHex(npcIdHex);
+        }
+		
+		public bool IsNpcDialogOpen()
+        {
+            return CloseNpcDialogModule.IsDialogOpen();
+        }
+
+        public bool CloseNpcDialogWindow()
+        {
+            return CloseNpcDialogModule.Execute();
+        }
+		
+		public void SelectTargetById(uint targetId)
+        {
+            SelectTargetModule.Execute(targetId);
+        }
+
+        public void SelectTargetByHex(string targetIdHex)
+        {
+            SelectTargetModule.ExecuteHex(targetIdHex);
+        }
+		
+		public bool PickupNewQuest(uint questId)
+        {
+            return PickupQuestModule.TryPickupNewQuest(this, questId);
+        }
+
+        public bool FinishQuestAtNpc(uint questId, int? rewardItemIndex = null)
+        {
+            return FinishQuestModule.TryFinishOrContinueQuest(this, questId, rewardItemIndex);
+        }
+		
+		public bool IsResurrectionDialogOpen()
+        {
+            return ResurrectionModule.IsResurrectionWindowOpen();
+        }
+
+        public ResurrectionButtonInfo GetPreferredResurrectionOption()
+        {
+            return ResurrectionModule.GetPreferredResurrectionButton();
+        }
+
+        public bool ReviveCharacter(ResurrectionOption? forcedOption = null)
+        {
+            return ResurrectionModule.Execute(forcedOption);
+        }
+		/// <summary>
+        /// Coleta item no chão passando ServerId e tipo nativo ({IS_MAT}: 0 = drops/moedas, 1 = matts).
+        /// </summary>
+        public void CollectGroundItem(uint itemServerId, uint isMat)
+        {
+            PickupItemModule.Execute(itemServerId, isMat);
+        }
+
+        /// <summary>
+        /// Coleta Matt ({IS_MAT} = 1 / 00000001).
+        /// </summary>
+        public void CollectMatt(uint itemServerId)
+        {
+            PickupItemModule.PickupMatt(itemServerId);
+        }
+
+        /// <summary>
+        /// Coleta Drop ({IS_MAT} = 0 / 00000000).
+        /// </summary>
+        public void CollectDrop(uint itemServerId)
+        {
+            PickupItemModule.PickupDrop(itemServerId);
+        }
+
+        /// <summary>
+        /// Coleta Moedas ({IS_MAT} = 0 / 00000000 na função nativa).
+        /// </summary>
+        public void CollectCoins(uint itemServerId)
+        {
+            PickupItemModule.PickupCoins(itemServerId);
+        }
+		
+		/// <summary>
+        /// Fabrica um item passando o ID do item e a quantidade (padrão 1).
+        /// </summary>
+        public bool CraftItemById(uint itemId, uint amount = 1u)
+        {
+            return CraftItemModule.Execute(itemId, amount);
+        }
+		
+		public void InvitePlayerToParty(uint targetPlayerId)
+        {
+            InvitePartyModule.Execute(targetPlayerId);
+        }
+
+        public PendingDialogInvite GetPendingDialogInvite()
+        {
+            return AcceptPartyModule.ReadPendingInvite();
+        }
+
+        public void AcceptPartyInvite(uint leaderId, uint timeHit)
+        {
+            AcceptPartyModule.Execute(leaderId, timeHit);
+        }
+
+        public bool TryAcceptPendingPartyInvite(ICollection<uint> allowedLeaderIds = null)
+        {
+            return AcceptPartyModule.TryAcceptGroupInvite(allowedLeaderIds);
+        }
+		
+		public CharacterCastMode CastMode
+        {
+            get => CastSkillModule.CharacterMode;
+            set => CastSkillModule.CharacterMode = value;
+        }
+
+        public SkillInfo GetSkillInfo(uint skillId)
+        {
+            return CastSkillModule.GetSkillState(this, skillId);
+        }
+
+        public float GetSkillRange(uint skillId)
+        {
+            return GetSkillInfo(skillId)?.Range ?? 0f;
+        }
+
+        public bool CanUseSkill(uint skillId)
+        {
+            return CastSkillModule.IsSkillReady(this, skillId);
+        }
+
+        public bool UseSkillOrBuff(
+            uint skillId,
+            bool requireSkillInList = false,
+            float? targetDistance = null,
+            CharacterCastMode? modeOverride = null)
+        {
+            return CastSkillModule.TryCast(this, skillId, requireSkillInList, targetDistance, modeOverride);
+        }
+		
+		public List<NpcShopBagInfo> GetNpcShopBags()
+        {
+            return NpcTrade.GetNpcBagsOrdered();
+        }
+
+        public NpcShopItemInfo FindNpcShopItem(uint itemId, int? slotAdjustment = null)
+        {
+            return NpcTrade.FindShopItem(itemId, slotAdjustment ?? -1);
+        }
+
+        public bool BuyItem(uint itemId, uint amount, int? slotAdjustment = null)
+        {
+            return NpcTrade.BuyItem(itemId, amount, slotAdjustment);
+        }
+
+        public bool SellItem(uint itemId, uint amount)
+        {
+            return NpcTrade.SellItem(itemId, amount);
+        }
+		
+		public void MoveSimple(float x, float z)
+        {
+            Movement.MoveToGround(x, z);
+        }
+
+        public void MoveNavigate(float x, float z, int altitude)
+        {
+            Movement.NavigateTo(x, z, altitude, this);
+        }
+
+        public void ToggleFlyState()
+        {
+            Movement.ToggleFly();
+        }
+        public void MoveAutoPath(float x, float y, float z, uint npcId = 0u, uint questId = 0u)
+        {
+            Movement.AutoPath(x, y, z, npcId, questId);
+        }
+        public void MoveToFly(float rawX, float rawZ, int altitude)
+        {
+            Movement.MoveToFly(rawX, rawZ, altitude);
+        }
+		
+		public void SummonMount(uint mountIndex = 0u)
+        {
+            MountModule.Summon(mountIndex);
+        }
+
+        public void StoreMount()
+        {
+            MountModule.Store();
+        }
+		
+		public bool EquipeItem(uint bagIndex, uint equipIndex)
+        {
+            return Equip.EquipeItem(bagIndex, equipIndex);
+        }
+
+        public uint GetItemEssenceAddress(uint itemId)
+        {
+            if (_essenceLookup == null)
+                _essenceLookup = new ItemEssenceLookup(_mem, _asm);
+
+            return _essenceLookup.GetItemEssenceAddress(itemId);
+        }
+
     }
 }

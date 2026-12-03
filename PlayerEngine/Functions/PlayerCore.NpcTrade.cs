@@ -281,24 +281,6 @@ namespace Full_Bot
             }
         }
 
-        public List<NpcShopBagInfo> GetNpcShopBags()
-        {
-            return NpcTrade.GetNpcBagsOrdered();
-        }
-
-        public NpcShopItemInfo FindNpcShopItem(uint itemId, int? slotAdjustment = null)
-        {
-            return NpcTrade.FindShopItem(itemId, slotAdjustment ?? -1);
-        }
-
-        public bool BuyItem(uint itemId, uint amount, int? slotAdjustment = null)
-        {
-            return NpcTrade.BuyItem(itemId, amount, slotAdjustment);
-        }
-
-        public bool SellItem(uint itemId, uint amount)
-        {
-            return NpcTrade.SellItem(itemId, amount);
-        }
+        
     }
 }

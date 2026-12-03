@@ -57,12 +57,6 @@ namespace Full_Bot
             }
         }
 
-        /// <summary>
-        /// Fabrica um item passando o ID do item e a quantidade (padrão 1).
-        /// </summary>
-        public bool CraftItemById(uint itemId, uint amount = 1u)
-        {
-            return CraftItemModule.Execute(itemId, amount);
-        }
+        
     }
 }

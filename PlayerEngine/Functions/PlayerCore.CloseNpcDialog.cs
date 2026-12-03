@@ -134,14 +134,6 @@ namespace Full_Bot
             }
         }
 
-        public bool IsNpcDialogOpen()
-        {
-            return CloseNpcDialogModule.IsDialogOpen();
-        }
-
-        public bool CloseNpcDialogWindow()
-        {
-            return CloseNpcDialogModule.Execute();
-        }
+        
     }
 }

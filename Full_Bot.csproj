@@ -148,6 +148,7 @@
     <Compile Include="PlayerEngine\Functions\PlayerCore.CastSkill.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.CloseNpcDialog.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.Craft.cs" />
+    <Compile Include="PlayerEngine\Functions\PlayerCore.ItemEssenceInfo.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.Mount.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.MoveTo.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.NpcTrade.cs" />
@@ -171,6 +172,7 @@
     <Compile Include="PlayerEngine\TasksQuestNews.cs" />
     <Compile Include="PlayerEngine\TasksQuests.cs" />
     <Compile Include="PlayerEngine\WorldEntities.cs" />
+    <Compile Include="PlayerEngine\Functions\PlayerCore.EquipeItem.cs" />
     <Compile Include="SystemEngine\AsmRunner.cs" />
     <Compile Include="SystemEngine\MemoryProcess.cs" />
     <Compile Include="Program.cs" />
@@ -243,10 +245,16 @@
     <Content Include="Scripts\DistributeStatusPoints.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <Content Include="Scripts\EquipItem.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
     <Content Include="Scripts\FinishQuest.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\FinishQuestWithItem.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\GetItemEssence.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\InviteParty.asm">

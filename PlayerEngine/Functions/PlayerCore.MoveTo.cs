@@ -115,9 +115,9 @@ namespace Full_Bot
                 { "AUTOPATH_QUEST_ID", questId }
             };
 
-            uint funcAddr = _mem.GetFunctionAddressByKey("fn_auto_path");
+            /*uint funcAddr = _mem.GetFunctionAddressByKey("fn_auto_path");
             if (funcAddr != 0u)
-                vars["FUNC_AUTOPATH"] = funcAddr;
+                vars["FUNC_AUTOPATH"] = funcAddr;*/
 
             _asm.RunScript(_mem, ResolveScriptPath(AutoPathScript), vars);
         }
@@ -155,27 +155,6 @@ namespace Full_Bot
             }
         }
 
-        public void MoveSimple(float x, float z)
-        {
-            Movement.MoveToGround(x, z);
-        }
-
-        public void MoveNavigate(float x, float z, int altitude)
-        {
-            Movement.NavigateTo(x, z, altitude, this);
-        }
-
-        public void ToggleFlyState()
-        {
-            Movement.ToggleFly();
-        }
-        public void MoveAutoPath(float x, float y, float z, uint npcId = 0u, uint questId = 0u)
-        {
-            Movement.AutoPath(x, y, z, npcId, questId);
-        }
-        public void MoveToFly(float rawX, float rawZ, int altitude)
-        {
-            Movement.MoveToFly(rawX, rawZ, altitude);
-        }
+        
     }
 }

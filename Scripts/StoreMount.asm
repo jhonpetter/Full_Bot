@@ -1,32 +1,29 @@
-﻿[ENABLE]
+use32
+org {ALLOC_ADDR}
 
-alloc(StoreMountMem, 2048)
-label(ExitStoreMount)
-
-StoreMountMem:
   push ebp
   mov ebp, esp
-  sub esp, 16
+  sub esp, 0x10
   push edi
   push ebx
   push esi
 
-  push 02
-  mov ecx, ElementClient.exe+A12D64
-  call ElementClient.exe+58E9B0
+  push 0x02
+  mov ecx, 0x00E12D64
+  call 0x0098E9B0
   mov esi, eax
   test esi, esi
   jz ExitStoreMount
-  mov ecx, [ElementClient.exe+A39F5C]
-  mov eax, 00000065
+  mov ecx, [0x00E39F5C]
+  mov eax, 0x00000065
   push esi
-  push 000000AB
+  push 0x000000AB
   mov [esi], ax
-  mov ecx, [ecx+20]
-  push 000000A9
-  call ElementClient.exe+509B50
+  mov ecx, [ecx+0x20]
+  push 0x000000A9
+  call 0x00909B50
   mov ecx, esi
-  call ElementClient.exe+58BDF0
+  call 0x0098BDF0
 
 ExitStoreMount:
   pop esi
@@ -35,10 +32,3 @@ ExitStoreMount:
   mov esp, ebp
   pop ebp
   ret
-
-createthread(StoreMountMem)
-
-[DISABLE]
-
-unregistersymbol(StoreMountMem)
-dealloc(StoreMountMem)

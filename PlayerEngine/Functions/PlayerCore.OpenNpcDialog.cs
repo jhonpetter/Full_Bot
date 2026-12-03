@@ -81,14 +81,6 @@ namespace Full_Bot
             }
         }
 
-        public void OpenDialogWithNpcId(uint npcId)
-        {
-            OpenNpcDialogModule.Execute(npcId);
-        }
-
-        public void OpenDialogWithNpcHex(string npcIdHex)
-        {
-            OpenNpcDialogModule.ExecuteHex(npcIdHex);
-        }
+        
     }
 }

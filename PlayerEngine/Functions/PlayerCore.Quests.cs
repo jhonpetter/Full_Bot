@@ -192,14 +192,6 @@ namespace Full_Bot
             }
         }
 
-        public bool PickupNewQuest(uint questId)
-        {
-            return PickupQuestModule.TryPickupNewQuest(this, questId);
-        }
-
-        public bool FinishQuestAtNpc(uint questId, int? rewardItemIndex = null)
-        {
-            return FinishQuestModule.TryFinishOrContinueQuest(this, questId, rewardItemIndex);
-        }
+        
     }
 }

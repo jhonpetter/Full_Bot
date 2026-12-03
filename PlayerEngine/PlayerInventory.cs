@@ -15,29 +15,31 @@ namespace Full_Bot
 
     public enum EquippedSlotType
     {
-        Weapon = 0,
-        Cap = 1,
-        Colar = 2,
-        Manto = 3,
-        Armor = 4,
-        Cinto = 5,
-        Perneira = 6,
-        Botas = 7,
-        Mangas = 8,
-        Ring1 = 9,
-        Ring2 = 10,
-        Munition = 11,
-        Flyer = 12,
-        Amuleto = 13,
-        Hierograma = 14
+        Weapon = 0,     // 0x00 / 4
+        Cap = 1,        // 0x04 / 4
+        Colar = 2,      // 0x08 / 4
+        Manto = 3,      // 0x0C / 4
+        Armor = 4,      // 0x10 / 4
+        Cinto = 5,      // 0x14 / 4
+        Perneira = 6,   // 0x18 / 4
+        Botas = 7,      // 0x1C / 4
+        Mangas = 8,     // 0x20 / 4
+        Ring1 = 9,      // 0x24 / 4
+        Ring2 = 10,     // 0x28 / 4
+        Munition = 11,  // 0x2C / 4
+        Flyer = 12,     // 0x30 / 4
+        Amuleto = 20,   // 0x50 / 4
+        Hierograma = 21 // 0x54 / 4
     }
 
     public class EquippedItemInfo
     {
         public EquippedSlotType SlotType { get; set; }
+        public int SlotIndex { get; set; }
         public string SlotNodeKey { get; set; }
         public uint SlotOffset { get; set; }
         public uint ItemPtr { get; set; }
+        public uint EssencePtr { get; set; }
 
         public uint ItemId { get; set; }
         public string Name { get; set; }
@@ -52,7 +54,7 @@ namespace Full_Bot
         public uint AtkMagMin { get; set; }
         public uint AtkMagMax { get; set; }
 
-        // Atributos / defesas / resistências
+        // Atributos / defesas / resistências (lidos da Essence)
         public uint Str { get; set; }
         public uint Dex { get; set; }
         public uint Int { get; set; }
@@ -66,7 +68,6 @@ namespace Full_Bot
         public uint DefGround { get; set; }
         public uint HpBonus { get; set; }
         public uint MpBonus { get; set; }
-        public uint Essence { get; set; }
 
         // Campos específicos de amuleto / hierograma
         public uint CurrentValue { get; set; }
@@ -87,6 +88,7 @@ namespace Full_Bot
         {
             public EquippedSlotType SlotType;
             public string SlotNodeKey;
+            public string EssencePtrKey;
 
             public string IdKey;
             public string NameKey;
@@ -114,7 +116,6 @@ namespace Full_Bot
             public string HpKey;
             public string MpKey;
             public string CurrentKey;
-            public string Essence;
         }
 
         public List<InventoryItemInfo> GetBagItems()
@@ -179,8 +180,7 @@ namespace Full_Bot
                 AtkPhysMinKey = "equip_item_weapon_atkFmin",
                 AtkPhysMaxKey = "equip_item_weapon_atakFmax",
                 AtkMagMinKey = "equip_item_weapon_atakMmin",
-                AtkMagMaxKey = "equip_item_weapon_atakMmax",
-                Essence = "equip_item_weapon_essence_ptr"
+                AtkMagMaxKey = "equip_item_weapon_atakMmax"
             },
             new EquippedSlotSpec
             {
@@ -193,8 +193,7 @@ namespace Full_Bot
                 CraftedByKey = "equip_item_cap_crafted_by",
                 StrKey = "equip_item_cap_str",
                 HpKey = "equip_item_cap_hp",
-                MpKey = "equip_item_cap_mp",
-                Essence = "equip_item_cap_essence_ptr"
+                MpKey = "equip_item_cap_mp"
             },
             new EquippedSlotSpec
             {
@@ -215,8 +214,7 @@ namespace Full_Bot
                 AtkPhysMinKey = "equip_item_colar_atkFmin",
                 AtkPhysMaxKey = "equip_item_colar_atakFmax",
                 AtkMagMinKey = "equip_item_colar_atakMmin",
-                AtkMagMaxKey = "equip_item_colar_atakMmax",
-                Essence = "equip_item_colar_essence_ptr"
+                AtkMagMaxKey = "equip_item_colar_atakMmax"
             },
             new EquippedSlotSpec
             {
@@ -227,8 +225,7 @@ namespace Full_Bot
                 MaxKey = "equip_item_manto_max",
                 LevelKey = "equip_item_manto_lvl",
                 CraftedByKey = "equip_item_manto_crafted_by",
-                EvasionKey = "equip_item_manto_esq",
-                Essence = "equip_item_manto_essence_ptr"
+                EvasionKey = "equip_item_manto_esq"
             },
             new EquippedSlotSpec
             {
@@ -247,8 +244,7 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_armor_defWood",
                 DefWaterKey = "equip_item_armor_defWather",
                 DefFireKey = "equip_item_armor_defFire",
-                DefGroundKey = "equip_item_armor_defGround",
-                Essence = "equip_item_armor_essence_ptr"
+                DefGroundKey = "equip_item_armor_defGround"
             },
             new EquippedSlotSpec
             {
@@ -269,8 +265,7 @@ namespace Full_Bot
                 AtkPhysMinKey = "equip_item_cinto_atkFmin",
                 AtkPhysMaxKey = "equip_item_cinto_atakFmax",
                 AtkMagMinKey = "equip_item_cinto_atakMmin",
-                AtkMagMaxKey = "equip_item_cinto_atakMmax",
-                Essence = "equip_item_cinto_essence_ptr"
+                AtkMagMaxKey = "equip_item_cinto_atakMmax"
             },
             new EquippedSlotSpec
             {
@@ -289,8 +284,7 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_perneira_defWood",
                 DefWaterKey = "equip_item_perneira_defWather",
                 DefFireKey = "equip_item_perneira_defFire",
-                DefGroundKey = "equip_item_perneira_defGround",
-                Essence = "equip_item_perneira_essence_ptr"
+                DefGroundKey = "equip_item_perneira_defGround"
             },
             new EquippedSlotSpec
             {
@@ -309,8 +303,7 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_botas_defWood",
                 DefWaterKey = "equip_item_botas_defWather",
                 DefFireKey = "equip_item_botas_defFire",
-                DefGroundKey = "equip_item_botas_defGround",
-                Essence = "equip_item_botas_essence_ptr"
+                DefGroundKey = "equip_item_botas_defGround"
             },
             new EquippedSlotSpec
             {
@@ -329,8 +322,7 @@ namespace Full_Bot
                 DefWoodKey = "equip_item_mangas_defWood",
                 DefWaterKey = "equip_item_mangas_defWather",
                 DefFireKey = "equip_item_mangas_defFire",
-                DefGroundKey = "equip_item_mangas_defGround",
-                Essence = "equip_item_mangas_essence_ptr"
+                DefGroundKey = "equip_item_mangas_defGround"
             },
             new EquippedSlotSpec
             {
@@ -342,8 +334,7 @@ namespace Full_Bot
                 LevelKey = "equip_item_ring1_lvl",
                 CraftedByKey = "equip_item_ring1_crafted_by",
                 AtkPhysMinKey = "equip_item_ring1_atakF",
-                AtkMagMinKey = "equip_item_ring1_atakM",
-                Essence = "equip_item_ring1_essence_ptr"
+                AtkMagMinKey = "equip_item_ring1_atakM"
             },
             new EquippedSlotSpec
             {
@@ -355,8 +346,7 @@ namespace Full_Bot
                 LevelKey = "equip_item_ring2_lvl",
                 CraftedByKey = "equip_item_ring2_crafted_by",
                 AtkPhysMinKey = "equip_item_ring2_atakF",
-                AtkMagMinKey = "equip_item_ring2_atakM",
-                Essence = "equip_item_ring2_essence_ptr"
+                AtkMagMinKey = "equip_item_ring2_atakM"
             },
             new EquippedSlotSpec
             {
@@ -366,8 +356,7 @@ namespace Full_Bot
                 NameKey = "equip_item_munition_name",
                 MaxKey = "equip_item_munition_max",
                 CraftedByKey = "equip_item_munition_crafted_by",
-                AtkPhysMinKey = "equip_item_munition_atakF",
-                Essence = "equip_item_munition_essence_ptr"
+                AtkPhysMinKey = "equip_item_munition_atakF"
             },
             new EquippedSlotSpec
             {
@@ -377,8 +366,7 @@ namespace Full_Bot
                 NameKey = "equip_item_flyer_name",
                 MaxKey = "equip_item_flyer_max",
                 LevelKey = "equip_item_flyer_lvl",
-                CraftedByKey = "equip_item_flyer_crafted_by",
-                Essence = "equip_item_flyer_essence_ptr"
+                CraftedByKey = "equip_item_flyer_crafted_by"
             },
             new EquippedSlotSpec
             {
@@ -424,67 +412,66 @@ namespace Full_Bot
                 return null;
 
             uint slotOffset = _mem.GetNodeOffset(spec.SlotNodeKey);
+            int computedIndex = (int)(slotOffset / 4u);
+
+            if ((int)spec.SlotType != computedIndex)
+                return null;
+
             uint itemPtr = _mem.ReadUInt(unchecked(equipArrayPtr + slotOffset));
             if (!MemoryProcess.IsValidPointer(itemPtr))
                 return null;
 
-            uint itemId = ReadNodeUIntAtItem(itemPtr, spec.IdKey);
+            uint essencePtr = !string.IsNullOrWhiteSpace(spec.EssencePtrKey)
+                ? _mem.ReadUIntFromNodeAtBase(itemPtr, spec.EssencePtrKey)
+                : 0u;
+
+            uint statsBase = MemoryProcess.IsValidPointer(essencePtr) ? essencePtr : itemPtr;
+
+            uint itemId = _mem.ReadUIntFromNodeAtBase(statsBase, spec.IdKey);
             if (itemId == 0u)
                 return null;
 
             return new EquippedItemInfo
             {
                 SlotType = spec.SlotType,
+                SlotIndex = computedIndex,
                 SlotNodeKey = spec.SlotNodeKey,
                 SlotOffset = slotOffset,
                 ItemPtr = itemPtr,
+                EssencePtr = essencePtr,
                 ItemId = itemId,
-                Name = ReadNodeUnicodeStringAtItem(itemPtr, spec.NameKey, 100),
-                MaxAmount = ReadNodeUIntAtItem(itemPtr, spec.MaxKey),
-                Level = ReadNodeUIntAtItem(itemPtr, spec.LevelKey),
-                CraftedBy = ReadNodeUnicodeStringAtItem(itemPtr, spec.CraftedByKey, 32),
-                WeaponType = ReadNodeUnicodeStringAtItem(itemPtr, spec.WeaponTypeKey, 100),
-                AtkPhysMin = ReadNodeUIntAtItem(itemPtr, spec.AtkPhysMinKey),
-                AtkPhysMax = ReadNodeUIntAtItem(itemPtr, spec.AtkPhysMaxKey),
-                AtkMagMin = ReadNodeUIntAtItem(itemPtr, spec.AtkMagMinKey),
-                AtkMagMax = ReadNodeUIntAtItem(itemPtr, spec.AtkMagMaxKey),
-                Str = ReadNodeUIntAtItem(itemPtr, spec.StrKey),
-                Dex = ReadNodeUIntAtItem(itemPtr, spec.DexKey),
-                Int = ReadNodeUIntAtItem(itemPtr, spec.IntKey),
-                Evasion = ReadNodeUIntAtItem(itemPtr, spec.EvasionKey),
-                Defense = ReadNodeUIntAtItem(itemPtr, spec.DefenseKey),
-                DefPhys = ReadNodeUIntAtItem(itemPtr, spec.DefPhysKey),
-                DefMetal = ReadNodeUIntAtItem(itemPtr, spec.DefMetalKey),
-                DefWood = ReadNodeUIntAtItem(itemPtr, spec.DefWoodKey),
-                DefWater = ReadNodeUIntAtItem(itemPtr, spec.DefWaterKey),
-                DefFire = ReadNodeUIntAtItem(itemPtr, spec.DefFireKey),
-                DefGround = ReadNodeUIntAtItem(itemPtr, spec.DefGroundKey),
-                HpBonus = ReadNodeUIntAtItem(itemPtr, spec.HpKey),
-                MpBonus = ReadNodeUIntAtItem(itemPtr, spec.MpKey),
-                CurrentValue = ReadNodeUIntAtItem(itemPtr, spec.CurrentKey),
-                Essence = ReadNodeUIntAtItem(itemPtr, spec.Essence)
+                Name = ReadTrimmedUnicodeChain(itemPtr, spec.NameKey, 100),
+                MaxAmount = _mem.ReadUIntFromNodeAtBase(statsBase, spec.MaxKey),
+                Level = _mem.ReadUIntFromNodeAtBase(statsBase, spec.LevelKey),
+                CraftedBy = ReadTrimmedUnicodeChain(itemPtr, spec.CraftedByKey, 32),
+                WeaponType = ReadTrimmedUnicodeChain(statsBase, spec.WeaponTypeKey, 100),
+                AtkPhysMin = _mem.ReadUIntFromNodeAtBase(statsBase, spec.AtkPhysMinKey),
+                AtkPhysMax = _mem.ReadUIntFromNodeAtBase(statsBase, spec.AtkPhysMaxKey),
+                AtkMagMin = _mem.ReadUIntFromNodeAtBase(statsBase, spec.AtkMagMinKey),
+                AtkMagMax = _mem.ReadUIntFromNodeAtBase(statsBase, spec.AtkMagMaxKey),
+                Str = _mem.ReadUIntFromNodeAtBase(statsBase, spec.StrKey),
+                Dex = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DexKey),
+                Int = _mem.ReadUIntFromNodeAtBase(statsBase, spec.IntKey),
+                Evasion = _mem.ReadUIntFromNodeAtBase(statsBase, spec.EvasionKey),
+                Defense = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DefenseKey),
+                DefPhys = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DefPhysKey),
+                DefMetal = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DefMetalKey),
+                DefWood = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DefWoodKey),
+                DefWater = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DefWaterKey),
+                DefFire = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DefFireKey),
+                DefGround = _mem.ReadUIntFromNodeAtBase(statsBase, spec.DefGroundKey),
+                HpBonus = _mem.ReadUIntFromNodeAtBase(statsBase, spec.HpKey),
+                MpBonus = _mem.ReadUIntFromNodeAtBase(statsBase, spec.MpKey),
+                CurrentValue = _mem.ReadUIntFromNodeAtBase(itemPtr, spec.CurrentKey)
             };
         }
 
-        private uint ReadNodeUIntAtItem(uint itemPtr, string nodeKey)
+        private string ReadTrimmedUnicodeChain(uint startPtr, string nodeKey, int maxChars)
         {
-            if (string.IsNullOrWhiteSpace(nodeKey) || !MemoryProcess.IsValidPointer(itemPtr))
-                return 0u;
-
-            if (_mem.GetNode(nodeKey) == null)
-                return 0u;
-
-            uint off = _mem.GetNodeOffset(nodeKey);
-            return _mem.ReadUInt(unchecked(itemPtr + off));
-        }
-
-        private string ReadNodeUnicodeStringAtItem(uint itemPtr, string nodeKey, int maxChars)
-        {
-            uint strAddr = ResolveStringAddressAtItem(itemPtr, nodeKey);
-            if (!MemoryProcess.IsValidPointer(strAddr))
+            if (string.IsNullOrWhiteSpace(nodeKey) || !MemoryProcess.IsValidPointer(startPtr))
                 return string.Empty;
 
-            string text = _mem.ReadUnicodeString(strAddr, maxChars);
+            string text = _mem.ReadUnicodeStringByChain(startPtr, nodeKey, maxChars);
             return string.IsNullOrWhiteSpace(text) ? string.Empty : text.Trim();
         }
 
@@ -517,7 +504,7 @@ namespace Full_Bot
             string priceKey = null)
         {
             var list = new List<InventoryItemInfo>();
-            uint pBase = _player.Base;
+            uint pBase = _player != null ? _player.Base : 0u;
             if (!MemoryProcess.IsValidPointer(pBase)) return list;
 
             uint invBase = _mem.ReadUIntFromNodeAtBase(pBase, baseKey);
@@ -530,7 +517,7 @@ namespace Full_Bot
             uint arrayPtrOff = FindArrayOffset(baseNode);
             if (arrayPtrOff == 0u) return list;
 
-            uint arrayPtr = _mem.ReadUInt(invBase + arrayPtrOff);
+            uint arrayPtr = _mem.ReadUInt(unchecked(invBase + arrayPtrOff));
             if (!MemoryProcess.IsValidPointer(arrayPtr)) return list;
 
             uint idOff = _mem.GetNodeOffset(idKey);
@@ -541,56 +528,24 @@ namespace Full_Bot
 
             for (int i = 0; i < maxSlots; i++)
             {
-                uint itemPtr = _mem.ReadUInt(arrayPtr + slotNode.EvaluateFormula((uint)i));
+                uint itemPtr = _mem.ReadUInt(unchecked(arrayPtr + slotNode.EvaluateFormula((uint)i)));
                 if (!MemoryProcess.IsValidPointer(itemPtr)) continue;
 
-                uint itemId = _mem.ReadUInt(itemPtr + idOff);
+                uint itemId = _mem.ReadUInt(unchecked(itemPtr + idOff));
                 if (itemId == 0u) continue;
 
                 list.Add(new InventoryItemInfo
                 {
                     Slot = i,
                     ItemId = itemId,
-                    Amount = _mem.ReadUInt(itemPtr + amountOff),
-                    MaxAmount = _mem.ReadUInt(itemPtr + maxOff),
-                    Price = hasPrice ? _mem.ReadUInt(itemPtr + priceOff) : 0u,
-                    Name = _mem.ReadUnicodeStringByChain(itemPtr, nameKey, 48)
+                    Amount = _mem.ReadUInt(unchecked(itemPtr + amountOff)),
+                    MaxAmount = _mem.ReadUInt(unchecked(itemPtr + maxOff)),
+                    Price = hasPrice ? _mem.ReadUInt(unchecked(itemPtr + priceOff)) : 0u,
+                    Name = _mem.ReadUnicodeStringByChain(itemPtr, nameKey, 48).Trim()
                 });
             }
 
             return list;
-        }
-        private uint ResolveStringAddressAtItem(uint itemPtr, string nodeKey)
-        {
-            if (string.IsNullOrWhiteSpace(nodeKey) || !MemoryProcess.IsValidPointer(itemPtr))
-                return 0u;
-
-            var node = _mem.GetNode(nodeKey);
-            if (node == null)
-                return 0u;
-
-            var offs = node.GetLocalOffsetsUInt();
-            if (offs == null || offs.Length == 0)
-                return 0u;
-
-            uint current = itemPtr;
-
-            for (int i = 0; i < offs.Length; i++)
-            {
-                uint addr = unchecked(current + offs[i]);
-                if (!MemoryProcess.IsValidPointer(addr))
-                    return 0u;
-
-                bool isLast = (i == offs.Length - 1);
-                if (isLast)
-                    return addr;
-
-                current = _mem.ReadUInt(addr);
-                if (!MemoryProcess.IsValidPointer(current))
-                    return 0u;
-            }
-
-            return 0u;
         }
     }
 }

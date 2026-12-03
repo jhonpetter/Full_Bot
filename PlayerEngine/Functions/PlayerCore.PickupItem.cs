@@ -93,36 +93,6 @@ namespace Full_Bot
             }
         }
 
-        /// <summary>
-        /// Coleta item no chão passando ServerId e tipo nativo ({IS_MAT}: 0 = drops/moedas, 1 = matts).
-        /// </summary>
-        public void CollectGroundItem(uint itemServerId, uint isMat)
-        {
-            PickupItemModule.Execute(itemServerId, isMat);
-        }
-
-        /// <summary>
-        /// Coleta Matt ({IS_MAT} = 1 / 00000001).
-        /// </summary>
-        public void CollectMatt(uint itemServerId)
-        {
-            PickupItemModule.PickupMatt(itemServerId);
-        }
-
-        /// <summary>
-        /// Coleta Drop ({IS_MAT} = 0 / 00000000).
-        /// </summary>
-        public void CollectDrop(uint itemServerId)
-        {
-            PickupItemModule.PickupDrop(itemServerId);
-        }
-
-        /// <summary>
-        /// Coleta Moedas ({IS_MAT} = 0 / 00000000 na função nativa).
-        /// </summary>
-        public void CollectCoins(uint itemServerId)
-        {
-            PickupItemModule.PickupCoins(itemServerId);
-        }
+        
     }
 }

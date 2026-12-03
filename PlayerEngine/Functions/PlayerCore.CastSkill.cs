@@ -180,34 +180,6 @@ namespace Full_Bot
             }
         }
 
-        public CharacterCastMode CastMode
-        {
-            get => CastSkillModule.CharacterMode;
-            set => CastSkillModule.CharacterMode = value;
-        }
-
-        public SkillInfo GetSkillInfo(uint skillId)
-        {
-            return CastSkillModule.GetSkillState(this, skillId);
-        }
-
-        public float GetSkillRange(uint skillId)
-        {
-            return GetSkillInfo(skillId)?.Range ?? 0f;
-        }
-
-        public bool CanUseSkill(uint skillId)
-        {
-            return CastSkillModule.IsSkillReady(this, skillId);
-        }
-
-        public bool UseSkillOrBuff(
-            uint skillId,
-            bool requireSkillInList = false,
-            float? targetDistance = null,
-            CharacterCastMode? modeOverride = null)
-        {
-            return CastSkillModule.TryCast(this, skillId, requireSkillInList, targetDistance, modeOverride);
-        }
+        
     }
 }

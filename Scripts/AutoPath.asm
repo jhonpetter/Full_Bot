@@ -1,55 +1,43 @@
-﻿[ENABLE]
-alloc(autoPathMem, 128)
-alloc(autoPathCode, 256)
+﻿use32
+org {ALLOC_ADDR}
 
-label(coordsBuf)
-label(npcIdVal)
-label(questIdVal)
-label(savedEsp)
-label(runCode)
-label(exitCode)
+jmp runCode
 
-autoPathMem:
 coordsBuf:
-  dd AUTOPATH_X
-  dd AUTOPATH_Y
-  dd AUTOPATH_Z
+  dd {AUTOPATH_X}
+  dd {AUTOPATH_Y}
+  dd {AUTOPATH_Z}
 
 npcIdVal:
-  dd AUTOPATH_NPC_ID
+  dd {AUTOPATH_NPC_ID}
 
 questIdVal:
-  dd AUTOPATH_QUEST_ID
+  dd {AUTOPATH_QUEST_ID}
 
 savedEsp:
-  dd 0
-
-autoPathCode:
+  dd 0x0
 runCode:
   pushad
   pushfd
   mov [savedEsp], esp
 
-  mov eax, [BASE_ADDR]
+  mov eax, [0x00E39F5C]
   test eax, eax
   jz exitCode
-  mov eax, [eax+1C]
+  mov eax, [eax+0x1C]
   test eax, eax
   jz exitCode
-  cmp dword ptr [eax+6C], 0
+  cmp dword ptr [eax+0x6C], 0
   je exitCode
 
   lea ecx, [coordsBuf]
   mov edx, [npcIdVal]
-  push [questIdVal]
-  call FUNC_AUTOPATH
+  mov eax, [questIdVal]
+  push eax
+  call 0x008D5FC0
 
 exitCode:
   mov esp, [savedEsp]
   popfd
   popad
   ret
-
-createthread(autoPathCode)
-
-[DISABLE]

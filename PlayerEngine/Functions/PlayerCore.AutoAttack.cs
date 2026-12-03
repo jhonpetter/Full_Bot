@@ -65,19 +65,6 @@ namespace Full_Bot
             }
         }
 
-        public void AttackCurrentTarget()
-        {
-            AutoAttackModule.Execute();
-        }
-
-        public void AttackById(uint targetId)
-        {
-            AutoAttackModule.AttackTargetId(this, targetId);
-        }
-
-        public void MoveToAndAttackById(uint targetId, float x, float z)
-        {
-            AutoAttackModule.MoveAndAttack(this, targetId, x, z);
-        }
+        
     }
 }

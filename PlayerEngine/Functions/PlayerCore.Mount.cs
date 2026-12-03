@@ -58,14 +58,6 @@ namespace Full_Bot
             }
         }
 
-        public void SummonMount(uint mountIndex = 0u)
-        {
-            MountModule.Summon(mountIndex);
-        }
-
-        public void StoreMount()
-        {
-            MountModule.Store();
-        }
+        
     }
 }

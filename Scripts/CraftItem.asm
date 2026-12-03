@@ -7,7 +7,7 @@ push eax
 mov eax, {ITEM_ID}
 push eax
 push 0
-mov eax, 00644C50h
+mov eax, 0x00644C50
 call eax
 popad
 ret
