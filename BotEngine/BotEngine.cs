@@ -234,6 +234,8 @@ namespace Full_Bot
 
             try
             {
+                SyncCharacterConfig();
+
                 BotMode selectedMode;
                 lock (_sync)
                 {
@@ -264,7 +266,53 @@ namespace Full_Bot
                 Interlocked.Exchange(ref _isPulsing, 0);
             }
         }
+        public bool SyncCharacterConfig()
+        {
+            var player = Player;
+            if (player == null || player.Base == 0u)
+                return false;
 
+            string currentName = player.Name;
+            uint currentId = player.Id;
+
+            if (string.IsNullOrWhiteSpace(currentName) ||
+                currentName.StartsWith("PID:", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(currentName, "Deslogado", StringComparison.OrdinalIgnoreCase))
+            {
+                return false;
+            }
+
+            bool charChanged = false;
+
+            lock (_sync)
+            {
+                if (CharConfig == null)
+                {
+                    CharConfig = _charConfigManager.LoadOrCreate(currentName, currentId);
+                    SetMode(CharConfig.Mode, saveToCharConfig: false);
+                    charChanged = true;
+                }
+                else
+                {
+                    bool nameDiff = !string.Equals(CharConfig.PlayerName, currentName, StringComparison.Ordinal);
+                    bool idDiff = currentId != 0u && CharConfig.PlayerId != 0u && CharConfig.PlayerId != currentId;
+
+                    if (nameDiff || idDiff)
+                    {
+                        CharConfig = _charConfigManager.LoadOrCreate(currentName, currentId);
+                        SetMode(CharConfig.Mode, saveToCharConfig: false);
+                        charChanged = true;
+                    }
+                    else if (CharConfig.PlayerId == 0u && currentId != 0u)
+                    {
+                        CharConfig.PlayerId = currentId;
+                        _charConfigManager.Save(CharConfig);
+                    }
+                }
+            }
+
+            return charChanged;
+        }
         partial void PulseAutoCultivoSolo(PlayerSession session);
         partial void PulseAutoCultivoGrupo(PlayerSession session);
         partial void PulseAutoFarme(PlayerSession session);

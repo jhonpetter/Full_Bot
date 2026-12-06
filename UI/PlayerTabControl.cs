@@ -277,15 +277,9 @@ namespace Full_Bot
             var p = Session?.Player;
             if (p == null) return;
 
-            if (Engine.CharConfig != null &&
-                !string.IsNullOrWhiteSpace(p.Name) &&
-                !p.Name.StartsWith("PID:") &&
-                p.Name != "Deslogado" &&
-                Engine.CharConfig.PlayerName != p.Name)
+            if (Engine.SyncCharacterConfig())
             {
-                Engine.CharConfig.PlayerName = p.Name;
-                Engine.CharConfig.PlayerId = p.Id;
-                Engine.SaveCharConfig();
+                SyncModeButtons();
             }
 
             _lblSummary.Text = $"{p.Name} (ID: {p.Id})  |  Nv. {p.Level}  |  HP: {p.HP}/{p.HPMax}  |  MP: {p.MP}/{p.MPMax}";
