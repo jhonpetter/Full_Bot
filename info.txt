@@ -1,5 +1,6 @@
-﻿chat gemini:
-compilou com sucesso, agora precisamos criar uma funcao auxiliar para playercore que compara os itens para ver qual e melhor, lembra que fizemos no inventario de itens equipados, pois e agora precisamos criar a funcao para comparar, nao precisa ser nada definido do player em si, porem a funca tem que receber dois ptr function (item1_essence_prt, item1_essence_prt, typeoff ), eu ja atualizei o player inventory para suportar  em todos os itens info Essence, porem nao vamos usar nessa funcao pois esse essence que vai no ptr depois, na funcao precisamos separar exatamente qual item e qual para na hora da comparacao bater certinho, pois cada tipo de item tem seus dados em um lugar diferente, e os dados do item equipado no player tem incrementos e do essence e o typo puro igual comprado entao seria bom um .cs so para as struct pois vai ser varios tipos de itens que vai poluir a visualizacao da funcao em si,na questao da quest award ela so retorna o id do item e ja tenho uma funcao para obter o essence daquele item e ai que ta vou ter que pegar todos os offsets daqueles essence novamente pois cada tipo tem sua posicao diferete kkk
+﻿
+
+
 
 itens (1 - drops; 2 - matts, 3 - moedas)
 mob status  (1 - Passivo; 2 - Ataque físico; 3 - Ataque mágico; 4 - Morto; 5 - Em movimento)
@@ -33,45 +34,93 @@ Regra exata para o seu Bot decidir:
 	
 
 /*********************essence itens********************************************************
+armaduras:
+☆Armadura Protetora | [Type: 7 | Major: 125 | Ptr: 0x11716028] 
+☆Perneiras Protetoras | [Type: 7 | Major: 150 | Ptr: 0x1171AFC0] 
+☆Botas Protetoras | [Type: 7 | Major: 216 | Ptr: 0x1171FF58] 
+☆Elmo de Bronze | [Type: 7 | Major: 316 | Ptr: 0x11724EF0] 
+☆Mangas Protetoras | [Type: 7 | Major: 346 | Ptr: 0x11728400] 
+☆Manta Protetora | [Type: 7 | Major: 369 | Ptr: 0x1172B910]
 
-1. Armas (DATA_TYPE = 2 — WEAPON_ESSENCE)
+armas:
+☆Espadas Duplas Mãe e Filho | [Type: 4 | Major: 1 | Ptr: 0x101AE238] 
+☆Lâmina de Cabo Longo   | [Type: 4 | Major: 5 | Ptr: 0x101B2A88] 
+☆Mach. Longo da Pedra Afiada | [Type: 4 | Major: 9 | Ptr: 0x101B8EA8] 
+☆Punho de Couro          | [Type: 4 | Major: 182 | Ptr: 0x101C4BC8]
+☆Arco de Bambu           | [Type: 4 | Major: 13 | Ptr: 0x101C88F8]
+☆Cetro de Madeira Escassa | [Type: 4 | Major: 292 | Ptr: 0x101D5138]
 
-O id_major_type (+0x04) define a família da arma, o que permite ao seu bot identificar exatamente o tipo mesmo sem character_combo_id:
+joias:
+☆Colar do Osso da Fera   | [Type: 10 | Major: 171 | Ptr: 0x108BEBA0] 
+☆Ornamento de Jade Branca | [Type: 10 | Major: 234 | Ptr: 0x108C74F8]
+☆Anel de Chifre de Touro | [Type: 10 | Major: 247 | Ptr: 0x108C3E08] 
 
-id_major_type	Categoria da Arma	Indicação Principal de Classe
-1	Espadas / Lâminas (1 mão e 2 mãos)	Guerreiro (WR), Arcano (SK)
-5	Lanças / Alabardas	Guerreiro (WR)
-9	Machados e Martelos Bárbaro (WB), Guerreiro (WR)
-13	Arcos / Bestas / Atiradeiras (confirmado no seu dump: 0D 00 00 00)	Arqueiro (EA)
-182	Punhos / Garras	Guerreiro (WR), Mercenário (MC)
-291	Varinhas / Cajados / Espadas Místicas / Rodas	Mago (MG), Sacerdote (EP), Feiticeira (WF), Místico (MS)
-292	Orbes / Esferas	Espiritualista (PSY)
-23749	Adagas	Mercenário (MC)
-25333	Sabres	Tormentador (DB)
-44878	Foice	Retalhador (SB)
-59830	Canhão / Escopeta	Atiradora (GUN)
-59831	Escudo / Espada-Escudo	Paladino (PAL)
+municoes:
+Flecha Presa de Lobo      | [Type: 32  | Major:8546 | Grade:1-16 | AtkF:+3 | Pilha:50000
+Dardo de Osso             | [Type: 32  | Major:8547 | Grade:1-16 | AtkF:+3 | Pilha:50000
+Bala de Ferro             | [Type: 32  | Major:8548 | Grade:1-16 | AtkF:+3 | Pilha:50000 
 
+4x8 e em cada bag de procura nao o slot fixo ex 0 7 vai procurar o item apenas na primeira linha
+colar e cinto defF 0 7
+colar e cinto esq 8 15
+colar e cinto DefM 16 23
 
-2. Armaduras (DATA_TYPE = 4 — ARMOR_ESSENCE)
+anel F 0 7
+anel M 8 15
 
-Nas armaduras, o id_major_type (+0x04) separa exatamente entre Pesada, Leve, Mágica, Elmo e Manto:
+todas armaduras tirando manta e capacete
+pesado 0 7
+leve 8 15
+magico 16 23
 
-id_major_type	Categoria da Armadura	Tipo de Build / Classe
-15	Armadura Pesada (Peito, Perneira, Bota, Bracelete)	Pesada (Heavy) — WR, WB, SK, PAL
-16	Armadura Leve (Peito, Perneira, Bota, Bracelete)	Leve (Light) — EA, MC, DB, SB, GUN
-17	Roupas Mágicas / Túnicas (Peito, Perneira, Bota, Bracelete)	Mágica (Arcane) — MG, EP, WF, PSY, MS
-18	Elmos / Chapéus (Pesado e Mágico)	Diferenciar por require_strength vs require_energy
-19	Mantos / Capas	Universal (todas as classes)
+manta 0 7
 
+capacete cap
+char 0 e 1 ou seja pesado e leve:  0 7
+char 2 magico: 8 15
 
+armas segue logica igual outros sao 4x8 4 linhas e 8 colunas, quebra de linha vazia separa os tipos
+espadas duplas
+laminas duplas
+lamina
+espada
 
-3. Ornamentos / Acessórios (DATA_TYPE = 6 — DECORATION_ESSENCE)
+lanca justa
+lanca
+estaca
 
-Nos ornamentos, o id_major_type (+0x04) separa Colar, Ornamento (Cinto) e Anel, mas não separa Físico de Mágico pelo id_major_type (ambos os anéis têm o mesmo id_major_type!):
+machado longo
+marreta
+machados duplos
+marretas duplas
 
-id_major_type	Categoria do Acessório	Como diferenciar Físico vs. Mágico
-20	Colares	Verificar se tem Defesa Física (defense) ou Defesa Mágica (magic_defense)
-21	Ornamentos (Cintos)	Verificar se tem Defesa Física (defense) ou Defesa Mágica (magic_defense)
-22	Anéis	Verificar se tem Ataque Físico (damage) ou Ataque Mágico (magic_damage)
+punho de ferro
+garra
 
+arco 
+besta
+funda
+
+cetro
+espada magica
+cajado
+roda
+
+flecha 
+dardo
+bala
+
+local SERVICOS_POR_CLASSE = {
+  [0]  = { 2252, 16565, 16566 },   -- Guerreiro (WR)
+  [1]  = { 2253, 16567, 16568 },   -- Mago (MG)
+  [2]  = { 2256, 16573, 16574 },   -- Barbaro (WB)
+  [3]  = { 2255, 16571, 16572 },   -- Feiticeira (WF)
+  [4]  = { 2257, 16575, 16576 },   -- Arqueiro (EA)
+  [5]  = { 2258, 16577, 16578 },   -- Sacerdote (EP)
+  [6]  = { 24124, 24126, 24127 },  -- Mercenario (MC)
+  [7]  = { 24125, 24128, 24129 },  -- Espiritualista (ESP)
+  [8]  = { 29258, 29260, 29261 },  -- Arcano (SK)
+  [9]  = { 29259, 29262, 29263 },  -- Mistico (MS)
+  [10] = { 43955, 43957, 43958 },  -- Retalhador (RT)
+  [11] = { 43956, 43959, 43960 },  -- Tormentador (TM)
+}

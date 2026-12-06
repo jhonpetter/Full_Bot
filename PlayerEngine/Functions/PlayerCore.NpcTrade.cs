@@ -216,12 +216,27 @@ namespace Full_Bot
             return null;
         }
 
-        public bool BuyItem(uint itemId, uint amount, int? slotAdjustment = null)
+        public bool BuyItem(uint itemId, uint amount, uint slotindex)
         {
             if (itemId == 0u || amount == 0u)
                 return false;
 
-            int adj = slotAdjustment ?? SlotIndexAdjustment;
+            var vars = new Dictionary<string, uint>
+            {
+                { "ITEM_ID", itemId },
+                { "NPC_SLOT", slotindex },
+                { "ITEM_AMOUNT", amount }
+            };
+
+            _asm.RunScript(_mem, ResolveScriptPath(BuyScriptFile), vars);
+            return true;
+        }
+        public bool BuyItem(uint itemId, uint amount)
+        {
+            if (itemId == 0u || amount == 0u)
+                return false;
+
+            int adj = 0;
             var shopItem = FindShopItem(itemId, adj);
             if (shopItem == null)
                 return false;

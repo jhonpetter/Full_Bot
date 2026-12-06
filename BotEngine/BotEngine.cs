@@ -205,10 +205,15 @@ namespace Full_Bot
         {
             _pulseTimer?.Change(Timeout.Infinite, Timeout.Infinite);
         }
-
+        public bool sim = true;
         private void OnTimerTick(object state)
         {
-            uint testeste = Player.GetItemEssenceAddress(12552);
+            //var testeste = Player.GetAvailableSkills(2253);
+            
+            if (sim)
+            {//2253 mago , guerreiro 2252
+                sim = false;
+            }
             Pulse();
 
         }

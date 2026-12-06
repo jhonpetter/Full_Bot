@@ -155,6 +155,68 @@ namespace Full_Bot
             }
         }
 
+        public uint[] RunRawAssemblyUInts(MemoryProcess mem, Func<uint, string> asmBuilder, uint allocSize = 1024, int readUIntOffset = -1, int count = 1)
+        {
+            if (mem == null) throw new ArgumentNullException(nameof(mem));
+            if (asmBuilder == null) throw new ArgumentNullException(nameof(asmBuilder));
+            if (count <= 0) return Array.Empty<uint>();
+
+            var results = new uint[count];
+
+            lock (_lock)
+            {
+                IntPtr alloc = VirtualAllocEx(mem.Handle, IntPtr.Zero, allocSize, MemCommitReserve, PageExecuteReadWrite);
+                if (alloc == IntPtr.Zero)
+                    throw new InvalidOperationException("Falha ao alocar memória no processo alvo.");
+
+                uint allocAddr = unchecked((uint)alloc.ToInt64());
+
+                try
+                {
+                    string asm = PreprocessAsm(asmBuilder(allocAddr));
+                    asm = asm.Replace("{ALLOC_ADDR}", $"0x{allocAddr:X}");
+
+                    byte[] bytes = _assembler.Assemble(asm);
+                    if (!WriteProcessMemory(mem.Handle, allocAddr, bytes, (uint)bytes.Length, out int written) || written != bytes.Length)
+                        throw new InvalidOperationException("Falha ao escrever código ASM na memória do processo alvo.");
+
+                    IntPtr thread = CreateRemoteThread(mem.Handle, IntPtr.Zero, 0, allocAddr, IntPtr.Zero, 0, IntPtr.Zero);
+                    if (thread != IntPtr.Zero)
+                    {
+                        try
+                        {
+                            WaitForSingleObject(thread, ThreadWaitTimeoutMs);
+                        }
+                        finally
+                        {
+                            CloseHandle(thread);
+                        }
+                    }
+
+                    if (readUIntOffset >= 0)
+                    {
+                        byte[] outBuf = new byte[4];
+                        for (int i = 0; i < count; i++)
+                        {
+                            uint byteOffset = unchecked((uint)readUIntOffset + (uint)(i * 4));
+                            if ((byteOffset + 4u) <= allocSize)
+                            {
+                                uint outAddr = unchecked(allocAddr + byteOffset);
+                                if (ReadProcessMemory(mem.Handle, outAddr, outBuf, 4, out int read) && read == 4)
+                                    results[i] = BitConverter.ToUInt32(outBuf, 0);
+                            }
+                        }
+                    }
+
+                    return results;
+                }
+                finally
+                {
+                    VirtualFreeEx(mem.Handle, alloc, 0, MemRelease);
+                }
+            }
+        }
+
         public void Dispose() => _assembler.Dispose();
     }
 }
