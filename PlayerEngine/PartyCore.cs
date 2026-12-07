@@ -6,6 +6,7 @@ namespace Full_Bot
     {
         public int Index { get; set; }
         public uint Id { get; set; }
+        public uint ClassId { get; set; }
         public uint Level { get; set; }
         public uint HP { get; set; }
         public uint MP { get; set; }
@@ -143,6 +144,7 @@ namespace Full_Bot
             uint xOff = _mem.GetNodeOffset("party_member_pos_x");
             uint yOff = _mem.GetNodeOffset("party_member_pos_y");
             uint zOff = _mem.GetNodeOffset("party_member_pos_z");
+            uint classOff = _mem.GetNodeOffset("party_member_class");
 
             for (uint i = 0u; i < count; i++)
             {
@@ -161,6 +163,7 @@ namespace Full_Bot
                 {
                     Index = (int)i,
                     Id = memberId,
+                    ClassId = _mem.ReadUInt(mPtr + classOff),
                     Level = _mem.ReadUInt(mPtr + lvlOff),
                     HP = hp,
                     MP = mp,

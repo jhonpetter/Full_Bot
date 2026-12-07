@@ -51,7 +51,7 @@ namespace Full_Bot
         public ushort IconId { get; set; }
     }
 
-    public class CharBotConfig
+    public partial class CharBotConfig
     {
         public string PlayerName { get; set; } = string.Empty;
         public uint PlayerId { get; set; } = 0u;

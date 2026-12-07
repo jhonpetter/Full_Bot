@@ -225,9 +225,15 @@ namespace Full_Bot
                 return;
             }
 
-            if (window == BotConfigWindow.BatalhaSolo)
+            switch (window)
             {
-                Engine.OpenAutoFarmConfigForm(this);
+                case BotConfigWindow.BatalhaSolo:
+                    Engine.OpenAutoFarmConfigForm(this);
+                    break;
+
+                case BotConfigWindow.AutoCultivo:
+                    //Engine.OpenAutoCultivoConfigForm(this);
+                    break;
             }
         }
 

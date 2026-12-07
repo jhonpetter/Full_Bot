@@ -560,8 +560,68 @@ namespace Full_Bot
             return uint.Parse(s, NumberStyles.HexNumber, CultureInfo.InvariantCulture);
         }
 
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        private static extern int GetWindowTextLength(IntPtr hWnd);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        private static extern int GetWindowText(IntPtr hWnd, StringBuilder lpString, int nMaxCount);
+
+        [DllImport("user32.dll", SetLastError = true, CharSet = CharSet.Unicode)]
+        private static extern bool SetWindowText(IntPtr hWnd, string lpString);
+
+        public string GetWindowTitle()
+        {
+            if (Process == null)
+                return string.Empty;
+
+            try
+            {
+                if (Process.HasExited)
+                    return string.Empty;
+
+                Process.Refresh();
+                IntPtr hWnd = Process.MainWindowHandle;
+                if (hWnd == IntPtr.Zero)
+                    return string.Empty;
+
+                int length = GetWindowTextLength(hWnd);
+                if (length <= 0)
+                    return string.Empty;
+
+                var sb = new StringBuilder(length + 1);
+                int copied = GetWindowText(hWnd, sb, sb.Capacity);
+                return copied > 0 ? sb.ToString() : string.Empty;
+            }
+            catch
+            {
+                return string.Empty;
+            }
+        }
+        public bool SetWindowTitle(string title)
+        {
+            if (Process == null || string.IsNullOrEmpty(title))
+                return false;
+
+            try
+            {
+                if (Process.HasExited)
+                    return false;
+
+                Process.Refresh();
+                IntPtr hWnd = Process.MainWindowHandle;
+                if (hWnd == IntPtr.Zero)
+                    return false;
+
+                return SetWindowText(hWnd, title);
+            }
+            catch
+            {
+                return false;
+            }
+        }
         public void Dispose()
         {
+            SetWindowTitle("Deslogado");
             if (Handle != IntPtr.Zero)
             {
                 CloseHandle(Handle);

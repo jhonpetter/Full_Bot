@@ -109,6 +109,10 @@ namespace Full_Bot
                     p != null ? p.Level.ToString() : "-",
                     p != null ? $"{p.HP}/{p.HPMax}" : "-",
                     p != null ? $"{p.MP}/{p.MPMax}" : "-",
+
+                    p != null ? $"{p.CharClassName}" : "-",
+                    p != null ? $"{p.CultivoName}" : "-",
+
                     p != null && !string.IsNullOrWhiteSpace(p.CurrentRegionName) ? p.CurrentRegionName : "-"
                 );
             }

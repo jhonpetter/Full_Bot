@@ -28,6 +28,10 @@ namespace Full_Bot
             this.colHp = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colMp = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colRegion = new System.Windows.Forms.DataGridViewTextBoxColumn();
+
+            this.colClassName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.colCultivoName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+
             this.tabMain.SuspendLayout();
             this.tabGeneralInfo.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.gridGeneral)).BeginInit();
@@ -68,6 +72,8 @@ namespace Full_Bot
                 this.colLevel,
                 this.colHp,
                 this.colMp,
+                this.colClassName,
+                this.colCultivoName,
                 this.colRegion
             });
             this.gridGeneral.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -109,6 +115,16 @@ namespace Full_Bot
             this.colRegion.Name = "colRegion";
             this.colRegion.FillWeight = 145F;
 
+            // ClassName
+            this.colClassName.HeaderText = "Classe";
+            this.colClassName.Name = "colClassName";
+            this.colClassName.FillWeight = 145F;
+
+            // CultivoName
+            this.colCultivoName.HeaderText = "Cultivo";
+            this.colCultivoName.Name = "colCultivoName";
+            this.colCultivoName.FillWeight = 145F;
+
             // MainForm
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -133,6 +149,10 @@ namespace Full_Bot
         private DataGridViewTextBoxColumn colLevel;
         private DataGridViewTextBoxColumn colHp;
         private DataGridViewTextBoxColumn colMp;
+
+        private DataGridViewTextBoxColumn colClassName;
+        private DataGridViewTextBoxColumn colCultivoName;
+
         private DataGridViewTextBoxColumn colRegion;
     }
 }

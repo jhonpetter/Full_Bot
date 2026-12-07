@@ -83,12 +83,13 @@ namespace Full_Bot
             {
                 int pid = _mem.Process != null ? _mem.Process.Id : 0;
                 uint pBase = Base;
+                if (pBase == 0 && _mem.GetWindowTitle() != "Deslogado") _mem.SetWindowTitle("Deslogado");
                 if (pBase == 0) return pid > 0 ? $"PID: {pid} (Deslogado)" : "Deslogado";
 
                 string n = _mem.ReadUnicodeStringByNode("player_name", 32);
                 if (string.IsNullOrWhiteSpace(n))
                     return pid > 0 ? $"PID: {pid}" : "Sem Nome";
-
+                if(n != _mem.GetWindowTitle()) _mem.SetWindowTitle(n);
                 return n;
             }
         }
@@ -111,16 +112,16 @@ namespace Full_Bot
         {
             get
             {
-                switch ((int)this.CharClass)
+                switch (this.CharClass)
                 {
                     case 0: return "Guerreiro";
                     case 1: return "Mago";
-                    case 2: return "Bárbaro";
+                    case 2: return "Espiritualista";
                     case 3: return "Feiticeira";
-                    case 4: return "Arqueiro";
-                    case 5: return "Sacerdote";
-                    case 6: return "Mercenário";
-                    case 7: return "Espiritualista";
+                    case 4: return "Bárbaro";
+                    case 5: return "Mercenário";
+                    case 6: return "Arqueiro";
+                    case 7: return "Sacerdote";
                     case 8: return "Arcano";
                     case 9: return "Místico";
                     case 10: return "Retalhador";
@@ -129,6 +130,7 @@ namespace Full_Bot
                 }
             }
         }
+
         /// <summary>
         /// Retorna o servico de skill do char atual
         /// </summary>
@@ -140,17 +142,17 @@ namespace Full_Bot
                 {
                     case 0: return CharClassService.WR;
                     case 1: return CharClassService.MG;
-                    case 2: return CharClassService.WB;
+                    case 2: return CharClassService.ESP;
                     case 3: return CharClassService.WF;
-                    case 4: return CharClassService.EA;
-                    case 5: return CharClassService.EP;
-                    case 6: return CharClassService.MC;
-                    case 7: return CharClassService.ESP;
+                    case 4: return CharClassService.WB;
+                    case 5: return CharClassService.MC;
+                    case 6: return CharClassService.EA;
+                    case 7: return CharClassService.EP;
                     case 8: return CharClassService.SK;
                     case 9: return CharClassService.MS;
                     case 10: return CharClassService.RT;
                     case 11: return CharClassService.TM;
-                    default: throw new ArgumentOutOfRangeException(nameof(this.CharClass), "Classe inválida.");
+                    default: return 0;
                 }
             }
         }
