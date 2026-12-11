@@ -515,6 +515,6 @@ namespace Full_Bot
         public SkillUpgradeService SkillUpgradeModule
             => _skillUpgradeService ?? (_skillUpgradeService = new SkillUpgradeService(this, _mem, _asm));
 
-        
+
     }
 }

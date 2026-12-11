@@ -1,8 +1,13 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Globalization;
+using System.IO;
 using System.Linq;
+using System.Reflection;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
@@ -211,6 +216,9 @@ namespace Full_Bot
             var lblZ = new Label { Text = "Pos Z:", Location = new Point(148, 28), AutoSize = true };
             _txtFarmZ = new TextBox { Location = new Point(190, 25), Width = 85 };
 
+            _txtFarmX.TextChanged += (s, e) => UpdateDisplayCoordPreview();
+            _txtFarmZ.TextChanged += (s, e) => UpdateDisplayCoordPreview();
+
             var btnCapturePos = new Button { Text = "Capturar Pos", Location = new Point(282, 24), Size = new Size(118, 26) };
             btnCapturePos.Click += OnCapturePositionClick;
 
@@ -368,6 +376,7 @@ namespace Full_Bot
 
             return grp;
         }
+
         private void LoadValuesToUi()
         {
             _cmbAutoAttack.SelectedIndex = _workingConfig.AutoAttackEnabled ? 0 : 1;
@@ -385,7 +394,9 @@ namespace Full_Bot
             _txtFlyAltitude.Text = _workingConfig.FlyAltitude.ToString(CultureInfo.InvariantCulture);
             _txtStayRadius.Text = _workingConfig.StayRadius.ToString("0.##", CultureInfo.InvariantCulture);
             _chkKeepInRadius.Checked = _workingConfig.KeepInRadius;
-            _txtBuffAnimSec.Text = "1.5";
+            _txtBuffAnimSec.Text = (_workingConfig.BuffIconScanTimeoutSeconds > 0
+                ? Math.Min(_workingConfig.BuffIconScanTimeoutSeconds, 5)
+                : 1.5).ToString("0.##", CultureInfo.InvariantCulture);
 
             UpdateDisplayCoordPreview();
             RefreshMacrosUi();
@@ -396,10 +407,14 @@ namespace Full_Bot
 
         private void UpdateDisplayCoordPreview()
         {
-            if (float.TryParse(_txtFarmX.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out float rx) &&
-                float.TryParse(_txtFarmZ.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out float rz))
+            if (float.TryParse((_txtFarmX.Text ?? string.Empty).Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out float rx) &&
+                float.TryParse((_txtFarmZ.Text ?? string.Empty).Trim().Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out float rz))
             {
                 _lblDisplayCoordPreview.Text = $"Ref: ({PlayerCore.ToDisplayX(rx):F1}, {PlayerCore.ToDisplayZ(rz):F1})";
+            }
+            else
+            {
+                _lblDisplayCoordPreview.Text = "Ref: -";
             }
         }
 
@@ -826,12 +841,29 @@ namespace Full_Bot
 
         private void OnSaveClick(object sender, EventArgs e)
         {
-            if (!float.TryParse(_txtFarmX.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out float farmX) ||
-                !float.TryParse(_txtFarmZ.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out float farmZ) ||
-                !float.TryParse(_txtStayRadius.Text, NumberStyles.Float, CultureInfo.InvariantCulture, out float stayRadius) ||
-                !int.TryParse(_txtFlyAltitude.Text, NumberStyles.Integer, CultureInfo.InvariantCulture, out int flyAltitude))
+            string rawX = (_txtFarmX.Text ?? string.Empty).Trim().Replace(',', '.');
+            string rawZ = (_txtFarmZ.Text ?? string.Empty).Trim().Replace(',', '.');
+            string rawRadius = (_txtStayRadius.Text ?? string.Empty).Trim().Replace(',', '.');
+            string rawAlt = (_txtFlyAltitude.Text ?? string.Empty).Trim();
+
+            if (!float.TryParse(rawX, NumberStyles.Float, CultureInfo.InvariantCulture, out float farmX) ||
+                !float.TryParse(rawZ, NumberStyles.Float, CultureInfo.InvariantCulture, out float farmZ) ||
+                !float.TryParse(rawRadius, NumberStyles.Float, CultureInfo.InvariantCulture, out float stayRadius) ||
+                !int.TryParse(rawAlt, NumberStyles.Integer, CultureInfo.InvariantCulture, out int flyAltitude))
             {
                 MessageBox.Show("Verifique os valores numéricos de Pos X, Pos Z e Raio.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (stayRadius < 1f)
+            {
+                MessageBox.Show("O Raio deve ser maior ou igual a 1.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            if (flyAltitude < 0 || flyAltitude > 69)
+            {
+                MessageBox.Show("A Altitude deve ficar entre 0 e 69.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -859,6 +891,7 @@ namespace Full_Bot
                 _workingConfig.PlayerId = _engine.Player.Id;
             }
 
+            PreserveExistingJsonFieldsIfUnchanged(_workingConfig);
             _workingConfig.Normalize();
             _configManager.Save(_workingConfig);
             _engine.LoadCharConfig();
@@ -867,46 +900,132 @@ namespace Full_Bot
             Close();
         }
 
+        private void PreserveExistingJsonFieldsIfUnchanged(CharBotConfig target)
+        {
+            if (target == null || _configManager == null)
+                return;
+
+            string filePath = _configManager.GetConfigFilePath(target.PlayerName);
+            if (!File.Exists(filePath))
+                return;
+
+            try
+            {
+                string json = File.ReadAllText(filePath);
+                var diskCfg = JsonSerializer.Deserialize<CharBotConfig>(
+                    json,
+                    new JsonSerializerOptions
+                    {
+                        PropertyNameCaseInsensitive = true,
+                        Converters = { new JsonStringEnumConverter() }
+                    });
+
+                if (diskCfg == null)
+                    return;
+
+                var defaults = new CharBotConfig();
+                var props = typeof(CharBotConfig).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+
+                foreach (var prop in props)
+                {
+                    if (!prop.CanRead || !prop.CanWrite || prop.GetIndexParameters().Length > 0)
+                        continue;
+
+                    object currentVal = prop.GetValue(target, null);
+                    object defaultVal = prop.GetValue(defaults, null);
+                    object diskVal = prop.GetValue(diskCfg, null);
+
+                    if (diskVal != null && Equals(currentVal, defaultVal) && !Equals(diskVal, defaultVal))
+                        prop.SetValue(target, ClonePropertyValue(diskVal), null);
+                }
+            }
+            catch
+            {
+                // Mantém o fluxo seguro mesmo se houver diferença de esquema no JSON
+            }
+        }
+
         private static CharBotConfig CloneConfig(CharBotConfig src)
         {
-            return new CharBotConfig
+            if (src == null)
+                return new CharBotConfig();
+
+            var dst = new CharBotConfig();
+            var props = typeof(CharBotConfig).GetProperties(BindingFlags.Public | BindingFlags.Instance);
+
+            foreach (var prop in props)
             {
-                PlayerName = src.PlayerName,
-                PlayerId = src.PlayerId,
-                Mode = src.Mode,
-                Role = src.Role,
-                LeaderPlayerId = src.LeaderPlayerId,
-                AutoAttackEnabled = src.AutoAttackEnabled,
-                SkillMacros = (src.SkillMacros ?? new List<SkillMacroConfig>())
+                if (!prop.CanRead || !prop.CanWrite || prop.GetIndexParameters().Length > 0)
+                    continue;
+
+                object val = prop.GetValue(src, null);
+                prop.SetValue(dst, ClonePropertyValue(val), null);
+            }
+
+            return dst;
+        }
+
+        private static object ClonePropertyValue(object val)
+        {
+            if (val == null)
+                return null;
+
+            Type t = val.GetType();
+            if (t.IsPrimitive || t.IsEnum || val is string || val is decimal)
+                return val;
+
+            if (val is List<SkillMacroConfig> macros)
+            {
+                return macros
+                    .Where(m => m != null)
                     .Select(m => new SkillMacroConfig
                     {
                         Name = m.Name,
                         SkillIds = new List<uint>(m.SkillIds ?? new List<uint>())
                     })
-                    .ToList(),
-                BattleMacroName = src.BattleMacroName,
-                BuffMacroName = src.BuffMacroName,
-                FarmX = src.FarmX,
-                FarmZ = src.FarmZ,
-                StayRadius = src.StayRadius,
-                KeepInRadius = src.KeepInRadius,
-                FlyAltitude = src.FlyAltitude,
-                AllowedMobIds = new List<uint>(src.AllowedMobIds ?? new List<uint>()),
-                PickupCoins = src.PickupCoins,
-                LootMode = src.LootMode,
-                AllowedItemIds = new List<uint>(src.AllowedItemIds ?? new List<uint>()),
-                BuffIconScanTimeoutSeconds = src.BuffIconScanTimeoutSeconds,
-                BuffIconAssociations = (src.BuffIconAssociations ?? new List<BuffIconAssociation>())
+                    .ToList();
+            }
+
+            if (val is List<BuffIconAssociation> assocs)
+            {
+                return assocs
+                    .Where(a => a != null)
                     .Select(a => new BuffIconAssociation
                     {
                         SkillId = a.SkillId,
                         IconId = a.IconId
                     })
-                    .ToList(),
-                CollectRadius = src.CollectRadius,
-                AutoLoot = src.AutoLoot,
-                AutoBuff = src.AutoBuff
-            };
+                    .ToList();
+            }
+
+            if (val is List<uint> uintList)
+                return new List<uint>(uintList);
+
+            if (val is List<int> intList)
+                return new List<int>(intList);
+
+            if (val is List<string> strList)
+                return new List<string>(strList);
+
+            if (val is ICloneable cloneable)
+                return cloneable.Clone();
+
+            if (t.IsClass && t.Namespace != null && !t.Namespace.StartsWith("System", StringComparison.Ordinal))
+            {
+                var ctor = t.GetConstructor(Type.EmptyTypes);
+                if (ctor != null)
+                {
+                    object subCopy = ctor.Invoke(null);
+                    foreach (var subProp in t.GetProperties(BindingFlags.Public | BindingFlags.Instance))
+                    {
+                        if (subProp.CanRead && subProp.CanWrite && subProp.GetIndexParameters().Length == 0)
+                            subProp.SetValue(subCopy, ClonePropertyValue(subProp.GetValue(val, null)), null);
+                    }
+                    return subCopy;
+                }
+            }
+
+            return val;
         }
     }
 }

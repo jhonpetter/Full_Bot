@@ -4,7 +4,7 @@ using System.Windows.Forms;
 
 namespace Full_Bot
 {
-    public class PlayerTabControl : UserControl
+    public partial class PlayerTabControl : UserControl
     {
         public PlayerSession Session { get; }
         public BotEngine Engine { get; }
@@ -231,8 +231,11 @@ namespace Full_Bot
                     Engine.OpenAutoFarmConfigForm(this);
                     break;
 
-                case BotConfigWindow.AutoCultivo:
-                    //Engine.OpenAutoCultivoConfigForm(this);
+                case BotConfigWindow.AutoCultivo:                    
+                    Engine.OpenAutoCultivoConfigForm(this);
+                    break;
+                case BotConfigWindow.BatalhaGrupo:                    
+                    //Engine.OpenAutoGrupoCultivoConfigForm(this);
                     break;
             }
         }

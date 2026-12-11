@@ -16,6 +16,8 @@ namespace Full_Bot
         private const string ScriptsFolder = "Scripts";
         private const string ScriptFileName = "CastSkill.asm";
 
+        private const string ScriptFileNameFunc = "CastSkill_Func.asm";
+
         private readonly MemoryProcess _mem;
         private readonly AsmRunner _asm;
 
@@ -35,6 +37,14 @@ namespace Full_Bot
                 return baseDirPath;
 
             return Path.Combine(ScriptsFolder, ScriptFileName);
+        }
+        private static string ResolveScriptPathFunc()
+        {
+            string baseDirPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, ScriptsFolder, ScriptFileNameFunc);
+            if (File.Exists(baseDirPath))
+                return baseDirPath;
+
+            return Path.Combine(ScriptsFolder, ScriptFileNameFunc);
         }
 
         public SkillInfo GetSkillState(PlayerCore player, uint skillId)
@@ -161,10 +171,21 @@ namespace Full_Bot
                     { "SKILL_ID", skillId }
                 };
 
-                _asm.RunScript(_mem, ResolveScriptPath(), vars);
-                return true;
+            _asm.RunScript(_mem, ResolveScriptPathFunc(), vars);
+            return true;
+        }
+        public bool CastSkillF(uint skillId)
+        {
+            var vars = new Dictionary<string, uint>
+                {
+                    { "SKILL_ID", skillId }
+                };
+
+            _asm.RunScript(_mem, ResolveScriptPathFunc(), vars);
+            return true;
         }
     }
+
 
     public partial class PlayerCore
     {
@@ -180,6 +201,6 @@ namespace Full_Bot
             }
         }
 
-        
+
     }
 }

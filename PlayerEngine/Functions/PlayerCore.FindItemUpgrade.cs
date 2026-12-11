@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 
 namespace Full_Bot
@@ -129,6 +128,6 @@ namespace Full_Bot
         private NpcEquipmentUpgradeAdvisor NpcUpgradeModule
             => _npcUpgradeAdvisor ?? (_npcUpgradeAdvisor = new NpcEquipmentUpgradeAdvisor(this));
 
-        
+
     }
 }

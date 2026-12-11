@@ -1,4 +1,46 @@
-﻿
+﻿agora para os proximos passos precisamos fazer a janela de configuracoes do auto cultivo solo:
+voce vai criar o formulario usando a class partial  Engine.OpenAutoCultivoConfigForm(this); ela esta em branco ,crie um form o botao em tab control vai executala
+o arquivo CultivoCharConfig.cs e onde vai estar as predefinicoes porem toda e qualquer configuracao vai ter que vir do .json este arquivo CultivoCharConfig.cs pode ser alterado por voce livremente
+configuracoes basicas de macros e buffs/skills e o mapeamente de icone para reaplicar buff tbm podem viir de auto farm
+todas configuracoes vai ser gravada no mesmo .json compartilhado com auto farm sem alterar os dados dele, lembrese de falar os nomes dos arquivos atualizados ou novos, so altere diretamente o CultivoCharConfig.cs
+-
+auto cultivo form de configuracao:
+tipo do char pesado leve ou magico,
+tipo de atak somente skill(magicos/fisicos) ou ambos(char fisicos)
+-
+botao enable/disable auto distribuir pontos
+swith botao select lvl points distribuitor :
+1 : para ativar auto distribuir pontos por level: imputs (con,int,str,des)
+2: para ativar auto distribuir pontos por level impar e par: imputs impar  (con,int,str,des), imputs par  (con,int,str,des)
+3: para ativar distribuir pontos customizados:
+ baseado no lvl imput faz as contas para aplicar 
+imput lvl inicial para calculo, imput quantos level aplica :   imputs (con,int,str,des) e quantos lvl aploca  imputs (con,int,str,des)
+-
+select botao enable/disable auto compra de equipamentos("nao afeta a escolha de item de missao")
+swith botao select equipamentos de preferencia, serve tanto para equipar de quest como para comprar:
+select para pradao auto detectar
+select customizar: assim que seleciona ja vem as predifinicoes do char e escolher todos!
+lista para tipos de armaduras , capacete so escolhe pesado ou magico : pesado leve ou magico
+lista para tipos de acessorios colar e cinto: pesado leve ou magico
+lista para tipos de acessorios aneis: pesado ou magico (atakF ou atakM)
+lista para escolher tipo de arma: duas lista para filtro a primeira lista tipo major, a segunda lista filtrada pelo major escolhido retorna lista de tipo de arma
+-
+select botao enable/disable auto compra de skill
+imput text lvl para calculo inicio de compra e imput text para a cada quantos lvl comprar skills
+imput text array lista de ids de skill/buff de preferencia de compra
+swith botao de escolha compra de skill:
+select 1: Todas
+select 2: somente as novas
+select 3: Somente upgrades
+select 4: somente upgrade da lista: imput text array de ids 
+-
+botao check enable/diable (se desabilitado nao volta para centro/ se abilitado so volta se sair do raio apos mob morto)ao chegar no local de mobs se manter no raio imput text do raio pre definicao 100m
+-
+
+botao chek auto (desabilitado nao para magico nao faz nada, para fisico usa autoatak somente)macro de skill para atacar mobs
+-
+botao check auto buffar (aquele que analiza se o icone sumiu ou nao)
+macro do buff
 
 
 
@@ -59,6 +101,75 @@ municoes:
 Flecha Presa de Lobo      | [Type: 32  | Major:8546 | Grade:1-16 | AtkF:+3 | Pilha:50000
 Dardo de Osso             | [Type: 32  | Major:8547 | Grade:1-16 | AtkF:+3 | Pilha:50000
 Bala de Ferro             | [Type: 32  | Major:8548 | Grade:1-16 | AtkF:+3 | Pilha:50000 
+
+
+//novos tipos armadura/armas/acessorios
+armaduras:
+	armadura:
+		pesado:127
+		leve:140
+		magico:153
+	perneira:
+		pesado:163
+		leve:188
+		magico:202
+	botas:
+		pesado:217
+		leve:218
+		magico:219
+	cap:
+		pesado:318
+		magico:317
+armas:
+	espadas:
+		espadas-duplas:35
+		laminas-duplas:46
+		lamina:2
+		espada:18
+	lancas:
+		lanca-justa:66
+		lanca:56
+		estaca:86
+	machados:
+		machado-longo:98
+		marreta:10
+		machados-duplos:99
+		martelos-duplos:118
+	luvas:
+		punho:183
+		garra:184
+	arcos:
+		arco:96
+		besta:209
+		funda:210
+	cajados:
+		cetro:338
+		espada-magica:336
+		cajado:340
+		roda:339
+	municoes:
+		flecha:8546
+		dardo:8547
+		bala:8548
+acessorios:
+	colar:
+		pesado:243
+		leve:241
+		magico:172
+	cinto:
+		pesado:245
+		leve:244
+		magico:235
+	anel:
+		pesado:248
+		magico:250
+
+
+
+
+
+
+
 
 4x8 e em cada bag de procura nao o slot fixo ex 0 7 vai procurar o item apenas na primeira linha
 colar e cinto defF 0 7
@@ -124,3 +235,36 @@ local SERVICOS_POR_CLASSE = {
   [10] = { 43955, 43957, 43958 },  -- Retalhador (RT)
   [11] = { 43956, 43959, 43960 },  -- Tormentador (TM)
 }
+
+
+Offset	Tipo (Cheat Engine)	Nome Interno	Função / Valores
+0x04	4 Bytes	m_ID	ID numérico da quest
+0x08	String [Unicode]	m_szName	Nome da quest (UTF-16LE, até 64 bytes)
+0x91	4 Bytes	m_lAvailFrequency	Frequência de reset (0 = Livre, 1 = Diária, 2 = Semanal, 3 = Mensal)
+0x95	4 Bytes	m_lPeriodLimit	Limite de conclusões por período (ex: 1 vez por dia)
+0x99	Byte	m_bShowDirection	Exibe seta/direção no mapa (0 ou 1)
+0x9B	Byte	m_bKeyTask	Quest principal / chave (0 ou 1)
+0x9C	Byte	m_bCanSeekOut	Permite auto-rota (0 ou 1)
+0x9E	Byte	m_bClearAsGiveUp	Abandona automaticamente ao falhar/sair (0 ou 1)
+0x9F	Byte	m_bCanRedo	Repetível após sucesso (0 = Não, 1 = Sim)
+0xA0	Byte	m_bCanRedoAfterFailure	Repetível após falha (0 = Não, 1 = Sim)
+0xA1	Byte	m_bNeedRecord	Grava no histórico de concluídas (1 = Única, 0 = Não grava/Livre)
+0xEC	4 Bytes	m_ulPremise_Lev_Min	Nível mínimo exigido
+0xF2	4 Bytes	m_ulDelvNPC	ID do NPC que entrega a quest
+0xF6	4 Bytes	m_ulAwardNPC	ID do NPC onde completa a quest
+
+
+Fórmulas de Classificação (Lógica para Cheat Engine / Lua)
+0x9F	Byte	m_bCanRedo	Repetível após sucesso (0 = Não, 1 = Sim)
+0x91	4 Bytes	m_lAvailFrequency	Frequência de reset (0 = Livre, 1 = Diária, 2 = Semanal, 3 = Mensal)
+0xA1	Byte	m_bNeedRecord	Grava no histórico de concluídas (1 = Única, 0 = Não grava/Livre)
+• Quest Normal (Única):
+([0x9F] == 0) AND ([0x91] == 0) AND ([0xA1] == 1)
+• Quest Repetitiva Infinita (Guarda / Mob Kill):
+([0x91] == 0) AND (([0x9F] == 1) OR ([0xA1] == 0))
+• Quest Diária:
+([0x91] == 1) AND ([0x9F] == 1) (com limite diário lido em [0x95])
+• Quest Semanal:
+([0x91] == 2) AND ([0x9F] == 1)
+• Quest Mensal:
+([0x91] == 3) AND ([0x9F] == 1)

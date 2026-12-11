@@ -208,7 +208,7 @@ namespace Full_Bot
 
             return ReadFloat(unchecked(baseAddr + local[0]));
         }
-        
+
         public static bool IsValidPointer(uint ptr)
         {
             return ptr >= MinValidPointer && ptr <= MaxValidPointer;

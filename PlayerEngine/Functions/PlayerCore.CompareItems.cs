@@ -45,7 +45,7 @@ namespace Full_Bot
             uint lvlAtual = _player.Level;
             uint strAtual = _player.PointsFor;
             uint dexAtual = _player.PointsDes;
-            uint intAtual = _player.PointsInt; 
+            uint intAtual = _player.PointsInt;
 
             switch (data_type)
             {
@@ -221,7 +221,14 @@ namespace Full_Bot
                 return _itemComparator;
             }
         }
+        public bool CompareRewardWithEquipped(
+            uint currentEquippedEssence,
+            uint targetEssence,
+            int dataType,
+            int charType)
+        {
+            return Comparator.CompareItems(currentEquippedEssence, targetEssence, dataType, charType);
+        }
 
-        
     }
 }

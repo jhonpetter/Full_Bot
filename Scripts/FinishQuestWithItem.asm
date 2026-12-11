@@ -18,7 +18,7 @@ org {ALLOC_ADDR}
   mov eax, 0x00000025
   mov [esi], ax
   push esi
-  mov word ptr [esi+0x0A], {QUEST_ID}
+  mov dword ptr [esi+0x0A], {QUEST_ID}
   push 0x000000BB
   mov dword ptr [esi+0x02], 0x00000006
   mov dword ptr [esi+0x06], 0x00000008

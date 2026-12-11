@@ -117,6 +117,18 @@ namespace Full_Bot
             return form;
         }
 
+        /*alteracao inicio*/
+
+        partial void OpenAutoCultivoConfigFormCore(IWin32Window owner);
+
+        public void OpenAutoCultivoConfigForm(IWin32Window owner = null)
+        {
+            OpenAutoCultivoConfigFormCore(owner);
+        }
+        /*
+         alteracao fim
+         */
+
         public virtual void SetEnabled(bool enabled)
         {
             bool changed = false;
@@ -209,7 +221,7 @@ namespace Full_Bot
         private void OnTimerTick(object state)
         {
             //var testeste = Player.GetAvailableSkills(2253);
-            
+
             if (sim)
             {//2253 mago , guerreiro 2252
                 sim = false;

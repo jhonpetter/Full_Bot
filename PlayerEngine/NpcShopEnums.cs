@@ -18,8 +18,29 @@
         public const uint RT = 43955u;  // Retalhador
         public const uint TM = 43956u;  // Tormentador
     }
+    /*
+     Slots para equipar item
+     */
+    public enum EquippedSlotType
+    {
+        Weapon = 0,     // 0x00 / 4
+        Cap = 1,        // 0x04 / 4
+        Colar = 2,      // 0x08 / 4
+        Manto = 3,      // 0x0C / 4
+        Armor = 4,      // 0x10 / 4
+        Cinto = 5,      // 0x14 / 4
+        Perneira = 6,   // 0x18 / 4
+        Botas = 7,      // 0x1C / 4
+        Mangas = 8,     // 0x20 / 4
+        Ring1 = 9,      // 0x24 / 4
+        Ring2 = 10,     // 0x28 / 4
+        Munition = 11,  // 0x2C / 4
+        Flyer = 12,     // 0x30 / 4
+        Amuleto = 20,   // 0x50 / 4
+        Hierograma = 21 // 0x54 / 4
+    }
     /// <summary>
-    /// Tipo principal do item na loja do NPC (item_type).
+    /// Tipo principal do item na loja do NPC / Essence data (item_type).
     /// </summary>
     public enum NpcItemType : int
     {
@@ -30,7 +51,7 @@
     }
 
     /// <summary>
-    /// Subtipo / Major do item na loja do NPC (item_major).
+    /// Subtipo / Major do item na loja do NPC / Essence data(item_major).
     /// </summary>
     public enum NpcItemMajor : uint
     {
@@ -71,10 +92,69 @@
         Heavy = 0,  // Pesado (Físico / Força)
         Light = 1,  // Leve (Destreza / Misto)
         Magic = 2   // Mágico (Inteligência / Místico)
-    }
 
+    }
+    /// <summary>
+    /// Funcao para obter qual slot equipa o item pelo seu tipo major
+    /// </summary>
+    public static class ItemHelper
+    {
+        // Sobrecarga que aceita uint diretamente (resolve o erro com const uint e leituras de memória)
+        public static EquippedSlotType? GetSlotForItemMajor(uint itemMajorId)
+        {
+            return GetSlotForItemMajor((NpcItemMajor)itemMajorId);
+        }
+
+        // Função original usando o enum
+        public static EquippedSlotType? GetSlotForItemMajor(NpcItemMajor itemMajor)
+        {
+            switch (itemMajor)
+            {
+                // --- ARMADURAS ---
+                case NpcItemMajor.ArmorBody:
+                    return EquippedSlotType.Armor;
+                case NpcItemMajor.Leggings:
+                    return EquippedSlotType.Perneira;
+                case NpcItemMajor.Boots:
+                    return EquippedSlotType.Botas;
+                case NpcItemMajor.Helmet:
+                    return EquippedSlotType.Cap;
+                case NpcItemMajor.Bracers:
+                    return EquippedSlotType.Mangas;
+                case NpcItemMajor.Cape:
+                    return EquippedSlotType.Manto;
+
+                // --- ARMAS ---
+                case NpcItemMajor.DualSwords:
+                case NpcItemMajor.Polearm:
+                case NpcItemMajor.AxeHammer:
+                case NpcItemMajor.Bow:
+                case NpcItemMajor.FistClaw:
+                case NpcItemMajor.MagicWeapon:
+                    return EquippedSlotType.Weapon;
+
+                // --- JOIAS ---
+                case NpcItemMajor.Necklace:
+                    return EquippedSlotType.Colar;
+                case NpcItemMajor.BeltOrnament:
+                    return EquippedSlotType.Cinto;
+                case NpcItemMajor.Ring:
+                    return EquippedSlotType.Ring1;
+
+                // --- MUNIÇÕES ---
+                case NpcItemMajor.Arrow:
+                case NpcItemMajor.Bolt:
+                case NpcItemMajor.Bullet:
+                    return EquippedSlotType.Munition;
+
+                default:
+                    return null;
+            }
+        }
+    }
     public static partial class NpcShopSlots
     {
+        // usado apenas para compras no npc
         // =========================================================
         // ARMAS (4x8 por Bag; quebra de linha vazia separa a Bag)
         // =========================================================
@@ -143,4 +223,172 @@
         public static readonly int[] Ring_MagAtk = { 8, 15 };          // Anel foco Ataque Mágico
 
     }
+
+    /// <summary>
+    /// Armaduras - códigos determinísticos de tipo na Essence.
+    /// </summary>
+    public static class InfoArmorStrong
+    {
+        /// <summary>
+        /// Peitoral
+        /// </summary>
+        public static class Armor
+        {
+            public const uint Heavy = 127u;
+            public const uint Light = 140u;
+            public const uint Magic = 153u;
+        }
+
+        /// <summary>
+        /// Perneiras
+        /// </summary>
+        public static class Leggings
+        {
+            public const uint Heavy = 163u;
+            public const uint Light = 188u;
+            public const uint Magic = 202u;
+        }
+
+        /// <summary>
+        /// Botas
+        /// </summary>
+        public static class Boots
+        {
+            public const uint Heavy = 217u;
+            public const uint Light = 218u;
+            public const uint Magic = 219u;
+        }
+
+        /// <summary>
+        /// Capacetes
+        /// </summary>
+        public static class Cap
+        {
+            public const uint Heavy = 318u;
+            public const uint Magic = 317u;
+        }
+        /// <summary>
+        /// Peitoral
+        /// </summary>
+        public static class Bracers
+        {
+            public const uint Heavy = 347u;
+            public const uint Light = 2875u;
+            public const uint Magic = 356u;
+        }
+    }
+
+    /// <summary>
+    /// Armas e munições - códigos determinísticos de tipo na Essence.
+    /// </summary>
+    public static class InfoWeaponStrong
+    {
+        /// <summary>
+        /// Espadas
+        /// </summary>
+        public static class Swords
+        {
+            public const uint DualSwords = 35u;
+            public const uint DualBlades = 46u;
+            public const uint Blade = 2u;
+            public const uint Sword = 18u;
+        }
+
+        /// <summary>
+        /// Lanças
+        /// </summary>
+        public static class Polearms
+        {
+            public const uint Pike = 66u;         // lança-justa
+            public const uint Spear = 56u;        // lança
+            public const uint Halberd = 86u;      // estaca
+        }
+
+        /// <summary>
+        /// Machados / martelos
+        /// </summary>
+        public static class Axes
+        {
+            public const uint Poleaxe = 98u;      // machado-longo
+            public const uint Hammer = 10u;       // marreta
+            public const uint DualAxes = 99u;     // machados-duplos
+            public const uint DualHammers = 118u; // martelos-duplos
+        }
+
+        /// <summary>
+        /// Punhos
+        /// </summary>
+        public static class Fists
+        {
+            public const uint Fist = 183u;        // punho
+            public const uint Claw = 184u;        // garra
+        }
+
+        /// <summary>
+        /// Arcos
+        /// </summary>
+        public static class Bows
+        {
+            public const uint Bow = 96u;          // arco
+            public const uint Crossbow = 209u;    // besta
+            public const uint Slingshot = 210u;   // funda
+        }
+
+        /// <summary>
+        /// Armas mágicas
+        /// </summary>
+        public static class MagicWeapons
+        {
+            public const uint Wand = 338u;        // cetro
+            public const uint MagicSword = 336u;  // espada-magica
+            public const uint Staff = 340u;       // cajado
+            public const uint Glaive = 339u;      // roda
+        }
+
+        /// <summary>
+        /// Munições
+        /// </summary>
+        public static class Munitions
+        {
+            public const uint Arrow = 8546u;      // flecha
+            public const uint Bolt = 8547u;       // dardo
+            public const uint Bullet = 8548u;     // bala
+        }
+    }
+
+    /// <summary>
+    /// Acessórios - códigos determinísticos de tipo na Essence.
+    /// </summary>
+    public static class InfoAccessoryStrong
+    {
+        /// <summary>
+        /// Colares
+        /// </summary>
+        public static class Necklace
+        {
+            public const uint Heavy = 243u;
+            public const uint Light = 241u;
+            public const uint Magic = 172u;
+        }
+
+        /// <summary>
+        /// Cintos
+        /// </summary>
+        public static class Belt
+        {
+            public const uint Heavy = 245u;
+            public const uint Light = 244u;
+            public const uint Magic = 235u;
+        }
+
+        /// <summary>
+        /// Anéis
+        /// </summary>
+        public static class Ring
+        {
+            public const uint Heavy = 248u;
+            public const uint Magic = 250u;
+        }
+    }
+
 }

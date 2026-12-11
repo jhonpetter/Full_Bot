@@ -54,6 +54,7 @@
     <PlatformTarget>x86</PlatformTarget>
     <OutputPath>bin\x86\Debug\</OutputPath>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <DefineConstants>DEBUG</DefineConstants>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
     <PlatformTarget>x86</PlatformTarget>
@@ -136,6 +137,25 @@
     <Compile Include="BotEngine\BotEngine.AutoFarm.cs" />
     <Compile Include="BotEngine\BotEngine.cs" />
     <Compile Include="BotEngine\BotHub.cs" />
+    <Compile Include="BotEngine\Modulo\BotEngine.CultivoPulse.cs" />
+    <Compile Include="BotEngine\Modulo\Config\CultivoCharConfig.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoNavigationBase.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestCycle.CombatAndPickup.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestCycle.DropMobResolver.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestCycle.helpers.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestCycle.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestCycle.Points.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestCycle.ShopPurchases.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestCycle.TurnIn.cs" />
+    <Compile Include="BotEngine\Modulo\CultivoQuestRewardSelector.cs" />
+    <Compile Include="BotEngine\Modulo\Modulo\CultivoCombatLootModule.cs" />
+    <Compile Include="BotEngine\Modulo\Modulo\CultivoDialogModule.cs" />
+    <Compile Include="BotEngine\Modulo\Modulo\CultivoMovementModule.cs" />
+    <Compile Include="BotEngine\Modulo\Modulo\DelayedActionScheduler.cs" />
+    <Compile Include="BotEngine\Modulo\UI\AutoCultivoConfigForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="BotEngine\Modulo\UI\AutoCultivoConfigForm.EnginePartial.cs" />
     <Compile Include="Config\CharConfigManager.cs" />
     <Compile Include="Config\CheatTableReader.cs" />
     <Compile Include="Config\CoordsLoader.cs" />
@@ -152,6 +172,7 @@
     <Compile Include="PlayerEngine\Functions\PlayerCore.CloseNpcDialog.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.CompareItems.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.Craft.cs" />
+    <Compile Include="PlayerEngine\Functions\PlayerCore.GetItemSpecInfo.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.GetUpgradeSkill.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.ItemEssenceInfo.cs" />
     <Compile Include="PlayerEngine\Functions\PlayerCore.Mount.cs" />
@@ -245,6 +266,9 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\CastSkill.asm">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Scripts\CastSkill_Func.asm">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Scripts\CloseNpcDialog.asm">

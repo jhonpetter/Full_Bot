@@ -1,4 +1,3 @@
-using Full_Bot;
 using System.Collections.Generic;
 using System.Linq;
 
@@ -45,6 +44,7 @@ namespace Full_Bot
 
     public class WorldEntityInfo
     {
+        //mob status  (1 - Passivo; 2 - Ataque físico; 3 - Ataque mágico; 4 - Morto; 5 - Em movimento)
         public uint ServerId { get; set; }
         public uint TemplateId { get; set; }
         public string Name { get; set; }
@@ -55,7 +55,7 @@ namespace Full_Bot
         public uint MPMax { get; set; }
         public uint Type { get; set; }
         public uint MoveMode { get; set; }
-        public uint Status { get; set; }
+        public uint Status { get; set; }//mob status  (1 - Passivo; 2 - Ataque físico; 3 - Ataque mágico; 4 - Morto; 5 - Em movimento)
         public float Distance { get; set; }
         public float X { get; set; }
         public float Y { get; set; }

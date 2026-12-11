@@ -59,6 +59,16 @@ namespace Full_Bot
         public bool HasRequiredItems => RequiredItems != null && RequiredItems.Count > 0;
         public bool HasAwardItems => AwardCount > 0u || (AwardItems != null && AwardItems.Count > 0);
         public bool RequiresRewardSelection => AwardProfile == 0 && AwardCount > 1u;
+
+        public uint CanRedo { get; set; }
+        public uint AvailFrequency { get; set; }
+        public uint NeedRecord { get; set; }
+
+        public bool normalquest { get; set; }
+        public bool infinityquest { get; set; }
+        public bool dayquest { get; set; }
+        public bool weekquest { get; set; }
+        public bool montquest { get; set; }
     }
 
     public class TasksQuestActive
@@ -234,9 +244,36 @@ namespace Full_Bot
             if (quest.AwardCount == 0u && quest.AwardItems.Count > 0)
                 quest.AwardCount = (uint)quest.AwardItems.Count;
         }
-
-        public List<ActiveQuestInfo> GetActiveQuests()
+        /// <summary>
+        /// Retorna boleano se quest ja foi feita
+        /// </summary>
+        /// <param name="qID">Id da quest para consultar</param>
+        /// <returns></returns>
+        public bool GetFinishedQuests(uint qID)
         {
+            uint pBase = _player.Base;
+            if (pBase == 0u) return true;
+
+            var questRootOffs = _mem.GetNode("quest_finished_base")?.GetLocalOffsetsUInt();
+            uint questRoot = _mem.ReadUInt(pBase + questRootOffs[0]);
+            uint questBase = _mem.ReadUInt(questRoot + questRootOffs[1]);
+
+            uint countOff = GetNodeOffset("quest_finished_count");
+
+            uint fcount = _mem.ReadUShort(questBase + countOff);
+            uint tmp = 0;
+            for (int i = 0; i < fcount; i++)
+            {
+                tmp = _mem.ReadUShort(questBase + (uint)((i*4)+4));
+                if (tmp == qID)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+        public List<ActiveQuestInfo> GetActiveQuests()
+        {            
             var allEntries = new List<ActiveQuestInfo>();
             uint pBase = _player.Base;
             if (pBase == 0u) return allEntries;
@@ -255,7 +292,7 @@ namespace Full_Bot
                 return allEntries;
 
             var taskSlotNode = _mem.GetNode("quest_task_ptr-index-mul-20-add-8");
-            var killedCountNode = _mem.GetNode("quest_killed_mob_count-index-mul-2-add-13");
+            var killedCountNode = _mem.GetNode("quest_killed_mob_count-index-mul-2-add-15");
             var targetSlotNode = _mem.GetNode("quest_target_ptr-index-mul-1e");
 
             if (taskSlotNode == null) return allEntries;
@@ -277,6 +314,10 @@ namespace Full_Bot
             uint mobsReqOff = GetNodeOffset("quest_target_kill_count");
             uint itemIdOff = GetNodeOffset("quest_target_item_id");
             uint itemsReqOff = GetNodeOffset("quest_target_pickup_count");
+
+            uint CanRedocOff = _mem.GetFirstLocalOffset("quest_CanRedo", 0x0);
+            uint AvailFrequencyOff = _mem.GetFirstLocalOffset("quest_AvailFrequency", 0x0);
+            uint NeedRecordoff = _mem.GetFirstLocalOffset("quest_NeedRecord", 0x0);
 
             var questBagItems = _inventory?.GetQuestItems() ?? new List<InventoryItemInfo>();
             var normalBagItems = _inventory?.GetBagItems() ?? new List<InventoryItemInfo>();
@@ -307,6 +348,16 @@ namespace Full_Bot
                     string rawName = _mem.ReadUnicodeString(templatePtr + nameOff, 64);
                     if (!string.IsNullOrWhiteSpace(rawName))
                         quest.Name = rawName;
+
+                    quest.CanRedo = (byte)_mem.ReadUInt(templatePtr + CanRedocOff);//9F
+                    quest.AvailFrequency = (byte)_mem.ReadUInt(templatePtr + AvailFrequencyOff);//91
+                    quest.NeedRecord = (byte)_mem.ReadUInt(templatePtr + NeedRecordoff);//A2 
+
+                    quest.normalquest = (quest.AvailFrequency == 0 && quest.CanRedo == 0 && quest.NeedRecord == 1);
+                    quest.infinityquest = (quest.AvailFrequency == 0 && (quest.CanRedo == 1 || quest.NeedRecord == 0));
+                    quest.dayquest = (quest.AvailFrequency == 1 && quest.CanRedo == 1);
+                    quest.weekquest = (quest.AvailFrequency == 2 && quest.CanRedo == 1);
+                    quest.montquest = (quest.AvailFrequency == 3 && quest.CanRedo == 1);
 
                     quest.FromNpcId = _mem.ReadUInt(templatePtr + fromNpcOff);
                     quest.ToNpcId = _mem.ReadUInt(templatePtr + toNpcOff);

@@ -67,6 +67,6 @@ namespace Full_Bot
             }
         }
 
-        
+
     }
 }

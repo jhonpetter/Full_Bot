@@ -243,6 +243,6 @@ namespace Full_Bot
             }
         }
 
-        
+
     }
 }

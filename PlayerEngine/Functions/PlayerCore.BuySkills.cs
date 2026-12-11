@@ -49,6 +49,6 @@ namespace Full_Bot
         public BuySkillExecutor BuySkillModule
             => _buySkillExecutor ?? (_buySkillExecutor = new BuySkillExecutor(_mem, _asm));
 
-        
+
     }
 }

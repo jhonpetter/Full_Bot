@@ -1,4 +1,3 @@
-using System;
 using System.Collections.Generic;
 
 namespace Full_Bot
@@ -11,25 +10,6 @@ namespace Full_Bot
         public uint Amount { get; set; }
         public uint MaxAmount { get; set; }
         public uint Price { get; set; }
-    }
-
-    public enum EquippedSlotType
-    {
-        Weapon = 0,     // 0x00 / 4
-        Cap = 1,        // 0x04 / 4
-        Colar = 2,      // 0x08 / 4
-        Manto = 3,      // 0x0C / 4
-        Armor = 4,      // 0x10 / 4
-        Cinto = 5,      // 0x14 / 4
-        Perneira = 6,   // 0x18 / 4
-        Botas = 7,      // 0x1C / 4
-        Mangas = 8,     // 0x20 / 4
-        Ring1 = 9,      // 0x24 / 4
-        Ring2 = 10,     // 0x28 / 4
-        Munition = 11,  // 0x2C / 4
-        Flyer = 12,     // 0x30 / 4
-        Amuleto = 20,   // 0x50 / 4
-        Hierograma = 21 // 0x54 / 4
     }
 
     public class EquippedItemInfo
@@ -129,6 +109,7 @@ namespace Full_Bot
 
         public List<InventoryItemInfo> GetEquippedItems()
         {
+
             var detailed = GetEquippedItemsDetailed();
             var list = new List<InventoryItemInfo>(detailed.Count);
 

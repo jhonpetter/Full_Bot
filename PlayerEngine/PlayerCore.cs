@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Linq;
+using System.Security.Cryptography;
 
 namespace Full_Bot
 {   ///
@@ -89,7 +89,7 @@ namespace Full_Bot
                 string n = _mem.ReadUnicodeStringByNode("player_name", 32);
                 if (string.IsNullOrWhiteSpace(n))
                     return pid > 0 ? $"PID: {pid}" : "Sem Nome";
-                if(n != _mem.GetWindowTitle()) _mem.SetWindowTitle(n);
+                if (n != _mem.GetWindowTitle()) _mem.SetWindowTitle(n);
                 return n;
             }
         }
@@ -227,7 +227,7 @@ namespace Full_Bot
         public float SpeedSwim => _mem.ReadFloatFromNodeAtBase(Base, "player_speed_swim");
         /// <summary>velocidade de voo </summary>
         public float SpeedFly => _mem.ReadFloatFromNodeAtBase(Base, "player_speed_fly");
-        /// <summary> </summary>
+        /// <summary>pontos de status disponiveis para distribuir </summary>
         public uint AvailablePoints => _mem.ReadUIntFromNodeAtBase(Base, "player_points_disponible");
         /// <summary>retorna se player esta preso com janela de npc aberta </summary>
         public uint NpcDialogIsOpen => _mem.ReadUIntFromNodeAtBase(Base, "player_dialog_open");
@@ -335,7 +335,7 @@ namespace Full_Bot
             get => Z;
             set => Movement.MoveTo(X, Y, value);
         }
-		/// <summary>
+        /// <summary>
         /// Distribui pontos de status disponiveis
         /// </summary>
         /// <param name="con">int</param>
@@ -343,14 +343,14 @@ namespace Full_Bot
         /// <param name="str">int</param>
         /// <param name="dex">int</param>
         /// <returns></returns>
-		public bool DistributeStatusPoints(uint con = 0u, uint intPoints = 0u, uint str = 0u, uint dex = 0u)
+        public bool DistributeStatusPoints(uint con = 0u, uint intPoints = 0u, uint str = 0u, uint dex = 0u)
         {
             return StatusPointsModule.Distribute(this, con, intPoints, str, dex);
         }
-		/// <summary>
+        /// <summary>
         /// ataca alvo atual ja no target ele vai sozinho ate o alvo
         /// </summary>
-		public void AttackCurrentTarget()
+        public void AttackCurrentTarget()
         {
             AutoAttackModule.Execute();
         }
@@ -388,11 +388,11 @@ namespace Full_Bot
         {
             OpenNpcDialogModule.ExecuteHex(npcIdHex);
         }
-		/// <summary>
+        /// <summary>
         /// checa se janela do npc esta aberta
         /// </summary>
         /// <returns></returns>
-		public bool IsNpcDialogOpen()
+        public bool IsNpcDialogOpen()
         {
             return CloseNpcDialogModule.IsDialogOpen();
         }
@@ -404,11 +404,11 @@ namespace Full_Bot
         {
             return CloseNpcDialogModule.Execute();
         }
-		/// <summary>
+        /// <summary>
         /// seleciona alvo por id em decimal
         /// </summary>
         /// <param name="targetId"></param>
-		public void SelectTargetById(uint targetId)
+        public void SelectTargetById(uint targetId)
         {
             SelectTargetModule.Execute(targetId);
         }
@@ -420,12 +420,12 @@ namespace Full_Bot
         {
             SelectTargetModule.ExecuteHex(targetIdHex);
         }
-		/// <summary>
+        /// <summary>
         /// pega quest nova, requer estar com dialo simples com npc
         /// </summary>
         /// <param name="questId">quest id</param>
         /// <returns></returns>
-		public bool PickupNewQuest(uint questId)
+        public bool PickupNewQuest(uint questId)
         {
             return PickupQuestModule.TryPickupNewQuest(this, questId);
         }
@@ -439,11 +439,20 @@ namespace Full_Bot
         {
             return FinishQuestModule.TryFinishOrContinueQuest(this, questId, rewardItemIndex);
         }
-		/// <summary>
+        /// <summary>
+        /// Retona boleano se quest ja foi feita
+        /// </summary>
+        /// <param name="questId">ID da quest para consulta</param>
+        /// <returns></returns>
+        public bool QuestFinished(uint questId)
+        {
+            return _activeQuests.GetFinishedQuests(questId);
+        }
+        /// <summary>
         /// checa se a janela de morte esta aberta
         /// </summary>
         /// <returns></returns>
-		public bool IsResurrectionDialogOpen()
+        public bool IsResurrectionDialogOpen()
         {
             return ResurrectionModule.IsResurrectionWindowOpen();
         }
@@ -464,7 +473,7 @@ namespace Full_Bot
         {
             return ResurrectionModule.Execute(forcedOption);
         }
-		/// <summary>
+        /// <summary>
         /// Coleta item no chão passando ServerId e tipo nativo ({IS_MAT}: 0 = drops/moedas, 1 = matts).
         /// </summary>
         /// <param name="itemServerId">item server id</param>
@@ -501,8 +510,8 @@ namespace Full_Bot
         {
             PickupItemModule.PickupCoins(itemServerId);
         }
-		
-		/// <summary>
+
+        /// <summary>
         /// Fabrica um item passando o ID do item e a quantidade (padrão 1).
         /// Requer ter dialogo simples aberto com npc
         /// </summary>
@@ -512,11 +521,11 @@ namespace Full_Bot
         {
             return CraftItemModule.Execute(itemId, amount);
         }
-		/// <summary>
+        /// <summary>
         /// chama alguem para seu grupo, requer que vc nao esteja ja em grupo ou voce seja lider do grupo atual
         /// </summary>
         /// <param name="targetPlayerId">alvo para chamar char_id</param>
-		public void InvitePlayerToParty(uint targetPlayerId)
+        public void InvitePlayerToParty(uint targetPlayerId)
         {
             InvitePartyModule.Execute(targetPlayerId);
         }
@@ -547,10 +556,10 @@ namespace Full_Bot
         {
             return AcceptPartyModule.TryAcceptGroupInvite(allowedLeaderIds);
         }
-		/// <summary>
+        /// <summary>
         /// definicao do player 0 = usa tudo auto atakfisico e magia, 1 = somente magia
         /// </summary>
-		public CharacterCastMode CastMode
+        public CharacterCastMode CastMode
         {
             get => CastSkillModule.CharacterMode;
             set => CastSkillModule.CharacterMode = value;
@@ -584,7 +593,16 @@ namespace Full_Bot
             return CastSkillModule.IsSkillReady(this, skillId);
         }
         /// <summary>
-        /// usa skill que esteja na lista de aprendidas
+        /// CastSkill by Function Game 2.0
+        /// </summary>
+        /// <param name="skillId"></param>
+        /// <returns></returns>
+        public bool UseSkillOrBuff(uint skillId)
+        {
+            return CastSkillModule.CastSkillF(skillId);
+        }
+        /// <summary>
+        /// usa skill que esteja na lista de aprendidas by sendpack
         /// </summary>
         /// <param name="skillId">skill id ou buff id</param>
         /// <param name="requireSkillInList">verificar skill antes</param>
@@ -649,12 +667,22 @@ namespace Full_Bot
         {
             return NpcTrade.SellItem(itemId, amount);
         }
-		/// <summary>
+
+
+        /// <summary>
+        /// Usado em MoveNavigate/MoveAutoPath para alterar altitude apos setado ele escala sozinho nao ha necessidade de chamar novamente apos uso.
+        /// </summary>
+        /// <param name="altitude">altera altitude durante voo mim 0-69 max</param>
+        public void SetAltFly(int altitude)
+        {
+            Movement.SetFlyAltitude(altitude);
+        }
+        /// <summary>
         /// Usado mais para se aprocimar de mobs para atacar ou usar skills
         /// </summary>
         /// <param name="x"></param>
         /// <param name="z"></param>
-		public void MoveSimple(float x, float z)
+        public void MoveSimple(float x, float z)
         {
             Movement.MoveToGround(x, z);
         }
@@ -783,7 +811,7 @@ namespace Full_Bot
         /// <param name="char_type"></param>
         /// <param name="slots_range"></param>
         /// <returns></returns>
-        public NpcUpgradeCandidate FindBestNpcUpgradeCandidate( int equiped_index, int item_type, uint item_major, int char_type, int[] slots_range = null)
+        public NpcUpgradeCandidate FindBestNpcUpgradeCandidate(int equiped_index, int item_type, uint item_major, int char_type, int[] slots_range = null)
         {
             return NpcUpgradeModule.FindBestNpcUpgradeCandidate(
                 equiped_index, item_type, item_major, char_type, slots_range);
@@ -813,6 +841,21 @@ namespace Full_Bot
         public bool BuyAndEquipUpgrade(int equiped_index, int item_type, uint item_major, int char_type, int[] slots_range = null, bool closeDialogAfter = false)
         {
             return BuyAndEquipHandler.BuyAndEquipUpgrade(equiped_index, item_type, item_major, char_type, slots_range, closeDialogAfter);
+        }
+        /// <summary>
+        /// Consulta o item pelo ID na Essence, identifica sua categoria (NpcItemType),
+        /// subtipo (NpcItemMajor) e build recomendada (CharBuildType).
+        /// Retorna todos os campos zerados caso não se enquadre nos critérios.
+        /// </summary>
+        /// <param name="itemId">Id do item</param>
+        /// <summary>
+        /// Consulta o item pelo ID na Essence, identifica sua categoria (NpcItemType),
+        /// subtipo (NpcItemMajor) e build recomendada (CharBuildType) usando os códigos
+        /// determinísticos da Essence. Retorna todos os campos zerados caso inválido.
+        /// </summary>
+        public ItemSpecInfo GetItemSpecInfo(uint itemId)
+        {
+            return SpecAnalyzer.AnalyzeItem(itemId);
         }
         /// <summary>
         /// Repara todos os itens equipados

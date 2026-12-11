@@ -341,7 +341,7 @@ namespace Full_Bot
             float distToFarm = Distance2D(player.X, player.Z, cfg.FarmX, cfg.FarmZ);
             List<WorldEntityInfo> nearbyMobs = player.GetNearbyMobs() ?? new List<WorldEntityInfo>();
             WorldEntityInfo candidateMob = PickNextAllowedMob(player, cfg, nearbyMobs, now);
-           
+
             // 1. Navegação inicial até o centro do local (acima de 200m vai voando/navegando; até 200m vai a pé)
             if (!_hasArrivedAtInitialSpot && distToFarm > InitialArrivalThresholdMeters)
             {

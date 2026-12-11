@@ -145,6 +145,6 @@ namespace Full_Bot
                 closeDialogAfter);
         }
 
-        
+
     }
 }

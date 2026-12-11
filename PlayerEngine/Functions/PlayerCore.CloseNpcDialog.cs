@@ -39,7 +39,7 @@ namespace Full_Bot
                 return false;
 
             uint dialogShowAddr = ResolveFlagAddress("GameUi_DialogShow");
-            uint playerDialogAddr = ResolveFlagAddress("player_dialog_open");
+            uint playerDialogAddr = ResolveFlagAddress("GameUi_DialogShow_Focus");
 
             byte dialogShow = dialogShowAddr != 0u ? _mem.ReadByte(dialogShowAddr) : (byte)0;
             byte playerDialog = playerDialogAddr != 0u ? _mem.ReadByte(playerDialogAddr) : (byte)0;
@@ -63,7 +63,7 @@ namespace Full_Bot
             if (!IsFocusedWindowVisible())
                 return false;
 
-            uint dialogFnOff = _mem.GetNodeOffset("GameUi_Current_DialogShow_function");
+            uint dialogFnOff = _mem.GetNodeOffset("GameUi_DialogShow_function");
             if (dialogFnOff == 0u)
                 return false;
 
@@ -79,7 +79,7 @@ namespace Full_Bot
 
         private uint ResolveFocusedWindowPtr()
         {
-            var focusNode = _mem.GetNode("GameUi_Current_Window_Focus");
+            var focusNode = _mem.GetNode("GameUi_NpcDialog");
             if (focusNode == null)
                 return 0u;
 
@@ -87,13 +87,13 @@ namespace Full_Bot
             if (MemoryProcess.IsValidPointer(ptr))
                 return ptr;
 
-            uint altPtr = _mem.GetNodeAddressByKey("GameUi_Current_Window_Focus");
+            uint altPtr = _mem.GetNodeAddressByKey("GameUi_DialogShow_Focus");
             return MemoryProcess.IsValidPointer(altPtr) ? altPtr : 0u;
         }
 
         private bool IsFocusedWindowVisible()
         {
-            var showNode = _mem.GetNode("GameUi_Current_DialogShow_Focus");
+            var showNode = _mem.GetNode("GameUi_DialogShow_Focus");
             if (showNode == null)
                 return true;
 
@@ -134,6 +134,6 @@ namespace Full_Bot
             }
         }
 
-        
+
     }
 }
